@@ -196,3 +196,13 @@ def test_the_azure_sdk_does_not_log_every_request_at_info():
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
                          env={**__import__("os").environ, "PYTHONPATH": "src"}).stdout.split()
     assert out == [str(logging.WARNING), str(logging.INFO)]
+
+
+
+def test_a_feed_names_only_a_known_ranking_model(tmp_path):
+    services = make_services(tmp_path)
+    services.start = lambda: None
+    with TestClient(create_app(services)) as client:
+        assert client.get("/feed.xml?q=rust&ranking_model=nope").status_code == 400
+        # no OpenRouter key here: a model other than the default cannot be called, and the feed says so
+        assert client.get("/feed.xml?q=rust&ranking_model=typesafe/jev-1.14").status_code == 503

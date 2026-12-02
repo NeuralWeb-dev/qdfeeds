@@ -54,6 +54,7 @@ class FeedRequest:
     sources: frozenset[str] | None = None  # only these sources (a vertical, see verticals.py); None = no limit
     collections: frozenset[str] | None = None  # only these collections (a vertical); None = no limit
     vertical: str = ""  # the vertical the sources came from, for the feed's own link
+    ranking_model: str = ""  # the model that judges the candidates (app.RANKING_CHOICES); "" = the service's default
 
 
 async def evaluate_stream(
@@ -192,6 +193,8 @@ def render_rss(request: FeedRequest, matches: list[Match], base_url: str) -> byt
         params["vertical"] = request.vertical
     if request.fresh:
         params["fresh"] = f"{request.fresh:g}"
+    if request.ranking_model:
+        params["ranking_model"] = request.ranking_model
     if request.since:
         params["since"] = request.since.isoformat()
     ET.SubElement(channel, "link").text = f"{base_url}/feed.xml?{urlencode(params)}"
