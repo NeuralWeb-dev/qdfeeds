@@ -340,7 +340,8 @@ def create_app(services: Services) -> Starlette:
         querylog.emit({
             "endpoint": "/feed.xml", "query": params.get("q", "").strip(),
             "vertical": params.get("vertical") or None, "collection": params.get("collection") or None,
-            "since": bool(params.get("since")), "status": status, "error": error, "results": results,
+            "ranking_model": params.get("ranking_model") or None, "since": bool(params.get("since")),
+            "status": status, "error": error, "results": results,
             "latency_ms": round((time.monotonic() - started) * 1000),
             "user_agent": request.headers.get("user-agent", ""), "ip": querylog.caller_ip(request.scope),
         })
@@ -377,16 +378,24 @@ def create_app(services: Services) -> Starlette:
         vertical = params.get("vertical", "").strip()
         if vertical and vertical not in services.verticals:
             return PlainTextResponse(f"unknown vertical {vertical!r} (or one with no feed)", status_code=400)
+        model = params.get("ranking_model", "").strip()
+        if model not in RANKING_CHOICES:
+            return PlainTextResponse(f"ranking_model must be one of: {', '.join(m for m in RANKING_CHOICES if m)}",
+                                     status_code=400)
+        ranker = services.ranker_for(model)
+        if ranker is None:
+            return PlainTextResponse(f"{model} cannot be called here (no OpenRouter key)", status_code=503)
         if services.ready_at is None:
             return PlainTextResponse("index not built yet", status_code=503)
 
         scope = services.verticals.get(vertical)
         feed_request = FeedRequest(q, since, limit, threshold, collection, fresh,
-                                   scope.sources if scope else None, scope.collections if scope else None, vertical)
+                                   scope.sources if scope else None, scope.collections if scope else None, vertical,
+                                   model)
         base = str(request.base_url).rstrip("/")
         # since= makes the request time-specific, so only default-window fetches
         # are cached (those are what feed readers send).
-        key = (q, limit, threshold, collection, fresh, vertical, base) if since is None else None
+        key = (q, limit, threshold, collection, fresh, vertical, model, base) if since is None else None
         cached = services._feeds.get(key) if key else None
         if cached and time.monotonic() - cached[0] < services.feed_ttl:
             return _feed_response(request, cached[1], cached[2])
@@ -395,7 +404,7 @@ def create_app(services: Services) -> Starlette:
                 feed_request,
                 services.retriever,
                 services.embedder,
-                services.ranker,
+                ranker,
                 candidate_count=services.config.candidate_count, max_candidates=services.config.max_candidates,
                 batch_size=services.config.batch_size,
                 window_days=services.config.window_days,

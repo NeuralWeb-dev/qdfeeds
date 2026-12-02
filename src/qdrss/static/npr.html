@@ -183,7 +183,8 @@ for (const [name, topics] of Object.entries(EXAMPLES)) {
 }
 
 function feedUrl() {
-  const p = new URLSearchParams({ q: $('q').value.trim(), collection: 'npr', limit: '40' });
+  // Jev judges these episodes: a decision model, so results carry the episode's own description, no written reason.
+  const p = new URLSearchParams({ q: $('q').value.trim(), collection: 'npr', limit: '40', ranking_model: 'typesafe/jev-1.14' });
   if ($('archive').checked) p.set('since', ARCHIVE_SINCE);
   if ($('fresh').checked) p.set('fresh', '365');
   return `${location.origin}/feed.xml?${p}`;
