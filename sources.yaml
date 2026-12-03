@@ -1974,6 +1974,10 @@ npr:
 - name: npr_fresh_air
   url: https://feeds.npr.org/381444908/podcast.xml
   # Fresh Air — NPR; latest 2026-10-07
+# Hidden Brain left NPR in 2020 and is now independent; public-radio stations still carry it.
+- name: hidden_brain
+  url: https://feeds.simplecast.com/kwWc0lhf
+  # Hidden Brain — Hidden Brain Media; latest 2026-11-30
 - name: npr_world_cafe_words_and_music_podcast
   url: https://feeds.npr.org/510008/podcast.xml
   # World Cafe Words and Music Podcast — NPR; latest 2026-10-06
