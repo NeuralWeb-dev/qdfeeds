@@ -58,6 +58,7 @@
 <p class="sub">Type a query. Get an RSS feed of new items that match it.</p>
 
 <div class="tabs" id="tabs" role="tablist"></div>
+<p id="coverage" hidden style="margin: -4px 0 12px; font-size: 13px;"><a id="coveragelink" style="color: var(--accent)"></a></p>
 
 <form id="form">
   <label>Query
@@ -236,8 +237,14 @@ async function loadTabs() {
   selectTab(collection);
 }
 
+// Collections with a page listing every feed they cover.
+const COVERAGE = { npr: ['/npr/feeds', 'See every NPR and public-radio feed covered, by station'] };
+
 function selectTab(name) {
   collection = name;
+  const coverage = COVERAGE[name];
+  document.getElementById('coverage').hidden = !coverage;
+  if (coverage) Object.assign(document.getElementById('coveragelink'), { href: coverage[0], textContent: coverage[1] });
   for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.collection === name);
   showExamples(name);
 }
