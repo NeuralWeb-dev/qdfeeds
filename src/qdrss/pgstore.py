@@ -144,6 +144,19 @@ class PostgresStore:
                 "SELECT name, url, last_fetch, last_error FROM sources ORDER BY name")).fetchall()
         return [{**r, "last_fetch": r["last_fetch"].isoformat() if r["last_fetch"] else None} for r in rows]
 
+    async def source_summary(self, names: list[str]) -> list[dict]:
+        """For each named feed: its title, episode count, newest episode's date, last fetch and last error."""
+        async with self.pool.connection() as conn:
+            rows = await (await conn.execute(
+                "SELECT s.name, s.url, s.last_fetch, s.last_error, i.title, i.episodes, i.latest FROM sources s "
+                "LEFT JOIN (SELECT source, max(source_title) AS title, count(*) AS episodes, "
+                "max(published_at) AS latest FROM items WHERE source = ANY(%s) GROUP BY source) i ON i.source = s.name "
+                "WHERE s.name = ANY(%s) ORDER BY s.name", (names, names))).fetchall()
+        return [{"name": r["name"], "url": r["url"], "title": r["title"], "episodes": r["episodes"] or 0,
+                 "latest": r["latest"].isoformat() if r["latest"] else None,
+                 "last_fetch": r["last_fetch"].isoformat() if r["last_fetch"] else None,
+                 "last_error": r["last_error"]} for r in rows]
+
 
 def _item(row: dict) -> Item:
     return Item(
