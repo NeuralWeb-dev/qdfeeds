@@ -2878,6 +2878,63 @@ npr:
   url: https://prisoncast.podcasts.wbez.org
   # Prisoncast! — WBEZ; latest 2026-08-17
 
+# Added 2026-12-03: big-city stations that had no show listed (Cincinnati, Memphis, Tucson, Honolulu,
+# Fresno, Pittsburgh, Albuquerque, Rochester). Austin (KUT) and Providence (The Public's Radio) are
+# still missing: their WordPress VIP hosts answer a "Checking your browser" page to this fetcher.
+- name: npr_the_90_second_naturalist
+  url: https://cpr-rss.streamguys1.com/Podcasts/the90secondnaturalist-apple-podcasts.xml
+  # The 90 Second Naturalist — Cincinnati Public Radio (WVXU); latest 2026-11-30
+- name: npr_cincinnati_edition
+  url: https://cpr-rss.streamguys1.com/Podcasts/cincinnati-edition-apple-podcasts.xml
+  # Cincinnati Edition — Cincinnati Public Radio (WVXU); latest 2026-12-02
+- name: npr_looking_up
+  url: https://cpr-rss.streamguys1.com/Podcasts/looking-up-apple-podcasts.xml
+  # Looking Up — Cincinnati Public Radio (WVXU); latest 2026-11-20
+- name: npr_behind_the_headlines_podcast
+  url: https://dmheadlines.libsyn.com/rss
+  # Behind the Headlines Podcast — WKNO/The Daily Memphian; latest 2026-11-30
+- name: npr_azpm_news_daily
+  url: https://www.azpm.org/podcast/azpmnewsdaily/rss.xml
+  # AZPM News Daily — AZPM; latest 2026-12-03
+- name: npr_arizona_spotlight
+  url: https://www.azpm.org/podcast/arizonaspotlight/rss.xml
+  # Arizona Spotlight — AZPM; latest 2026-11-25
+- name: npr_the_press_room
+  url: https://www.azpm.org/podcast/pressroom/rss.xml
+  # The Press Room — AZPM; latest 2026-11-26
+- name: npr_speaking_personally
+  url: https://www.azpm.org/podcast/speakingpersonally/rss.xml
+  # Speaking Personally — AZPM; latest 2026-11-09
+- name: npr_navigating_our_financial_times
+  url: https://www.azpm.org/podcast/navigating/rss.xml
+  # Navigating Our Financial Times — AZPM; latest 2026-11-03
+- name: npr_arizona_science
+  url: https://www.azpm.org/podcast/arizona-science/rss.xml
+  # Arizona Science — AZPM; latest 2026-11-25
+- name: npr_homeroom_hawaii
+  url: https://khpr-rss.streamguys1.com/homeroom-hawaii/homeroomhawaii-apple-podcasts.xml
+  # Homeroom Hawaii — Hawaiʻi Public Radio; latest 2026-11-19
+- name: npr_central_valley_daily
+  url: https://www.kvpr.org/podcast/central-valley-daily/rss.xml
+  # Central Valley Daily — KVPR; latest 2026-12-02
+- name: npr_central_valley_roots
+  url: https://www.kvpr.org/podcast/central-valley-roots/rss.xml
+  # Central Valley Roots — KVPR; latest 2026-12-02
+- name: npr_90_5_wesa_s_taking_the_mic
+  url: https://www.wesanews.org/podcast/taking-the-mic-podcast-wesa/rss.xml
+  # 90.5 WESA's Taking the Mic — WESA; latest 2026-09-20
+- name: npr_the_allegheny_front
+  url: https://alleghenyfront.libsyn.com/rss
+  # The Allegheny Front — The Allegheny Front; latest 2026-11-25
+- name: npr_let_s_talk_new_mexico
+  url: https://www.kunm.org/podcast/lets-talk-new-mexico/rss.xml
+  # Let's Talk New Mexico — KUNM; latest 2026-12-03
+- name: npr_wxxi_daily_news
+  url: https://publicfeeds.net/f/11511/feed-rss.xml
+  # WXXI Daily News — WXXI; latest 2026-12-02
+- name: npr_connections
+  url: https://publicfeeds.net/f/11479/feed-rss.xml
+  # Connections — WXXI; latest 2026-12-02
 tal:
 # This American Life as passages with audio offsets, not one item per episode: the feed (latest 15) is expanded
 # through each episode's timed transcript (src/qdrss/tal.py); scripts/backfill_tal.py adds the history.
