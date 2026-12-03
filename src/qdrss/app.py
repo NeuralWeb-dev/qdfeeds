@@ -310,9 +310,16 @@ def _line(event: dict) -> bytes:
     return (json.dumps(event, ensure_ascii=False) + "\n").encode()
 
 
-def _feed_response(request: Request, body: bytes, etag: str) -> Response:
-    """The ETag is the list of item ids, so a reader whose copy is current gets a 304."""
+def _feed_response(request: Request, body: bytes, etag: str, spent: dict | None = None) -> Response:
+    """The ETag is the list of item ids, so a reader whose copy is current gets a 304. `spent` is what this
+    request cost (a UsageLedger's wire form), sent as X-Cost-USD, X-Model-Calls and X-Unpriced-Calls; a feed
+    served from the cache cost nothing and says X-Cache: hit."""
     headers = {"ETag": etag, "Cache-Control": "public, max-age=900"}
+    if spent is None:
+        headers["X-Cache"] = "hit"
+        spent = {"cost": 0, "calls": 0, "unpriced_calls": 0}
+    headers.update({"X-Cost-USD": f"{spent['cost']:.6f}", "X-Model-Calls": str(spent["calls"]),
+                    "X-Unpriced-Calls": str(spent["unpriced_calls"])})
     if request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers=headers)
     return Response(body, media_type="application/rss+xml; charset=utf-8", headers=headers)
@@ -332,16 +339,18 @@ def create_app(services: Services) -> Starlette:
         services.activity.record(response.status_code, time.monotonic() - started,
                                  error if response.status_code >= 500 else None)
         log_feed(request, response.status_code, started,
-                 body.count(b"<item>") if response.status_code == 200 else None, error)
+                 body.count(b"<item>") if response.status_code == 200 else None, error,
+                 float(response.headers.get("x-cost-usd") or 0))
         return response
 
-    def log_feed(request: Request, status: int, started: float, results: int | None, error: str | None) -> None:
+    def log_feed(request: Request, status: int, started: float, results: int | None, error: str | None,
+                 cost_usd: float = 0.0) -> None:
         params = request.query_params
         querylog.emit({
             "endpoint": "/feed.xml", "query": params.get("q", "").strip(),
             "vertical": params.get("vertical") or None, "collection": params.get("collection") or None,
             "ranking_model": params.get("ranking_model") or None, "since": bool(params.get("since")),
-            "status": status, "error": error, "results": results,
+            "status": status, "error": error, "results": results, "cost_usd": cost_usd,
             "latency_ms": round((time.monotonic() - started) * 1000),
             "user_agent": request.headers.get("user-agent", ""), "ip": querylog.caller_ip(request.scope),
         })
@@ -399,6 +408,8 @@ def create_app(services: Services) -> Starlette:
         cached = services._feeds.get(key) if key else None
         if cached and time.monotonic() - cached[0] < services.feed_ttl:
             return _feed_response(request, cached[1], cached[2])
+        ledger = UsageLedger()
+        usage.CURRENT.set(ledger)
         try:
             matches = await evaluate(
                 feed_request,
@@ -420,7 +431,7 @@ def create_app(services: Services) -> Starlette:
             if len(services._feeds) > 5000:
                 services._feeds.pop(next(iter(services._feeds)))
             services._feeds[key] = (time.monotonic(), body, etag)
-        return _feed_response(request, body, etag)
+        return _feed_response(request, body, etag, ledger.wire())
 
     async def search_api(request: Request) -> Response:
         """One turn of the NYT search page, streamed as JSON lines.

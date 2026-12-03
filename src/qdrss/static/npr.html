@@ -58,7 +58,8 @@
     <button id="go" type="submit">Search</button>
   </div>
   <div id="examples" aria-label="Example topics"></div>
-  <label class="check"><input id="archive" type="checkbox" checked> Include past episodes (otherwise only this week's new ones)</label>
+  <label class="check">Ranked by <select id="model" aria-label="Ranking model"><option value="typesafe/jev-1.14">Jev 1.14</option></select></label>
+  <label class="check">Episodes since <input id="since" type="date" min="2000-01-01" aria-describedby="since-note"> <span id="since-note">(leave empty for every past episode)</span></label>
   <label class="check"><input id="fresh" type="checkbox" checked> Favor recent episodes (a topic's newer episodes are preferred over slightly closer old ones)</label>
 </form>
 
@@ -183,11 +184,30 @@ for (const [name, topics] of Object.entries(EXAMPLES)) {
 }
 
 function feedUrl() {
-  // Jev judges these episodes: a decision model, so results carry the episode's own description, no written reason.
-  const p = new URLSearchParams({ q: $('q').value.trim(), collection: 'npr', limit: '40', ranking_model: 'typesafe/jev-1.14' });
-  if ($('archive').checked) p.set('since', ARCHIVE_SINCE);
+  // Jev (the default here) is a decision model: its results carry the episode's own description, no written reason.
+  const p = new URLSearchParams({ q: $('q').value.trim(), collection: 'npr', limit: '10' });
+  if ($('model').value) p.set('ranking_model', $('model').value);
+  p.set('since', $('since').value || ARCHIVE_SINCE);
   if ($('fresh').checked) p.set('fresh', '365');
   return `${location.origin}/feed.xml?${p}`;
+}
+
+// What the search cost, from the feed's X-Cost-USD, X-Model-Calls, X-Unpriced-Calls and X-Cache headers.
+function cost(headers) {
+  if (headers.get('X-Cache') === 'hit') return 'cached, no cost';
+  const usd = Number(headers.get('X-Cost-USD') || 0), calls = Number(headers.get('X-Model-Calls') || 0);
+  const unpriced = Number(headers.get('X-Unpriced-Calls') || 0);
+  const shown = usd >= 0.01 ? usd.toFixed(3) : usd.toFixed(5);
+  return `$${shown} (${calls} model call${calls === 1 ? '' : 's'}${unpriced ? `, ${unpriced} unpriced` : ''})`;
+}
+
+// The models the service offers ("Auto" is its default, GPT-OSS 20B); a shared link's ?model= picks one.
+async function loadModels(wanted) {
+  try {
+    const { models } = await (await fetch('/api/models')).json();
+    $('model').replaceChildren(...models.map(m => new Option(m.label, m.id)));
+  } catch { /* the Jev option already in the page stays */ }
+  $('model').value = [...$('model').options].some(o => o.value === wanted) ? wanted : 'typesafe/jev-1.14';
 }
 
 const text = (node, tag) => node.getElementsByTagName(tag)[0]?.textContent?.trim() || '';
@@ -232,7 +252,7 @@ $('form').addEventListener('submit', async event => {
   event.preventDefault();
   pickedBar.show($('q').value.trim());   // however the topic arrived (typed, sample or shared link), the samples fold away while its results show
   const url = feedUrl();
-  history.replaceState(null, '', `?${new URLSearchParams({ q: $('q').value.trim(), ...($('archive').checked ? {} : { archive: '0' }), ...($('fresh').checked ? {} : { fresh: '0' }) })}`);
+  history.replaceState(null, '', `?${new URLSearchParams({ q: $('q').value.trim(), ...($('since').value ? { since: $('since').value } : {}), model: $('model').value, ...($('fresh').checked ? {} : { fresh: '0' }) })}`);
   $('feedurl').textContent = url;
   $('feed').style.display = 'block';
   $('copied').textContent = '';
@@ -240,10 +260,10 @@ $('form').addEventListener('submit', async event => {
   $('status').textContent = 'Searching every NPR episode…';
   $('results').replaceChildren();
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-store' });  // a browser-cached copy would repeat its first cost
     if (!response.ok) throw new Error(response.status === 429 ? 'Too many searches right now. Try again in a minute.' : `Search failed (${response.status})`);
     const count = render(await response.text());
-    $('status').textContent = count ? `${count} episode${count === 1 ? '' : 's'}, newest first` : 'No matching episodes. Try wording the topic differently.';
+    $('status').textContent = (count ? `${count} episode${count === 1 ? '' : 's'}, newest first` : 'No matching episodes. Try wording the topic differently.') + ` · ${cost(response.headers)}`;
   } catch (error) {
     $('status').textContent = error.message;
   } finally {
@@ -258,12 +278,16 @@ $('copy').addEventListener('click', async () => {
 
 // A shared link like /npr?q=... runs the same search.
 const initial = new URLSearchParams(location.search);
-if (initial.get('archive') === '0') $('archive').checked = false;
+// ?since=YYYY-MM-DD limits the search to episodes from that date on; the older ?archive=0 meant the last week.
+if (/^\d{4}-\d{2}-\d{2}$/.test(initial.get('since') || '')) $('since').value = initial.get('since');
+else if (initial.get('archive') === '0') $('since').value = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 if (initial.get('fresh') === '0') $('fresh').checked = false;
-if (initial.get('q')) {
-  $('q').value = initial.get('q');
-  $('form').requestSubmit();
-}
+loadModels(initial.get('model') || 'typesafe/jev-1.14').then(() => {
+  if (initial.get('q')) {
+    $('q').value = initial.get('q');
+    $('form').requestSubmit();
+  }
+});
 </script>
 </body>
 </html>

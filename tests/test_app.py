@@ -206,3 +206,17 @@ def test_a_feed_names_only_a_known_ranking_model(tmp_path):
         assert client.get("/feed.xml?q=rust&ranking_model=nope").status_code == 400
         # no OpenRouter key here: a model other than the default cannot be called, and the feed says so
         assert client.get("/feed.xml?q=rust&ranking_model=typesafe/jev-1.14").status_code == 503
+
+
+async def test_a_feed_says_what_it_cost(tmp_path):
+    services = make_services(tmp_path)
+    await services.store.insert_missing([make_item("1", "rust release", "rust", ingested=NOW - timedelta(days=1))])
+    services.index = await build_index(services.store, services.embedder, services.collections)
+    services.ready_at = NOW
+    services.start = lambda: None
+    with TestClient(create_app(services)) as client:
+        first = client.get("/feed.xml?q=rust")
+        assert first.status_code == 200 and "x-cache" not in first.headers
+        assert float(first.headers["x-cost-usd"]) >= 0 and int(first.headers["x-model-calls"]) >= 0
+        again = client.get("/feed.xml?q=rust")
+        assert again.headers["x-cache"] == "hit" and again.headers["x-cost-usd"] == "0.000000"
