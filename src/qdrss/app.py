@@ -30,7 +30,7 @@ from starlette.routing import Route
 # Pages change with each deploy; without this browsers reuse a stale copy.
 NO_CACHE = {"cache-control": "no-cache"}
 
-from . import nlweb, querylog, usage
+from . import nlweb, querylog, stations, usage
 from .activity import Activity, iso
 from .config import Config, load_config
 from .converse import rewrite, summarize
@@ -648,6 +648,26 @@ def create_app(services: Services) -> Starlette:
         # The same landing page for the NPR and public-radio podcasts collection.
         return FileResponse(STATIC / "npr.html", headers=NO_CACHE)
 
+    async def npr_feeds_page(_: Request) -> Response:
+        # Every feed of the NPR collection, grouped by station, with how current each is.
+        return FileResponse(STATIC / "npr-feeds.html", headers=NO_CACHE)
+
+    async def feeds_api(request: Request) -> Response:
+        """The feeds of one collection: each one's show, publisher and station (from the manifest's notes),
+        episode count, newest episode, last fetch and last fetch error (from the store)."""
+        collection = request.query_params.get("collection", "").strip()
+        names = sorted(name for name, c in services.collections.items() if c == collection)
+        if not names:
+            return JSONResponse({"error": f"unknown collection {collection!r}"}, status_code=400)
+        noted = stations.notes(services.config.sources_path, collection)
+        rows = await services.store.source_summary(names)
+        feeds = []
+        for row in rows:
+            show, publisher = noted.get(row["name"], (None, None))
+            feeds.append({**row, "title": row["title"] or show or row["name"], "publisher": publisher,
+                          "station": stations.station(publisher) if publisher else "Other"})
+        return JSONResponse({"collection": collection, "feeds": feeds}, headers=NO_CACHE)
+
     async def tal_page(_: Request) -> Response:
         # This American Life by section: results are passages, each with the second it starts at.
         return FileResponse(STATIC / "tal.html", headers=NO_CACHE)
@@ -703,6 +723,8 @@ def create_app(services: Services) -> Starlette:
             Route("/api/verticals", verticals),
             Route("/api/models", ranking_models),
             Route("/npr", npr),
+            Route("/npr/feeds", npr_feeds_page),
+            Route("/api/feeds", feeds_api),
             Route("/tal", tal_page),
             Route("/feed.xml", feed),
             Route("/collections", collections),

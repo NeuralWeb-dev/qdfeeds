@@ -159,6 +159,16 @@ class Store:
             {"name": r[0], "url": r[1], "last_fetch": r[2], "last_error": r[3]} for r in rows
         ]
 
+    async def source_summary(self, names: list[str]) -> list[dict]:
+        """For each named feed: its title, episode count, newest episode's date, last fetch and last error."""
+        marks = ",".join("?" * len(names))
+        rows = self.db.execute(
+            f"SELECT s.name, s.url, s.last_fetch, s.last_error, max(i.source_title), count(i.id), max(i.published_at) "
+            f"FROM sources s LEFT JOIN items i ON i.source = s.name WHERE s.name IN ({marks}) "
+            "GROUP BY s.name ORDER BY s.name", names).fetchall() if names else []
+        return [{"name": r[0], "url": r[1], "last_fetch": r[2], "last_error": r[3], "title": r[4], "episodes": r[5],
+                 "latest": r[6]} for r in rows]
+
     # --- embeddings ----------------------------------------------------------
 
     def embeddings(self, model: str, ids: list[str]) -> dict[str, np.ndarray]:

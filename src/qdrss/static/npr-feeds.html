@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPR feeds covered</title>
+<style>
+  :root { --fg: #1a1a1a; --muted: #666; --line: #ddd; --bg: #fff; --accent: #0b5fff; --tag: #eef3ff; --warn: #b45309; --bad: #b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #eee; --muted: #999; --line: #333; --bg: #111; --accent: #6ea0ff; --tag: #1d2a44; --warn: #f59e0b; --bad: #f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 760px; padding: 40px 16px 64px; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 20px; max-width: 620px; }
+  .topnav { text-align: right; font-size: 13px; margin: 0 0 14px; }
+  a { color: var(--accent); }
+  #summary { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  #filter { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0 4px; }
+  section { margin-top: 24px; }
+  h2 { font-size: 15px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+  h2 span { font-weight: 400; color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  td.n, td.d { white-space: nowrap; text-align: right; color: var(--muted); padding-left: 12px; }
+  td a { color: var(--fg); text-decoration: none; }
+  td a:hover { color: var(--accent); }
+  .pub { color: var(--muted); font-size: 12px; }
+  .old { color: var(--warn); }
+  .err { color: var(--bad); font-size: 12px; }
+</style>
+</head>
+<body>
+<p class="topnav"><a href="/npr">← Search NPR podcasts by topic</a></p>
+<h1>NPR feeds covered</h1>
+<p class="sub">Every NPR and public-radio show the topic search covers, grouped by the station or network that makes it. Each feed is checked for new episodes once a day.</p>
+<div id="summary">Loading…</div>
+<input id="filter" type="search" placeholder="Filter by show or station" aria-label="Filter by show or station">
+<div id="groups"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+const day = iso => iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+const ago = iso => {
+  if (!iso) return '';
+  const minutes = Math.round((Date.now() - new Date(iso)) / 6e4);
+  return minutes < 60 ? `${minutes} min ago` : minutes < 2880 ? `${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 1440)} days ago`;
+};
+
+function render(feeds, filter) {
+  const words = filter.toLowerCase().trim();
+  const shown = feeds.filter(f => !words || `${f.title} ${f.station} ${f.publisher || ''}`.toLowerCase().includes(words));
+  const groups = new Map();
+  for (const f of shown) (groups.get(f.station) || groups.set(f.station, []).get(f.station)).push(f);
+  // Stations with the most shows first; within one, the most recently updated show first.
+  const ordered = [...groups].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  $('groups').replaceChildren(...ordered.map(([name, list]) => {
+    list.sort((a, b) => (b.latest || '').localeCompare(a.latest || ''));
+    const section = document.createElement('section');
+    const h2 = document.createElement('h2');
+    h2.append(name, Object.assign(document.createElement('span'), { textContent: `${list.length} show${list.length === 1 ? '' : 's'}` }));
+    const table = document.createElement('table');
+    for (const f of list) {
+      const tr = table.insertRow();
+      const show = tr.insertCell();
+      const link = Object.assign(document.createElement('a'), { href: f.url, textContent: f.title, title: 'The show’s RSS feed' });
+      show.append(link);
+      if (f.publisher && f.publisher !== name) show.append(Object.assign(document.createElement('div'), { className: 'pub', textContent: f.publisher }));
+      if (f.last_error) show.append(Object.assign(document.createElement('div'), { className: 'err', textContent: `Last check failed: ${f.last_error}` }));
+      Object.assign(tr.insertCell(), { className: 'n', textContent: `${f.episodes.toLocaleString()} episodes` });
+      const latest = tr.insertCell();
+      latest.className = 'd' + (f.latest && Date.now() - new Date(f.latest) > 90 * DAY ? ' old' : '');
+      latest.textContent = `newest ${day(f.latest)}`;
+    }
+    section.append(h2, table);
+    return section;
+  }));
+}
+
+(async () => {
+  try {
+    const { feeds } = await (await fetch('/api/feeds?collection=npr')).json();
+    const recent = days => feeds.filter(f => f.latest && Date.now() - new Date(f.latest) < days * DAY).length;
+    const episodes = feeds.reduce((n, f) => n + f.episodes, 0);
+    const checked = feeds.map(f => f.last_fetch).filter(Boolean).sort().at(-1);
+    const failing = feeds.filter(f => f.last_error).length;
+    const stations = new Set(feeds.map(f => f.station)).size;
+    $('summary').textContent = `${feeds.length} shows from ${stations} stations and networks, ${episodes.toLocaleString()} episodes. `
+      + `${recent(7)} shows have a new episode this week, ${recent(30)} this month. Last checked ${ago(checked)}`
+      + (failing ? `; ${failing} feed${failing === 1 ? '' : 's'} failed the last check.` : '; every feed answered.')
+      + ' Shows with nothing new in 90 days are marked.';
+    render(feeds, '');
+    $('filter').addEventListener('input', () => render(feeds, $('filter').value));
+  } catch (error) {
+    $('summary').textContent = `Could not load the feeds (${error.message}).`;
+  }
+})();
+</script>
+</body>
+</html>

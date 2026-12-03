@@ -220,3 +220,18 @@ async def test_a_feed_says_what_it_cost(tmp_path):
         assert float(first.headers["x-cost-usd"]) >= 0 and int(first.headers["x-model-calls"]) >= 0
         again = client.get("/feed.xml?q=rust")
         assert again.headers["x-cache"] == "hit" and again.headers["x-cost-usd"] == "0.000000"
+
+
+async def test_the_feeds_of_a_collection(tmp_path):
+    services = make_services(tmp_path)
+    (tmp_path / "sources.yaml").write_text("ai:\n- name: s\n  url: https://a.test/f\n  # Shop Talk — KQED Studios; latest 2026-01-01\n")
+    await services.store.insert_missing([make_item("1", "rust release", "rust", ingested=NOW - timedelta(days=1))])
+    services.store.db.execute("INSERT OR IGNORE INTO sources (name, url, last_fetch) VALUES ('s', 'https://a.test/f', ?)",
+                              (NOW.isoformat(),))
+    services.start = lambda: None
+    with TestClient(create_app(services)) as client:
+        assert client.get("/api/feeds?collection=nope").status_code == 400
+        (feed,) = client.get("/api/feeds?collection=ai").json()["feeds"]
+        assert feed["name"] == "s" and feed["station"] == "KQED" and feed["publisher"] == "KQED Studios"
+        assert feed["episodes"] == 1 and feed["latest"] and feed["last_fetch"] and feed["last_error"] is None
+        assert client.get("/npr/feeds").status_code == 200
