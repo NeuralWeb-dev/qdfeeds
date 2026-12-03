@@ -2935,6 +2935,74 @@ npr:
 - name: npr_connections
   url: https://publicfeeds.net/f/11479/feed-rss.xml
   # Connections — WXXI; latest 2026-12-02
+# Added 2026-12-03: New York and Los Angeles stations beyond WNYC, KCRW and LAist (WFUV, WBGO, WSHU,
+# WLIW-FM, KPFK). KUSC, KJazz, KCSN and KCLU have no podcast with an episode this year.
+- name: npr_fuv_live_sessions
+  url: https://wfuv-web.streamguys1.com/content/fuvlive/fuv-live-sessions-apple-podcasts.xml
+  # FUV Live Sessions — WFUV; latest 2026-11-30
+- name: npr_pick_and_pod
+  url: https://wfuv-web.streamguys1.com/content/sports/pick-and-pod-apple-podcasts.xml
+  # Pick and Pod — WFUV; latest 2026-11-10
+- name: npr_fuv_fc
+  url: https://wfuv-web.streamguys1.com/content/sports/fuv-fc-apple-podcasts.xml
+  # FUV FC — WFUV; latest 2026-10-29
+- name: npr_all_in_a_women_s_sports_podcast
+  url: https://wfuv-web.streamguys1.com/content/sports/all-in-apple-podcasts.xml
+  # All In: A Women's Sports Podcast — WFUV; latest 2026-11-13
+- name: npr_what_s_what
+  url: https://wfuv-web.streamguys1.com/content/news/whatswhat.xml
+  # What's What — WFUV; latest 2026-12-03
+- name: npr_nosebleeds
+  url: https://wfuv-web.streamguys1.com/content/sports/nosebleeds-apple-podcasts.xml
+  # Nosebleeds — WFUV; latest 2026-10-30
+- name: npr_five_on_three
+  url: https://wfuv-web.streamguys1.com/content/sports/five-on-three-apple-podcasts.xml
+  # Five on Three — WFUV; latest 2026-11-16
+- name: npr_nfl_friday
+  url: https://wfuv-web.streamguys1.com/content/sports/nfl-friday-apple-podcasts.xml
+  # NFL Friday — WFUV; latest 2026-11-20
+- name: npr_college_gridiron
+  url: https://wfuv-web.streamguys1.com/content/sports/college-gridiron-apple-podcasts.xml
+  # College Gridiron — WFUV; latest 2026-11-19
+- name: npr_wbgo_journal_podcast
+  url: https://www.spreaker.com/show/5390542/episodes/feed
+  # WBGO Journal Podcast — WBGO; latest 2026-12-02
+- name: npr_the_art_of_the_story
+  url: https://www.spreaker.com/show/5965888/episodes/feed
+  # The Art of the Story — WBGO; latest 2026-12-02
+- name: npr_sportsjam_with_doug_doyle
+  url: https://www.spreaker.com/show/5385066/episodes/feed
+  # SportsJam with Doug Doyle — WBGO; latest 2026-11-25
+- name: npr_conversations_with_secretary_johnson
+  url: https://www.spreaker.com/show/6792090/episodes/feed
+  # Conversations with Secretary Johnson — WBGO; latest 2026-11-21
+- name: npr_making_contact
+  url: https://rss.libsyn.com/shows/23124/destinations/31912.xml
+  # Making Contact — KPFK (Pacifica); latest 2026-11-27
+- name: npr_after_all_things
+  url: https://www.wshu.org/podcast/after-all-things/rss.xml
+  # After All Things — WSHU; latest 2026-12-02
+- name: npr_baum_on_books
+  url: https://www.wshu.org/podcast/baum-on-books/rss.xml
+  # Baum on Books — WSHU; latest 2026-11-19
+- name: npr_david_bouchier_a_few_well_chosen_words
+  url: https://www.wshu.org/podcast/david-bouchier-a-few-well-chosen-words/rss.xml
+  # David Bouchier: A Few Well Chosen Words — WSHU; latest 2026-11-30
+- name: npr_good_at_heart
+  url: https://www.wshu.org/podcast/good-at-heart/rss.xml
+  # Good at Heart — WSHU; latest 2026-11-24
+- name: npr_long_story_short
+  url: https://www.wshu.org/podcast/long-story-short/rss.xml
+  # Long Story Short — WSHU; latest 2026-11-23
+- name: npr_off_the_path
+  url: https://www.wshu.org/podcast/off-the-path/rss.xml
+  # Off the Path — WSHU; latest 2026-10-30
+- name: npr_sunday_baroque_conversations
+  url: https://www.wshu.org/podcast/sunday-baroque-conversations/rss.xml
+  # Sunday Baroque Conversations — WSHU; latest 2026-12-01
+- name: npr_heart_of_the_east_end
+  url: https://feeds.captivate.fm/heart-ofthe-east-end/
+  # Heart of the East End — WLIW-FM (Peconic Public Broadcasting); latest 2026-12-02
 tal:
 # This American Life as passages with audio offsets, not one item per episode: the feed (latest 15) is expanded
 # through each episode's timed transcript (src/qdrss/tal.py); scripts/backfill_tal.py adds the history.
