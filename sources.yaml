@@ -1974,6 +1974,10 @@ npr:
 - name: npr_fresh_air
   url: https://feeds.npr.org/381444908/podcast.xml
   # Fresh Air — NPR; latest 2026-10-07
+# Hidden Brain left NPR in 2020 and is now independent; public-radio stations still carry it.
+- name: npr_hidden_brain
+  url: https://feeds.simplecast.com/kwWc0lhf
+  # Hidden Brain — Hidden Brain Media; latest 2026-11-30
 - name: npr_world_cafe_words_and_music_podcast
   url: https://feeds.npr.org/510008/podcast.xml
   # World Cafe Words and Music Podcast — NPR; latest 2026-10-06
@@ -3003,6 +3007,3019 @@ npr:
 - name: npr_heart_of_the_east_end
   url: https://feeds.captivate.fm/heart-ofthe-east-end/
   # Heart of the East End — WLIW-FM (Peconic Public Broadcasting); latest 2026-12-02
+# From npr.org's podcast directory (every category, checked 2026-12-03): each show the collection lacked
+# whose feed answers, from its npr.org page or, when that link is dead, Apple's directory; the publisher is
+# the station npr.org names. Finished series are included. Left out: 29 shows on kutkutx.studio and
+# thepublicsradio.org (a browser check), and 57 whose feed is missing, gone or refuses us.
+- name: npr_51_percent
+  url: https://feeds.castos.com/wmrw0
+  # 51 Percent — WAMC Northeast Public Radio; latest 2026-02-13
+- name: npr_a_bite_out_of_bethel
+  url: https://www.kyuk.org/podcast/a-bite-out-of-bethel/rss.xml
+  # A Bite Out Of Bethel — KYUK; latest 2021-11-18
+- name: npr_a_braver_way
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/3639479b-4551-458c-8a6d-b18e011955b4/a41f7818-3fbe-482b-b639-b18e011955d0/podcast.rss
+  # A Braver Way — KUOW; latest 2026-11-27
+- name: npr_a_closer_look
+  url: https://www.wdiy.org/podcast/a-closer-look/rss.xml
+  # A Closer Look — WDIY; latest 2026-09-28
+- name: npr_a_fork_in_the_road
+  url: https://gpb-rss.streamguys1.com/gpb/afitr-apple-podcasts.xml
+  # A Fork in the Road — GPB - Georgia Public Broadcasting; latest 2026-11-16
+- name: npr_a_harte_appetite
+  url: https://www.krcu.org/podcast/a-harte-appetite/rss.xml
+  # A Harte Appetite — KRCU Public Radio; latest 2026-11-30
+- name: npr_a_man_made_disaster
+  url: https://feeds.transistor.fm/a-man-made-disaster
+  # A Man-Made Disaster — BPR News; latest 2026-11-09
+- name: npr_a_minute_with_miles
+  url: https://www.southcarolinapublicradio.org/podcast/a-minute-with-miles/rss.xml
+  # A Minute with Miles — SCPR News & Music; latest 2023-08-18
+- name: npr_a_moment_of_science
+  url: https://f.prxu.org/4317/feed-rss.xml
+  # A Moment of Science — WFIU; latest 2026-12-03
+- name: npr_a_music_of_their_own
+  url: https://feeds.feedburner.com/amusicoftheirown
+  # A Music of Their Own — CapRadio News; latest 2023-03-06
+- name: npr_a_musical_life
+  url: https://www.kmuw.org/podcast/a-musical-life/rss.xml
+  # A Musical Life — KMUW; latest 2021-03-12
+- name: npr_a_people_s_history_of_kansas_city
+  url: https://www.kcur.org/podcast/a-peoples-history-of-kansas-city/rss.xml
+  # A People's History of Kansas City — KCUR; latest 2026-11-23
+- name: npr_a_real_piece_of_work
+  url: https://wvik-rss.streamguys1.com/wvikfm/a-real-piece-of-work.xml
+  # A Real Piece of Work — WVIK, Quad Cities NPR; latest 2026-11-02
+- name: npr_a_i_nation
+  url: https://whyy.org/podcast-feeds/a-i-nation/feed/?redirect=no
+  # A.I. Nation — WHYY; latest 2021-05-28
+- name: npr_accents
+  url: https://www.wuky.org/podcast/accents/rss.xml
+  # Accents — WUKY; latest 2026-12-02
+- name: npr_access_utah
+  url: https://www.upr.org/podcast/access-utah/rss.xml
+  # Access Utah — Utah Public Radio; latest 2026-12-01
+- name: npr_acoustic_interlude_sessions
+  url: https://radiolive.org/podcasts/ai/ais.xml
+  # Acoustic Interlude Sessions — WUWF; latest 2024-01-03
+- name: npr_active_lehigh_valley
+  url: https://www.wdiy.org/podcast/active-lehigh-valley/rss.xml
+  # Active Lehigh Valley — WDIY; latest 2026-11-12
+- name: npr_adapt
+  url: https://news.wjct.org/podcast/adapt/rss.xml
+  # ADAPT — WJCT News 89.9; latest 2021-10-06
+- name: npr_after_hours
+  url: https://www.omnycontent.com/d/playlist/430e4218-cd53-415e-9b8c-aff800c35258/4ec399ae-a1ee-470b-a9d6-b067015a26ee/3104c8ae-43af-48e3-a89b-b067015da33c/podcast.rss
+  # After Hours — Tri States Public Radio; latest 2026-11-30
+- name: npr_after_the_score
+  url: https://www.wosu.org/after-the-score.rss
+  # After The Score — WOSU 89.7 NPR News; latest 2016-09-30
+- name: npr_al_aire_con_kunr
+  url: https://www.kunr.org/podcast/al-aire/rss.xml
+  # Al Aire con KUNR — KUNR Public Radio; latest 2026-05-05
+- name: npr_alabama_aloud_with_don_noble
+  url: https://feed.podbean.com/alabamaaloudwithdonnoble/feed.xml
+  # Alabama Aloud with Don Noble — Troy Public Radio; latest 2026-11-24
+- name: npr_all_things_new_orleans
+  url: https://rss.libsyn.com/shows/616260/destinations/5375435.xml
+  # All Things New Orleans — WWNO - New Orleans Public Radio; latest 2025-11-26
+- name: npr_all_about_books
+  url: https://www.spreaker.com/show/4876876/episodes/feed
+  # All About Books — Nebraska Public Media; latest 2026-12-02
+- name: npr_all_arts_radio_hour
+  url: https://feeds.captivate.fm/allarts-radio-hour/
+  # ALL ARTS Radio Hour — WLIW; latest 2025-10-18
+- name: npr_all_the_presidents_lawyers
+  url: https://allthepresidentslawyers-feed.kcrw.com/
+  # All the Presidents' Lawyers — KCRW; latest 2021-11-25
+- name: npr_american_grooves_radio_hour_hosted_by_joe_lauro
+  url: https://feeds.captivate.fm/american-grooves/
+  # AMERICAN GROOVES RADIO HOUR hosted by JOE LAURO — WLIW; latest 2024-07-19
+- name: npr_american_songster_radio
+  url: https://feedpress.me/WUNC_americansongster
+  # American Songster Radio — WUNC News; latest 2018-11-09
+- name: npr_amplifier
+  url: https://www.wfae.org/podcast/amplifier/rss.xml
+  # Amplifier — WFAE; latest 2022-02-24
+- name: npr_an_arm_and_a_leg
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/4205721b-1235-43c8-b81c-b2330147e075/65cdb38a-4579-4932-b541-b2330147e0a4/podcast.rss
+  # An Arm and a Leg — KUOW; latest 2026-11-24
+- name: npr_an_artist_s_perspective
+  url: https://www.kmuw.org/podcast/art-review/rss.xml
+  # An Artist's Perspective — KMUW; latest 2024-01-03
+- name: npr_and_another_thing_podcast
+  url: https://www.nepm.org/podcast/and-another-thing-podcast/rss.xml
+  # And Another Thing Podcast — 88.5 NEPM; latest 2022-02-03
+- name: npr_animal_airwaves
+  url: https://podcasts.ufhealth.org/category/animal-airwaves/feed/
+  # Animal Airwaves — WUFT 89.1/90.1 NPR News/Talk for North Florida; latest 2026-11-27
+- name: npr_ann_delisi_s_essential_conversations
+  url: https://feed.cdnstream1.com/zjb/feed/download/9f/17/d2/9f17d212-9f64-4049-8ddf-622683fcc8fd.xml
+  # Ann Delisi's Essential Conversations — WDET 101.9 FM; latest 2021-07-30
+- name: npr_aquathread
+  url: https://www.wuga.org/aquathread/rss.xml
+  # Aquathread — WUGA; latest 2023-11-03
+- name: npr_are_we_there_yet
+  url: https://www.cfpublic.org/podcast/are-we-there-yet/rss.xml
+  # Are We There Yet? — Central Florida Public Media; latest 2026-12-01
+- name: npr_arizona_edition
+  url: https://www.kawc.org/podcast/arizona-edition/rss.xml
+  # Arizona Edition — KAWC News; latest 2026-11-30
+- name: npr_around_the_lakes
+  url: https://www.wsiu.org/podcast/around-the-lakes/rss.xml
+  # Around the Lakes — WSIU Public Radio; latest 2026-11-24
+- name: npr_art_on_the_air
+  url: https://www.lakeshorepublicmedia.org/podcast/art-on-the-air/rss.xml
+  # Art On The Air — Lakeshore Public Media; latest 2026-09-02
+- name: npr_art_outside
+  url: https://whyy-rss.streamguys1.com/podcast/art-outside.xml
+  # Art Outside — WHYY; latest 2024-11-27
+- name: npr_arts_letters
+  url: https://www.ualrpublicradio.org/podcast/arts-letters/rss.xml
+  # Arts & Letters — Little Rock Public Radio; latest 2026-08-11
+- name: npr_arts_on_the_airwaves
+  url: https://www.kunr.org/podcast/arts-on-the-airwaves/rss.xml
+  # Arts on the Airwaves — KUNR Public Radio; latest 2026-05-11
+- name: npr_arts_scene
+  url: https://www.ualrpublicradio.org/podcast/arts-scene/rss.xml
+  # Arts Scene — Little Rock Public Radio; latest 2021-09-27
+- name: npr_artscene_with_erika_funke
+  url: https://www.wvia.org/podcast/artscene-with-erika-funke/rss.xml
+  # ArtScene with Erika Funke — WVIA; latest 2026-12-02
+- name: npr_as_we_speak_with_david_sanborn
+  url: https://www.wbgo.org/podcast/as-we-speak-with-david-sanborn/rss.xml
+  # As We Speak with David Sanborn — WBGO; latest 2025-01-07
+- name: npr_ask_a_physical_therapist
+  url: https://www.kdnk.org/podcast/ask-a-physical-therapist/rss.xml
+  # Ask a Physical Therapist — KDNK; latest 2025-01-23
+- name: npr_ask_me_another
+  url: https://feeds.npr.org/510299/podcast.xml
+  # Ask Me Another — NPR; latest 2022-01-28
+- name: npr_aspen_public_radio_newscast
+  url: https://www.aspenpublicradio.org/podcast/aspen-public-radio-n/rss.xml
+  # Aspen Public Radio Newscast — Aspen Public Radio; latest 2026-12-03
+- name: npr_at_the_movies
+  url: https://www.wdiy.org/podcast/at-the-movies/rss.xml
+  # At the Movies — WDIY; latest 2026-11-30
+- name: npr_athens_news_matters_podcast
+  url: https://www.wuga.org/podcast/athens-news-matters/rss.xml
+  # Athens News Matters (Podcast) — WUGA; latest 2026-11-21
+- name: npr_athens_today_from_wuga_news
+  url: https://www.wuga.org/athenstoday/rss.xml
+  # Athens Today: From WUGA News — WUGA; latest 2024-03-26
+- name: npr_attribution_with_bob_mckinnon
+  url: https://rss.libsyn.com/shows/308921/destinations/2476877.xml
+  # Attribution with Bob McKinnon — WLIW; latest 2025-07-16
+- name: npr_augmented_humanity_podcast
+  url: https://www.kunm.org/podcast/augmented-humanity/rss.xml
+  # Augmented Humanity Podcast — KUNM; latest 2025-09-10
+- name: npr_back_talk
+  url: https://www.wcbe.org/podcast/back-talk/rss.xml
+  # Back Talk — WCBE 90.5FM; latest 2026-11-23
+- name: npr_backroad_weekly
+  url: https://www.krcu.org/podcast/backroad-weekly/rss.xml
+  # Backroad Weekly — KRCU Public Radio; latest 2026-12-03
+- name: npr_backspin_milwaukee_s_first_hip_hop_song
+  url: https://publicfeeds.net/f/13392/backspin
+  # Backspin: Milwaukee's First Hip-Hop Song — Radio Milwaukee; latest 2019-07-15
+- name: npr_banned
+  url: https://publicfeeds.net/f/1446/feed-rss.xml
+  # Banned — WRKF Baton Rouge Public Radio; latest 2024-04-12
+- name: npr_bare_bones_approach_to_better_health
+  url: https://www.wets.org/podcast/bare-bones-approach-to-better-health/rss.xml
+  # Bare Bones Approach To Better Health — WETS; latest 2025-04-23
+- name: npr_basement_beats
+  url: https://feeds.cloud.kpbs.org/basement-beats
+  # Basement Beats — KPBS Radio; latest 2026-11-30
+- name: npr_bayou_to_beltway
+  url: https://www.kedm.org/podcast/bayou-to-beltway/rss.xml
+  # Bayou to Beltway — KEDM Public Radio; latest 2026-11-23
+- name: npr_between_the_lakes
+  url: https://www.wcmu.org/BetweenTheLakes/rss.xml
+  # Between the Lakes — WCMU; latest 2026-11-28
+- name: npr_beyond_the_art
+  url: https://feeds.captivate.fm/beyond-the-art/
+  # Beyond the Art — KOSU; latest 2026-11-12
+- name: npr_black_house_black_joy
+  url: https://www.wbgo.org/podcast/black-house-black-joy/rss.xml
+  # Black House Black Joy — WBGO; latest 2023-06-29
+- name: npr_blacklands_cafe_podcast
+  url: https://www.ketr.org/podcast/blacklands-cafe/rss.xml
+  # Blacklands Cafe Podcast — 88.9 KETR; latest 2022-07-29
+- name: npr_blanket_fort_radio_theater
+  url: https://www.wsiu.org/podcast/blanket-fort-radio-theater/rss.xml
+  # Blanket Fort Radio Theater — WSIU Public Radio; latest 2022-04-21
+- name: npr_blue_dot
+  url: https://www.mynspr.org/podcast/blue-dot/rss.xml
+  # Blue Dot — North State Public Radio; latest 2026-11-24
+- name: npr_bodies
+  url: https://rss.libsyn.com/shows/603170/destinations/5249945.xml
+  # Bodies — KCRW; latest 2023-06-07
+- name: npr_book_nook
+  url: https://www.wyso.org/podcast/book-nook/rss.xml
+  # Book Nook — WYSO; latest 2026-12-02
+- name: npr_book_public
+  url: https://www.tpr.org/podcast/book-public/rss.xml
+  # Book Public — Texas Public Radio; latest 2026-12-02
+- name: npr_books_whatnot
+  url: https://www.kmuw.org/podcast/books-whatnot/rss.xml
+  # Books & Whatnot — KMUW; latest 2025-09-15
+- name: npr_bookworm
+  url: https://feed.cdnstream1.com/zjb/feed/download/d3/97/17/d3971730-d5ad-45ad-8956-7a14c66de64b.xml
+  # Bookworm — KCRW; latest 2023-09-20
+- name: npr_booming
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/90258327-0c31-4a1b-b71e-b0f301897c30/0256f831-6b38-4e02-909a-b0f3018ad0c1/podcast.rss
+  # Booming — KUOW; latest 2026-12-02
+- name: npr_border_health_horizons
+  url: https://www.ktep.org/podcast/border-health-horizons/rss.xml
+  # Border Health Horizons — KTEP; latest 2026-03-27
+- name: npr_both_sides_of_the_aisle
+  url: https://www.upr.org/podcast/both-sides-of-the-aisle/rss.xml
+  # Both Sides of the Aisle — Utah Public Radio; latest 2026-12-03
+- name: npr_bpr_news_presents
+  url: https://www.bpr.org/podcast/bpr-news-presents/rss.xml
+  # BPR News Presents — BPR News; latest 2026-09-30
+- name: npr_breakdown_turning_anguish_into_action
+  url: https://www.mainepublic.org/podcast/breakdown/rss.xml
+  # Breakdown: Turning Anguish Into Action — Maine Public News; latest 2024-12-31
+- name: npr_bright_moments
+  url: https://www.wbgo.org/podcast/bright-moments-podcast/rss.xml
+  # Bright Moments — WBGO; latest 2024-08-15
+- name: npr_broadway_to_main_street
+  url: https://rss.libsyn.com/shows/112060/destinations/624820.xml
+  # Broadway to Main Street — WLIW; latest 2026-11-22
+- name: npr_brood_x_the_cicada_podcast
+  url: https://www.wvxu.org/podcast/brood-x/rss.xml
+  # Brood X: The Cicada Podcast — 91.7 WVXU; latest 2021-07-29
+- name: npr_bundyville_the_remnant
+  url: https://www.spreaker.com/show/2909285/episodes/feed
+  # Bundyville: The Remnant — OPB; latest 2024-08-21
+- name: npr_buried
+  url: https://feeds.simplecast.com/B_5_xFWZ
+  # Buried — 88.9 KETR; latest 2022-06-08
+- name: npr_business_review
+  url: https://www.kwbu.org/podcast/business-review/rss.xml
+  # Business Review — KWBU; latest 2024-05-23
+- name: npr_butter_pecan_podcast
+  url: https://feeds.lpm.org/butterpecanpodcast
+  # Butter Pecan Podcast — LPM News; latest 2022-03-25
+- name: npr_by_special_invitation_from_wskg
+  url: https://feeds.soundcloud.com/users/soundcloud:users:469443933/sounds.rss
+  # By Special Invitation From WSKG — WSKG News; latest 2023-01-11
+- name: npr_bytemarks_caf
+  url: https://www.hawaiipublicradio.org/podcast/bytemarks-cafe/rss.xml
+  # Bytemarks Café — HPR-1 News/Talk; latest 2026-11-28
+- name: npr_caffe_lena_60_years_of_song
+  url: https://www.wextradio.org/podcast/caffe-lena-60-years-of-song/rss.xml
+  # Caffe Lena: 60 Years of Song — WEXT; latest 2020-12-24
+- name: npr_caf_concerts
+  url: https://feeds.simplecast.com/RISHPioX
+  # Café Concerts — WNYC; latest 2015-08-17
+- name: npr_caliber_60
+  url: https://www.tpr.org/podcast/caliber-60-a-podcast-about-the-flow-of-avocados-guns-and-people/rss.xml
+  # Caliber 60 — Texas Public Radio; latest 2023-05-10
+- name: npr_calibre_60_espa_ol
+  url: https://www.tpr.org/podcast/calibre-60/rss.xml
+  # Calibre 60 (Español) — Texas Public Radio; latest 2023-05-18
+- name: npr_california_city
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/468867c8-0c9c-4462-8a67-ab650177a908/da574bfc-98e2-46a8-9993-ab65017807e6/podcast.rss
+  # California City — LAist 89.3; latest 2026-11-27
+- name: npr_california_love_for_npr_one
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/5f1ba8d1-a969-4207-8ddc-abd40126d534/3fac8f80-4246-4f3a-910a-afb9000dab51/podcast.rss
+  # California Love For NPR One — LAist 89.3; latest 2020-08-17
+- name: npr_campaign_beat
+  url: https://www.mtpr.org/podcast/campaign-beat/rss.xml
+  # Campaign Beat — Montana Public Radio; latest 2026-11-07
+- name: npr_campbell_conversations
+  url: https://www.wrvo.org/campbell-conversations/rss.xml
+  # Campbell Conversations — WRVO; latest 2026-11-21
+- name: npr_can_do_essential_business_lessons
+  url: https://www.mtpr.org/podcast/can-do-essential-business-lessons/rss.xml
+  # Can Do: Essential Business Lessons — Montana Public Radio; latest 2022-07-18
+- name: npr_candidate_me
+  url: https://feeds.feedburner.com/candidateme
+  # Candidate ME — WFAE; latest 2020-10-24
+- name: npr_canned_peaches
+  url: https://feedpress.me/cannedpeaches
+  # Canned Peaches — KBIA 91.3 FM; latest 2023-12-20
+- name: npr_cape_fear_rundown
+  url: https://www.whqr.org/podcast/cape-fear-rundown/rss.xml
+  # Cape Fear Rundown — WHQR; latest 2024-06-16
+- name: npr_capital_report
+  url: https://news.wfsu.org/podcast/capital-report/rss.xml
+  # Capital Report — WFSU; latest 2026-11-27
+- name: npr_capitol_avenue_with_ebong_udoma
+  url: https://www.wshu.org/podcast/capitol-avenue-with-ebong-udoma/rss.xml
+  # Capitol Avenue with Ebong Udoma — WSHU; latest 2021-08-13
+- name: npr_capitol_insider
+  url: https://www.kgou.org/podcast/capitol-insider/rss.xml
+  # Capitol Insider — KGOU; latest 2026-11-27
+- name: npr_capitol_notes
+  url: https://publicfeeds.net/f/10818/feed-rss.xml
+  # Capitol Notes — WUWM 89.7 FM; latest 2026-11-23
+- name: npr_capitol_talk
+  url: https://www.mtpr.org/podcast/capitol-talk/rss.xml
+  # Capitol Talk — Montana Public Radio; latest 2025-05-03
+- name: npr_carbon_valley
+  url: http://feeds.feedburner.com/carbonvalley
+  # Carbon Valley — Wyoming Public Radio News; latest 2021-07-20
+- name: npr_cardinal_compass_campus_community_conversations
+  url: https://publicfeeds.net/f/289/public/feed-rss.xml
+  # Cardinal Compass: Campus & Community Conversations — Indiana Public Radio; latest 2026-11-23
+- name: npr_caucus_land
+  url: https://www.iowapublicradio.org/podcast/caucus-land/rss.xml
+  # Caucus Land — Iowa Public Radio; latest 2023-12-19
+- name: npr_ccns_update
+  url: https://anchor.fm/s/3fe47fac/podcast/rss
+  # CCNS Update — KUNM; latest 2026-12-03
+- name: npr_centennial_sounds
+  url: https://www.cpr.org/rss/centennial-sounds.podcast.rss
+  # Centennial Sounds — CPR News; latest 2019-12-20
+- name: npr_central_florida_seen_heard
+  url: https://www.cfpublic.org/podcast/central-florida-seen-heard/rss.xml
+  # Central Florida Seen & Heard — Central Florida Public Media; latest 2026-08-06
+- name: npr_central_standard
+  url: https://www.kcur.org/podcast/central-standard/rss.xml
+  # Central Standard — KCUR; latest 2020-04-10
+- name: npr_ch_ai_brews
+  url: https://publicfeeds.net/f/10192/feed-rss.xml
+  # CH-AI Brews — WUTC; latest 2025-02-24
+- name: npr_changing_with_the_seasons
+  url: https://www.wxpr.org/podcast/changing-with-the-seasons/rss.xml
+  # Changing with the Seasons — WXPR; latest 2026-12-03
+- name: npr_charlie_s_music_shop
+  url: https://wvik-rss.streamguys1.com/wvikfm/charlies-music-shop.xml
+  # Charlie's Music Shop — WVIK, Quad Cities NPR; latest 2026-11-29
+- name: npr_chasing_the_dream
+  url: https://feeds.captivate.fm/chasing-the-dream/
+  # Chasing The Dream — WLIW; latest 2022-12-13
+- name: npr_check_the_pantry
+  url: https://www.kbbi.org/podcast/check-the-pantry/rss.xml
+  # Check the Pantry — KBBI; latest 2022-01-30
+- name: npr_chemical_world
+  url: https://www.kdnk.org/podcast/chemical-world/rss.xml
+  # Chemical World — KDNK; latest 2026-08-10
+- name: npr_chirp_chat
+  url: https://publicfeeds.net/f/11643/feed-rss.xml
+  # Chirp Chat — WUWM 89.7 FM; latest 2026-11-13
+- name: npr_chronic_catastrophe
+  url: https://feeds.soundcloud.com/users/soundcloud:users:291484739/sounds.rss
+  # Chronic Catastrophe — KRCB; latest 2021-10-06
+- name: npr_cinebuds
+  url: https://publicfeeds.net/f/13395/cinebuds
+  # Cinebuds — Radio Milwaukee; latest 2026-12-02
+- name: npr_cinema_chat
+  url: https://www.wemu.org/podcast/cinema-chat/rss.xml
+  # Cinema Chat — 89.1 WEMU; latest 2026-12-03
+- name: npr_cinema_junkie
+  url: https://feeds.cloud.kpbs.org/cinema-junkie
+  # Cinema Junkie — KPBS Radio; latest 2026-11-24
+- name: npr_clarinet_corner
+  url: https://feed.podbean.com/clarinetcorner/feed.xml
+  # Clarinet Corner — Troy Public Radio; latest 2026-10-06
+- name: npr_clase_del_2025
+  url: https://www.spreaker.com/show/2654286/episodes/feed
+  # Clase Del 2025 — OPB; latest 2017-12-12
+- name: npr_classical_extempore
+  url: https://www.azpm.org/podcast/extempore/rss.xml
+  # Classical Extempore — NPR 89.1; latest 2026-11-30
+- name: npr_classical_sprouts
+  url: https://www.interlochenpublicradio.org/podcast/classical-sprouts/rss.xml
+  # Classical Sprouts — IPR News; latest 2024-05-20
+- name: npr_classical_wsmr_florida_s_classical_music_station
+  url: https://publicfeeds.net/f/9671/feed-rss.xml
+  # Classical WSMR - Florida's Classical Music Station — WUSF 89.7; latest 2026-11-25
+- name: npr_classiclectic
+  url: https://www.wnmufm.org/podcast/classiclectic/rss.xml
+  # Classiclectic — Public Radio 90, WNMU-FM; latest 2021-09-03
+- name: npr_closing_market_report
+  url: https://feeds.transistor.fm/closing-market-report
+  # Closing Market Report — Illinois Public Media - WILL; latest 2026-12-03
+- name: npr_coast_to_canopy
+  url: https://news.wfsu.org/podcast/coast-to-canopy/rss.xml
+  # Coast to Canopy — WFSU; latest 2026-10-22
+- name: npr_coffee_at_kyuk
+  url: https://www.kyuk.org/podcast/coffee-at-kyuk/rss.xml
+  # Coffee at KYUK — KYUK; latest 2026-11-19
+- name: npr_coffee_table
+  url: https://www.kbbi.org/podcast/coffee-table/rss.xml
+  # Coffee Table — KBBI; latest 2026-11-11
+- name: npr_colorado_in_depth
+  url: https://pod.cpr.org/coloradoindepth/
+  # Colorado In Depth — CPR News; latest 2026-10-26
+- name: npr_commodity_week
+  url: https://feeds.transistor.fm/commodity-week
+  # Commodity Week — Illinois Public Media - WILL; latest 2026-11-26
+- name: npr_common_ground_with_jane_whitney
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/d75d19d2-7455-4e78-a3fc-ad2400e50e5d/cfe793b2-c613-4577-971b-ad2400e64751/podcast.rss
+  # Common Ground with Jane Whitney — Connecticut Public Radio; latest 2021-11-21
+- name: npr_communigator_podcast
+  url: https://www.wuft.org/podcast/communigator-podcast/rss.xml
+  # CommuniGator Podcast — WUFT 89.1/90.1 NPR News/Talk for North Florida; latest 2026-02-24
+- name: npr_community_voices
+  url: https://www.nprillinois.org/podcast/community-voices/rss.xml
+  # Community Voices — NPR Illinois 91.9 UIS; latest 2026-12-02
+- name: npr_conductor_s_notes_podcasts
+  url: https://publicfeeds.net/f/11742/feed-rss.xml
+  # Conductor's Notes Podcasts — Classical WMHT; latest 2021-12-06
+- name: npr_congressional_interviews
+  url: https://www.kasu.org/podcast/congressional-interviews/rss.xml
+  # Congressional Interviews — KASU; latest 2020-07-13
+- name: npr_conrad_s_corner
+  url: https://www.wyso.org/podcast/conrads-corner/rss.xml
+  # Conrad's Corner — WYSO; latest 2025-08-04
+- name: npr_consumer_handbook
+  url: https://www.krcu.org/podcast/consumer-handbook/rss.xml
+  # Consumer Handbook — KRCU Public Radio; latest 2026-12-02
+- name: npr_control_f
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/6fe5b8a8-e746-4705-b2c0-b3c2017bf34b/8248f7bb-a601-4f1b-b406-b3c2017bf802/podcast.rss
+  # Control F — KUOW; latest 2026-12-02
+- name: npr_conversations_on_mpb
+  url: https://feeds.acast.com/public/shows/5cffdbed5d22166347cec3d8
+  # Conversations on MPB — MPB Think Radio; latest 2020-07-22
+- name: npr_conversations_with_creative_waco
+  url: https://www.kwbu.org/podcast/conversations-with-creative-waco/rss.xml
+  # Conversations With Creative Waco — KWBU; latest 2026-10-30
+- name: npr_conversations_with_sydney
+  url: https://www.wbgo.org/podcast/conversations-with-sydney/rss.xml
+  # Conversations with Sydney — WBGO; latest 2025-09-15
+- name: npr_cooking_with_fire
+  url: https://www.kmuw.org/podcast/cooking-with-fire/rss.xml
+  # Cooking With Fire — KMUW; latest 2024-12-20
+- name: npr_cool_science_radio
+  url: https://www.kpcw.org/podcast/cool-science-radio/rss.xml
+  # Cool Science Radio — KPCW; latest 2026-12-03
+- name: npr_cosby_unraveled
+  url: https://whyy.org/podcast-feeds/cosby-unraveled/feed/?redirect=no
+  # Cosby Unraveled — WHYY; latest 2021-07-01
+- name: npr_cover_story_with_stephanie_shonekan
+  url: https://feed.cdnstream1.com/zjb/feed/download/e3/dc/83/e3dc83a2-6bcc-4ef8-a347-ada45868179e.xml
+  # Cover Story with Stephanie Shonekan — KBIA 91.3 FM; latest 2026-01-02
+- name: npr_covid_brief
+  url: https://www.kbbi.org/podcast/covid-brief/rss.xml
+  # COVID Brief — KBBI; latest 2022-06-02
+- name: npr_create_state
+  url: https://www.kasu.org/podcast/create-state/rss.xml
+  # Create @State — KASU; latest 2022-02-03
+- name: npr_created_equal
+  url: https://feed.cdnstream1.com/zjb/feed/download/55/2d/5e/552d5eca-24f9-4874-94b8-f07bdcaa4950.xml
+  # Created Equal — WDET 101.9 FM; latest 2024-11-18
+- name: npr_creative_spark
+  url: https://feeds.megaphone.fm/TPG3674920142
+  # Creative Spark — WLIW; latest 2026-11-06
+- name: npr_creative_impact
+  url: https://www.wemu.org/podcast/creative-impact/rss.xml
+  # creative:impact — 89.1 WEMU; latest 2024-12-17
+- name: npr_creature_comforts
+  url: https://feeds.acast.com/public/shows/5cd42df8e8b7d3577670d4a1
+  # Creature Comforts — MPB Think Radio; latest 2025-12-18
+- name: npr_creep
+  url: https://creep.feed.wunc.org/
+  # CREEP — WUNC News; latest 2022-10-18
+- name: npr_cruise_town
+  url: https://rss.libsyn.com/shows/222053/destinations/1620728.xml
+  # Cruise Town — KTOO; latest 2021-07-21
+- name: npr_cultivating_place
+  url: https://feedpress.me/cultivatingplace
+  # Cultivating Place — North State Public Radio; latest 2026-12-03
+- name: npr_cultural_manifesto
+  url: https://wfyi-rss.streamguys1.com/cman/cultural-manifesto.xml
+  # Cultural Manifesto — WFYI Public Media; latest 2026-12-02
+- name: npr_cultural_shorts
+  url: https://www.kmuw.org/podcast/cultural-shorts/rss.xml
+  # Cultural Shorts — KMUW; latest 2021-06-11
+- name: npr_dakota_political_junkies
+  url: https://www.sdpb.org/podcast/dakota-political-junkies/rss.xml
+  # Dakota Political Junkies — SDPB; latest 2026-11-18
+- name: npr_dave_lawrence_interviews
+  url: https://www.hawaiipublicradio.org/podcast/dave-lawrence-interviews/rss.xml
+  # Dave Lawrence Interviews — HPR-1 News/Talk; latest 2026-11-20
+- name: npr_david_and_art
+  url: https://www.kwbu.org/podcast/david-and-art/rss.xml
+  # David and Art — KWBU; latest 2026-11-30
+- name: npr_deep_south_dining
+  url: https://feeds.acast.com/public/shows/5c7d614909e215fd7b527542
+  # Deep South Dining — MPB Think Radio; latest 2026-12-01
+- name: npr_deeper_shade_of_green
+  url: https://www.waer.org/podcast/deeper-shade-of-green/rss.xml
+  # Deeper Shade of Green — WAER; latest 2026-07-31
+- name: npr_defining_moments_podcast_conversations_about_health_and_heal
+  url: https://ohio.streamguys1.com/DefiningMoments/DefiningMoments.xml
+  # Defining Moments Podcast: Conversations about Health and Healing — WOUB Public Media; latest 2025-09-29
+- name: npr_deliberate_indifference
+  url: https://www.deliberateindifference.org/episodes?format=rss
+  # Deliberate Indifference — WBHM 90.3 FM; latest 2022-06-29
+- name: npr_democracy_optimist
+  url: https://www.weku.org/podcast/democracy-optimist/rss.xml
+  # Democracy Optimist — WEKU; latest 2026-11-02
+- name: npr_depicting_the_invisible
+  url: https://www.wcbe.org/podcast/depicting-the-invisible/rss.xml
+  # Depicting the Invisible — WCBE 90.5FM; latest 2022-02-11
+- name: npr_derailed
+  url: https://www.wpr.org/podcasts/derailed/rss.xml
+  # Derailed — WPR News; latest 2019-11-26
+- name: npr_desert_air
+  url: https://knpr.org/podcast/desert-air/rss.xml
+  # Desert Air — KNPR News; latest 2026-11-01
+- name: npr_design_and_architecture
+  url: https://feed.cdnstream1.com/zjb/feed/download/5e/c9/f3/5ec9f398-e9ca-4637-a562-772e73c9ea33.xml
+  # Design and Architecture — KCRW; latest 2020-11-06
+- name: npr_detention_by_design
+  url: https://feeds.megaphone.fm/WLRN3353747995
+  # Detention By Design — WLRN; latest 2022-10-11
+- name: npr_detroit_today_with_stephen_henderson
+  url: https://feed.cdnstream1.com/zjb/feed/download/e4/ec/90/e4ec90e5-921e-4724-92ba-02b79a1253ee.xml
+  # Detroit Today with Stephen Henderson — WDET 101.9 FM; latest 2024-03-15
+- name: npr_diane_rehm_on_my_mind
+  url: https://onmymind.feeds.wamu.org
+  # Diane Rehm: On My Mind — WAMU 88.5; latest 2025-05-08
+- name: npr_digging_in
+  url: https://knpr.org/podcast/digging-in/rss.xml
+  # Digging In — KNPR News; latest 2026-11-24
+- name: npr_discover_nature
+  url: https://www.krcu.org/podcast/discover-nature/rss.xml
+  # Discover Nature — KRCU Public Radio; latest 2026-11-29
+- name: npr_document
+  url: https://feeds.megaphone.fm/TPG6961002860
+  # Document — NHPR; latest 2026-10-21
+- name: npr_documentary_of_the_week
+  url: https://feeds.simplecast.com/yy4RmI7n
+  # Documentary of the Week — WNYC; latest 2025-05-09
+- name: npr_doin_it_our_way
+  url: https://anchor.fm/s/7b629f0/podcast/rss
+  # Doin' It Our Way — St. Louis Public Radio; latest 2021-11-27
+- name: npr_dolly_parton_s_america
+  url: https://feeds.simplecast.com/kZ0W9vjc
+  # Dolly Parton's America — WNYC; latest 2019-12-31
+- name: npr_double_take
+  url: https://www.wcbe.org/podcast/double-take/rss.xml
+  # Double Take — WCBE 90.5FM; latest 2026-11-30
+- name: npr_down_in_it
+  url: https://www.wuga.org/podcast/down-in-it/rss.xml
+  # Down In It — WUGA; latest 2025-08-22
+- name: npr_dr_greg_davis_on_medicine
+  url: https://www.wuky.org/podcast/dr-greg-davis-on-medicine/rss.xml
+  # Dr. Greg Davis on Medicine — WUKY; latest 2026-12-02
+- name: npr_due_south
+  url: https://duesouth.feed.wunc.org/
+  # Due South — WUNC News; latest 2026-12-02
+- name: npr_earth_notes
+  url: https://www.knau.org/podcast/earth-notes/rss.xml
+  # Earth Notes — KNAU Classical Music and News; latest 2026-12-02
+- name: npr_earth_wise
+  url: https://www.wamc.org/podcast/earth-wise/rss.xml
+  # Earth Wise — WAMC Northeast Public Radio; latest 2026-12-03
+- name: npr_eastern_standard
+  url: https://www.weku.org/podcast/eastern-standard/rss.xml
+  # Eastern Standard — WEKU; latest 2026-12-03
+- name: npr_echo_radio_hour
+  url: https://wvik-rss.streamguys1.com/wvikfm/echoradiohour.xml
+  # ECHO Radio Hour — WVIK, Quad Cities NPR; latest 2026-11-30
+- name: npr_echoes_of_indiana_avenue
+  url: https://wfyi-rss.streamguys1.com/echo/echoes-of-indiana-avenue.xml
+  # Echoes of Indiana Avenue — WFYI Public Media; latest 2026-11-22
+- name: npr_el_paso_prime_time
+  url: https://www.ktep.org/podcast/el-paso-prime-time-pod/rss.xml
+  # El Paso Prime Time — KTEP; latest 2026-05-29
+- name: npr_el_puerto_rico
+  url: https://www.nepm.org/podcast/el-puerto-rico/rss.xml
+  # El Puerto Rico — 88.5 NEPM; latest 2022-09-23
+- name: npr_embodied
+  url: https://embodied.feed.wunc.org/
+  # Embodied — WUNC News; latest 2026-12-03
+- name: npr_en_route
+  url: https://www.kmuw.org/podcast/en-route/rss.xml
+  # En Route — KMUW; latest 2025-01-17
+- name: npr_enc_regional_news_podcast
+  url: https://www.publicradioeast.org/podcast/enc-regional-news/rss.xml
+  # ENC Regional News Podcast — PRE News & Ideas; latest 2026-08-25
+- name: npr_encore_houston
+  url: https://cdn.houstonpublicmedia.org/podcasts/encore-houston-apple-podcasts.xml
+  # Encore Houston — Houston Public Media News 88.7; latest 2024-06-21
+- name: npr_engage
+  url: https://www.cfpublic.org/podcast/engage/rss.xml
+  # Engage — Central Florida Public Media; latest 2026-12-03
+- name: npr_engines_of_our_ingenuity
+  url: https://cdn.houstonpublicmedia.org/podcasts/engines-of-our-ingenuity-apple-podcasts.xml
+  # Engines of Our Ingenuity — Houston Public Media News 88.7; latest 2026-12-03
+- name: npr_escape_from_mammoth_pool
+  url: https://www.kvpr.org/podcast/escape-from-mammoth-pool-podcast/rss.xml
+  # Escape From Mammoth Pool — KVPR; latest 2021-10-15
+- name: npr_essential_tremors
+  url: https://www.omnycontent.com/d/playlist/fd9d723b-69fe-4ae9-b3d9-b1d900c96b19/e37c82a0-9ee8-4dc8-8d8e-b1e300e81638/0ac4f385-3e93-47af-8d0b-b1e300e81654/podcast.rss
+  # Essential Tremors — WUOT; latest 2026-12-01
+- name: npr_everybody_s_doing_it_with_miss_lolly
+  url: https://feeds.cloud.kpbs.org/everybodys-doing-it-with-miss-lolly
+  # Everybody's Doing It With Miss Lolly — KPBS Radio; latest 2025-10-24
+- name: npr_everyday_tech
+  url: https://feeds.acast.com/public/shows/5c82f2368aad6b8827ee23a2
+  # Everyday Tech — MPB Think Radio; latest 2026-01-05
+- name: npr_exited
+  url: https://publicfeeds.net/f/11214/feed-rss.xml
+  # Exited — WXXI News; latest 2021-11-03
+- name: npr_exploring_hate
+  url: https://feeds.captivate.fm/exploring-hate-on-easternli/
+  # Exploring Hate — WLIW; latest 2022-01-06
+- name: npr_exposition_an_arts_culture_podcast
+  url: https://www.krcu.org/podcast/exposition-an-arts-culture-podcast/rss.xml
+  # Exposition: An Arts + Culture Podcast — KRCU Public Radio; latest 2026-11-18
+- name: npr_express_yourself
+  url: https://www.kdnk.org/podcast/expressyourself/rss.xml
+  # Express Yourself — KDNK; latest 2026-11-28
+- name: npr_expressions_director_s_cut
+  url: https://feeds.soundcloud.com/users/soundcloud:users:1076602615/sounds.rss
+  # Expressions Director's Cut — WSKG News; latest 2024-06-24
+- name: npr_extra_credit
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/f7efad51-a088-437f-919d-a893011d06ab/4e6b3f56-90a8-4eb4-b734-a89301287cc0/podcast.rss
+  # Extra Credit — Connecticut Public Radio; latest 2019-03-04
+- name: npr_eye_on_the_arts_radio
+  url: https://www.lakeshorepublicmedia.org/podcast/eye-on-the-arts/rss.xml
+  # Eye on the Arts - Radio — Lakeshore Public Media; latest 2026-06-29
+- name: npr_faith_middleton_food_schmooze
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/ffd16754-9f56-4929-b5a9-a707010871e1/725c03dc-cc3b-4cb7-8226-a707010871ea/podcast.rss
+  # Faith Middleton Food Schmooze — Connecticut Public Radio; latest 2020-07-29
+- name: npr_far_from_delivery
+  url: https://www.azpm.org/podcast/far-from-delivery/rss.xml
+  # Far From Delivery — NPR 89.1; latest 2026-11-14
+- name: npr_fearless
+  url: https://feed.podbean.com/fearlesspodcast/feed.xml
+  # Fearless — KTTZ 89.1FM; latest 2026-11-09
+- name: npr_fire_triangle
+  url: https://www.tpr.org/podcast/fire-triangle/rss.xml
+  # Fire Triangle — Texas Public Radio; latest 2021-02-14
+- name: npr_fireline
+  url: https://rss.libsyn.com/shows/320063/destinations/2588747.xml
+  # Fireline — Montana Public Radio; latest 2021-08-16
+- name: npr_firing_line_with_margaret_hoover
+  url: https://anchor.fm/s/59ca458c/podcast/rss
+  # Firing Line with Margaret Hoover — WLIW; latest 2026-11-21
+- name: npr_first_fifty_pages
+  url: https://www.kwit.org/podcast/first-fifty/rss.xml
+  # First Fifty Pages — KWIT; latest 2026-06-15
+- name: npr_first_listen
+  url: https://www.nprillinois.org/podcast/npr-illinois-first-listen/rss.xml
+  # First Listen — NPR Illinois 91.9 UIS; latest 2026-12-03
+- name: npr_fish_talk
+  url: https://www.kyuk.org/podcast/fish-talk/rss.xml
+  # Fish Talk — KYUK; latest 2026-08-31
+- name: npr_flavors_under_the_big_sky
+  url: https://www.ypradio.org/podcast/flavors-under-the-big-sky/rss.xml
+  # Flavors Under the Big Sky — Yellowstone Public Radio; latest 2026-11-16
+- name: npr_flix_at_48
+  url: https://www.upr.org/podcast/flix-at-48/rss.xml
+  # Flix At :48 — Utah Public Radio; latest 2026-12-03
+- name: npr_florida_roundup
+  url: https://news.wjct.org/podcast/florida-roundup/rss.xml
+  # Florida Roundup — WJCT News 89.9; latest 2024-03-04
+- name: npr_flyover_food
+  url: https://www.kmuw.org/podcast/flyover-food/rss.xml
+  # Flyover Food — KMUW; latest 2026-11-20
+- name: npr_focus_black_oklahoma
+  url: https://feeds.captivate.fm/focus-black-oklahoma/
+  # Focus: Black Oklahoma — KOSU; latest 2026-11-24
+- name: npr_folk_acoustic_music
+  url: https://feeds.megaphone.fm/WLRN7826730495
+  # Folk & Acoustic Music — WLRN; latest 2026-12-01
+- name: npr_folk_weekend
+  url: https://www.omnycontent.com/d/playlist/430e4218-cd53-415e-9b8c-aff800c35258/93139b8b-b7f0-4994-9e75-b0680107135d/a28b4302-2536-420e-9700-b0680110dd00/podcast.rss
+  # Folk Weekend — Tri States Public Radio; latest 2026-11-30
+- name: npr_food_dood_friends
+  url: https://feeds.captivate.fm/food-dood/
+  # Food Dood & Friends — KOSU; latest 2024-12-18
+- name: npr_food_from_here_with_peggy_pirro
+  url: https://news.wnin.org/podcast/food-from-here/rss.xml
+  # Food From Here with Peggy Pirro — WNIN; latest 2025-04-21
+- name: npr_footlights_a_community_theater_podcast
+  url: https://wvik-rss.streamguys1.com/wvik/footlights-a-community-theater-podcast.xml
+  # Footlights: A Community Theater Podcast — WVIK, Quad Cities NPR; latest 2025-11-10
+- name: npr_forgotten_prison
+  url: https://www.knkx.org/podcast/forgotten-prison/rss.xml
+  # Forgotten Prison — KNKX Public Radio; latest 2022-09-07
+- name: npr_four_corners_edition
+  url: https://www.ksut.org/podcast/four-corners-edition/rss.xml
+  # Four Corners Edition — KSUT Public Radio; latest 2021-10-15
+- name: npr_fractured
+  url: https://www.wfae.org/podcast/fractured/rss.xml
+  # Fractured — WFAE; latest 2024-05-03
+- name: npr_free_range_folk_from_wskg
+  url: https://feeds.soundcloud.com/users/soundcloud:users:459929418/sounds.rss
+  # Free Range Folk from WSKG — WSKG News; latest 2025-06-28
+- name: npr_free_shakespeare_on_the_radio_richard_ii
+  url: https://feeds.simplecast.com/8Sk8E5iG
+  # Free Shakespeare on the Radio: Richard II — WNYC; latest 2020-07-16
+- name: npr_freedom_needs_a_soundtrack
+  url: https://publicfeeds.net/f/17715/feed-rss.xml
+  # Freedom Needs a Soundtrack — KALW; latest 2026-07-20
+- name: npr_freeform_radio
+  url: https://feeds.captivate.fm/452322e4ec4494ce83891c/
+  # Freeform Radio — WLIW; latest 2026-11-29
+- name: npr_freeway_exit
+  url: https://feeds.cloud.kpbs.org/freeway-exit
+  # Freeway Exit — KPBS Radio; latest 2026-08-10
+- name: npr_fresh_eyes
+  url: https://www.ijpr.org/podcast/fresh-eyes/rss.xml
+  # Fresh Eyes — Jefferson Public Radio; latest 2023-05-26
+- name: npr_friday_feature_of_the_week
+  url: https://www.wncw.org/podcast/friday-feature-of-the-week/rss.xml
+  # Friday Feature of the Week — WNCW; latest 2026-11-30
+- name: npr_from_bpr_news
+  url: https://www.bpr.org/podcast/from-bpr-news/rss.xml
+  # From BPR News — BPR News; latest 2023-01-17
+- name: npr_from_the_edge_of_the_universe
+  url: https://www.wamc.org/podcast/from-the-edge-of-the-universe/rss.xml
+  # From the Edge of the Universe — WAMC Northeast Public Radio; latest 2026-11-30
+- name: npr_from_the_studio
+  url: https://www.spokanepublicradio.org/podcast/from-the-studio/rss.xml
+  # From The Studio — SPR News from Spokane Public Radio; latest 2026-11-30
+- name: npr_full_disclosure_with_roben_farzad
+  url: https://feeds.soundcloud.com/users/soundcloud:users:70386551/sounds.rss
+  # Full Disclosure with Roben Farzad — RADIO IQ; latest 2026-12-03
+- name: npr_fumed
+  url: https://www.tpr.org/podcast/fumed/rss.xml
+  # Fumed — Texas Public Radio; latest 2025-11-21
+- name: npr_future_casting_with_utah_state
+  url: https://www.upr.org/podcast/future-casting-with-utah-state/rss.xml
+  # Future Casting with Utah State — Utah Public Radio; latest 2025-04-10
+- name: npr_future_rewind_by_next_gen_radio
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/ef24c12e-9cb0-4c72-afe8-b046017f286a/5b9c8387-b2b4-4789-bd4c-b04601813251/podcast.rss
+  # Future Rewind by Next Gen Radio — LAist 89.3; latest 2024-02-09
+- name: npr_garden_variety
+  url: https://www.iowapublicradio.org/podcast/garden-variety/rss.xml
+  # Garden Variety — Iowa Public Radio; latest 2026-11-23
+- name: npr_geekspeak
+  url: https://www.kdnk.org/podcast/geekspeak/rss.xml
+  # Geekspeak — KDNK; latest 2026-10-19
+- name: npr_generation_baby_sitters_club
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/d80988ee-86b8-47a6-b467-b20c00ec088b/d9f2a116-5ba8-4b1d-a8a0-b20c00ee4be1/podcast.rss
+  # Generation: Baby-Sitters Club — Connecticut Public Radio; latest 2026-12-01
+- name: npr_george_hirsch_lifestyle_radio
+  url: https://feeds.captivate.fm/george-hirsch-lifestyle/
+  # George Hirsch Lifestyle Radio — WLIW; latest 2021-12-12
+- name: npr_georgia_today
+  url: https://gpb-rss.streamguys1.com/gpb/georgia-today-itunes.xml
+  # Georgia Today — GPB - Georgia Public Broadcasting; latest 2026-12-03
+- name: npr_get_on_the_bus_with_corey_patterson
+  url: https://www.kacu.org/podcast/get-on-the-bus-with-corey-patterson/rss.xml
+  # Get on the Bus with Corey Patterson — KACU; latest 2022-06-26
+- name: npr_ghost_train
+  url: https://pod.cpr.org/ghosttrain/
+  # Ghost Train — CPR News; latest 2022-03-01
+- name: npr_gigs
+  url: https://publicfeeds.net/f/18554/feed-rss.xml
+  # Gigs — KAMU; latest 2026-05-06
+- name: npr_global_beat_mexico
+  url: https://feed.cdnstream1.com/zjb/feed/download/10/00/7d/10007d40-d1d3-4b78-92fb-7458fac817dc.xml
+  # Global Beat Mexico — KCRW; latest 2023-12-20
+- name: npr_global_journalist
+  url: https://www.kbia.org/podcast/global-journalist/rss.xml
+  # Global Journalist — KBIA 91.3 FM; latest 2021-09-11
+- name: npr_going_public
+  url: https://www.krcu.org/podcast/going-public/rss.xml
+  # Going Public — KRCU Public Radio; latest 2026-11-20
+- name: npr_going_to_extremes_with_mark_jenkins
+  url: https://feeds.feedburner.com/goingtoextremeswmj
+  # Going to Extremes with Mark Jenkins — Wyoming Public Radio News; latest 2026-10-16
+- name: npr_going_wild_with_dr_rae_wynn_grant
+  url: https://feeds.megaphone.fm/going-wild
+  # Going Wild with Dr. Rae Wynn-Grant — WLIW; latest 2026-12-01
+- name: npr_golden_pennies
+  url: https://www.tpr.org/podcast/golden-pennies/rss.xml
+  # Golden Pennies — Texas Public Radio; latest 2024-02-26
+- name: npr_good_morning_from_wvik_news
+  url: https://wvik-rss.streamguys1.com/wvikfm/good-morning-from-wvik-news-itunes.xml
+  # Good Morning from WVIK News — WVIK, Quad Cities NPR; latest 2026-12-03
+- name: npr_good_natured
+  url: https://www.wvia.org/podcast/good-natured/rss.xml
+  # Good Natured — WVIA; latest 2026-11-25
+- name: npr_greater_la
+  url: https://feed.cdnstream1.com/zjb/feed/download/d5/00/34/d50034ee-0ea2-4854-9649-19304789db66.xml
+  # Greater LA — KCRW; latest 2024-01-12
+- name: npr_ground_floor
+  url: https://www.ijpr.org/podcast/ground-floor/rss.xml
+  # Ground Floor — Jefferson Public Radio; latest 2026-11-30
+- name: npr_grounding
+  url: https://www.mtpr.org/podcast/grounding/rss.xml
+  # Grounding — Montana Public Radio; latest 2026-03-11
+- name: npr_groundtruth
+  url: https://f.prxu.org/156/feed-rss.xml
+  # GroundTruth — GBH News Boston; latest 2021-11-21
+- name: npr_group_chat
+  url: https://www.btpm.org/podcast/group-chat/rss.xml
+  # Group Chat — BTPM NPR; latest 2026-11-20
+- name: npr_grow_global
+  url: https://www.wcbe.org/podcast/grow-global/rss.xml
+  # Grow Global — WCBE 90.5FM; latest 2023-10-11
+- name: npr_growing_bolder
+  url: https://www.cfpublic.org/podcast/growing-bolder-radio-show/rss.xml
+  # Growing Bolder — Central Florida Public Media; latest 2026-11-29
+- name: npr_growing_forward_cannabis_and_new_mexico
+  url: https://anchor.fm/s/358c00d4/podcast/rss
+  # Growing Forward: Cannabis and New Mexico — KUNM; latest 2022-07-26
+- name: npr_gulf_coast_life
+  url: https://www.wgcu.org/podcast/gulf-coast-life/rss.xml
+  # Gulf Coast Life — WGCU; latest 2026-12-01
+- name: npr_gulf_states_gumbo
+  url: https://publicfeeds.net/f/8838/feed-rss.xml
+  # Gulf States Gumbo — WWNO - New Orleans Public Radio; latest 2026-11-27
+- name: npr_half_vaxxed_the_rise_and_fall_of_philly_fighting_covid
+  url: https://whyy.org/podcast-feeds/half-vaxxed/feed/?redirect=no
+  # Half Vaxxed: The Rise and Fall of Philly Fighting COVID — WHYY; latest 2022-02-17
+- name: npr_ham_radio_cooking_with_amy_thielen
+  url: https://www.kaxe.org/podcast/ham-radio-cooking-amy-thielen/rss.xml
+  # Ham Radio: Cooking with Amy Thielen — KAXE; latest 2026-11-24
+- name: npr_happy_to_be_here
+  url: https://rss.art19.com/nerdette
+  # Happy To Be Here — WBEZ; latest 2026-11-20
+- name: npr_have_you_seen
+  url: https://www.wgvunews.org/podcast/have-you-seen/rss.xml
+  # Have You Seen...? — WGVU News; latest 2026-11-18
+- name: npr_hazard_nj
+  url: https://feed.podbean.com/HazardNJ/feed.xml
+  # Hazard NJ — WLIW; latest 2025-01-16
+- name: npr_health_focus
+  url: https://www.southcarolinapublicradio.org/podcast/health-focus/rss.xml
+  # Health Focus — SCPR News & Music; latest 2026-12-01
+- name: npr_health_in_a_heartbeat
+  url: https://podcasts.ufhealth.org/category/health-in-a-heartbeat/feed/
+  # Health in a Heartbeat — WUFT 89.1/90.1 NPR News/Talk for North Florida; latest 2026-12-02
+- name: npr_health_matters_podcast_on_red_river_radio
+  url: https://www.redriverradio.org/podcast/health-matters-podcast-on-red-river-radio/rss.xml
+  # Health Matters Podcast on Red River Radio — Red River Radio; latest 2026-10-16
+- name: npr_health_wanted
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/1e45a888-6cbf-44b8-b342-b1a801212bfe/8d07a91e-0d26-4923-8392-b1a80122c1c9/podcast.rss
+  # Health Wanted — WABE 90.1 Atlanta; latest 2026-11-27
+- name: npr_hear_me_now
+  url: https://www.kuer.org/podcast/hear-me-now/rss.xml
+  # Hear Me Now — KUER 90.1; latest 2022-11-30
+- name: npr_heartbeat
+  url: https://www.kios.org/podcast/heartbeat/rss.xml
+  # Heartbeat — KIOS Omaha Public Radio; latest 2026-12-02
+- name: npr_heartland_politics_with_robin_johnson
+  url: https://wvik-rss.streamguys1.com/wvikfm/heartland-politics-with-robin-johnson-itunes.xml
+  # Heartland Politics with Robin Johnson — WVIK, Quad Cities NPR; latest 2026-11-28
+- name: npr_hello_houston
+  url: https://cdn.houstonpublicmedia.org/podcasts/hello-houston-apple-podcasts.xml
+  # Hello Houston — Houston Public Media News 88.7; latest 2026-12-03
+- name: npr_hello_houston_the_commuter_cut
+  url: https://cdn.houstonpublicmedia.org/podcasts/hello-houston-commuter-apple-podcasts.xml
+  # Hello Houston: The Commuter Cut — Houston Public Media News 88.7; latest 2026-12-03
+- name: npr_hersong_lifting_women_s_voices_of_the_local_518
+  url: https://www.wextradio.org/podcast/hersong-lifting-womens-voices-of-the-local-518/rss.xml
+  # HerSong: Lifting Women's Voices of the Local 518 — WEXT; latest 2026-03-10
+- name: npr_herstory_women_who_lead
+  url: https://www.wdiy.org/podcast/herstory-women-who-lead/rss.xml
+  # HerStory: Women Who Lead — WDIY; latest 2026-11-19
+- name: npr_higher_ground
+  url: https://www.wshu.org/podcast/higher-ground/rss.xml
+  # Higher Ground — WSHU; latest 2024-05-01
+- name: npr_hofstra_student_reporting
+  url: https://feeds.captivate.fm/hofstra-student-reporting/
+  # Hofstra Student Reporting — WLIW; latest 2026-03-19
+- name: npr_hollywood_breakdown
+  url: https://feed.cdnstream1.com/zjb/feed/download/2a/fd/67/2afd67bd-b340-45d4-a75c-d90a876cb7a4.xml
+  # Hollywood Breakdown — KCRW; latest 2023-03-31
+- name: npr_homegrown_music_podcast
+  url: https://publicfeeds.net/f/18804/feed-rss.xml
+  # Homegrown Music Podcast — WVIA; latest 2026-12-01
+- name: npr_houston_election_2024
+  url: https://cdn.houstonpublicmedia.org/podcasts/houston-election-2024-apple-podcasts.xml
+  # Houston Election 2024 — Houston Public Media News 88.7; latest 2024-11-05
+- name: npr_how_to_la
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/a9e5c28e-941c-447b-9875-aef3013e2cd0/ee8c87af-5925-4f23-a9e7-aef3013eb690/podcast.rss
+  # How To LA — LAist 89.3; latest 2025-07-22
+- name: npr_how_s_your_day
+  url: https://feeds.soundcloud.com/users/soundcloud:users:295662058/sounds.rss
+  # How's Your Day? — KUOW; latest 2017-04-20
+- name: npr_howl
+  url: https://publicfeeds.net/f/12567/feed-rss.xml
+  # Howl — Boise State Public Radio News; latest 2026-06-11
+- name: npr_hppr_radio_readers_book_club
+  url: https://www.hppr.org/podcast/hppr-radio-readers-book-club/rss.xml
+  # HPPR Radio Readers Book Club — High Plains Public Radio; latest 2026-11-20
+- name: npr_hungry_for_mo
+  url: https://www.kcur.org/podcast/hungry-for-mo/rss.xml
+  # Hungry For MO — KCUR; latest 2023-08-30
+- name: npr_hyfinated_conversations
+  url: https://www.spreaker.com/show/5619536/episodes/feed
+  # HYFINated Conversations — Radio Milwaukee; latest 2025-11-24
+- name: npr_i_see_u
+  url: https://cdn.houstonpublicmedia.org/podcasts/i-see-u-apple-podcasts.xml
+  # I SEE U — Houston Public Media News 88.7; latest 2024-05-24
+- name: npr_i_m_robert_conrad
+  url: https://feeds.megaphone.fm/im-robert-conrad
+  # I'm Robert Conrad — WKSU; latest 2024-02-23
+- name: npr_if_all_else_fails
+  url: https://www.northcountrypublicradio.org/podcast/ifallelsefails
+  # If All Else Fails — North Country Public Radio; latest 2024-01-15
+- name: npr_ikayutet
+  url: https://www.kyuk.org/podcast/ikayutet/rss.xml
+  # Ikayutet — KYUK; latest 2026-12-02
+- name: npr_in_absentia
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/a3e7a3d1-6ed6-4bc3-9458-b145017418ae/45d3c93b-fd63-46eb-820e-b14501767754/podcast.rss
+  # In Absentia — Connecticut Public Radio; latest 2024-05-14
+- name: npr_in_contrast
+  url: https://anchor.fm/s/105061db8/podcast/rss
+  # In Contrast — 88.5 NEPM; latest 2026-07-04
+- name: npr_in_focus_with_carolyn_hutcheson
+  url: https://feed.podbean.com/infocustpr/feed.xml
+  # In Focus with Carolyn Hutcheson — Troy Public Radio; latest 2026-12-03
+- name: npr_in_legal_terms
+  url: https://feeds.acast.com/public/shows/5cd2d68043b416d4617f91c9
+  # In Legal Terms — MPB Think Radio; latest 2026-11-12
+- name: npr_in_the_author_s_voice
+  url: https://www.wsiu.org/podcast/in-the-authors-voice/rss.xml
+  # In The Author's Voice — WSIU Public Radio; latest 2026-11-12
+- name: npr_in_the_key_of_latin_jazz
+  url: https://rss.libsyn.com/shows/400232/destinations/3301718.xml
+  # In The Key Of Latin Jazz — WUCF Jazz; latest 2025-10-01
+- name: npr_in_the_moment
+  url: https://www.sdpb.org/podcast/in-the-moment/rss.xml
+  # In the Moment — SDPB; latest 2026-12-03
+- name: npr_in_these_times_with_bill_nigut
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/0d96dec1-8d20-4507-940f-b3700114dad6/1086474b-f93c-4b39-afe6-b3700114dea2/podcast.rss
+  # In These Times with Bill Nigut — WABE 90.1 Atlanta; latest 2026-11-21
+- name: npr_inchoir_conversations_about_choral_music_the_arts_and_life
+  url: https://feed.podbean.com/inchoir/feed.xml
+  # InChoir: Conversations about Choral Music, The Arts, and Life — Troy Public Radio; latest 2026-11-04
+- name: npr_indebted
+  url: https://www.southcarolinapublicradio.org/podcast/indebted/rss.xml
+  # InDebted — SCPR News & Music; latest 2023-04-19
+- name: npr_indiana_lawmakers
+  url: https://wfyi-rss.streamguys1.com/inlm/indiana-lawmakers.xml
+  # Indiana Lawmakers — WFYI Public Media; latest 2026-03-20
+- name: npr_indie_102_3_sessions
+  url: https://www.cpr.org/rss/indie-102-3-sessions.podcast.rss
+  # Indie 102.3 Sessions — CPR News; latest 2024-04-21
+- name: npr_infocus_news
+  url: https://www.wsiu.org/podcast/wsiu-infocus/rss.xml
+  # InFocus News — WSIU Public Radio; latest 2026-11-04
+- name: npr_inhospitable
+  url: https://www.kjzz.org/podcast/inhospitable/rss.xml
+  # InHospitable — KJZZ News; latest 2022-08-30
+- name: npr_inland_journal
+  url: https://www.spokanepublicradio.org/podcast/inland-journal/rss.xml
+  # Inland Journal — SPR News from Spokane Public Radio; latest 2026-12-03
+- name: npr_innovating_leadership_co_creating_our_future
+  url: https://www.wcbe.org/podcast/innovating-leadership-co-creating-our-future/rss.xml
+  # Innovating Leadership, Co-Creating Our Future — WCBE 90.5FM; latest 2026-10-09
+- name: npr_inside_political_science
+  url: https://publicfeeds.net/f/18551/feed-rss.xml
+  # Inside Political Science — KAMU; latest 2026-11-24
+- name: npr_inside_politics
+  url: https://wfae.report/insidepolitics/feed/podcast/
+  # Inside Politics — WFAE; latest 2020-08-28
+- name: npr_inside_politics_election_2022
+  url: https://www.wfae.org/podcast/inside-politics/rss.xml
+  # Inside Politics: Election 2022 — WFAE; latest 2022-11-10
+- name: npr_inside_the_arts
+  url: https://www.wkar.org/podcast/inside-the-arts/rss.xml
+  # Inside the Arts — WKAR Public Media; latest 2026-12-03
+- name: npr_inside_the_arts_2
+  url: https://www.wwno.org/podcast/inside-the-arts/rss.xml
+  # Inside The Arts — WWNO - New Orleans Public Radio; latest 2021-03-18
+- name: npr_inside_the_blanket_fort
+  url: https://www.wsiu.org/podcast/inside-the-blanket-fort/rss.xml
+  # Inside the Blanket Fort — WSIU Public Radio; latest 2026-11-26
+- name: npr_inside_the_she_cave_trailblazers_innovators_rule_breakers
+  url: https://rss.buzzsprout.com/1973712.rss
+  # Inside the She Cave: Trailblazers, Innovators, Rule Breakers — WLIW; latest 2026-05-05
+- name: npr_inside_track
+  url: https://www.cpr.org/rss/inside-track.podcast.rss
+  # Inside Track — CPR News; latest 2018-11-29
+- name: npr_inside_wisconsin_politics
+  url: https://www.wpr.org/feeds/inside-wisconsin-politics/rss.xml
+  # Inside Wisconsin Politics — WPR News; latest 2026-12-03
+- name: npr_insight_with_jonathan_seaborn
+  url: https://www.ualrpublicradio.org/podcast/insight-with-jonathan-seaborn/rss.xml
+  # Insight with Jonathan Seaborn — Little Rock Public Radio; latest 2026-12-01
+- name: npr_into_music
+  url: https://www.kmuw.org/podcast/into-music/rss.xml
+  # Into Music — KMUW; latest 2026-12-03
+- name: npr_into_the_wild
+  url: https://publicfeeds.net/f/18243/feed-rss.xml
+  # Into the Wild — SCPR News & Talk; latest 2026-12-03
+- name: npr_ipr_daily_headlines
+  url: https://www.interlochenpublicradio.org/podcast/ipr-daily-headlines/rss.xml
+  # IPR Daily Headlines — IPR News; latest 2023-12-27
+- name: npr_issues_of_the_environment
+  url: https://www.wemu.org/podcast/issues-of-the-environment/rss.xml
+  # Issues of the Environment — 89.1 WEMU; latest 2026-12-02
+- name: npr_it_s_everything_west_texas
+  url: https://www.kacu.org/podcast/its-everything-west-texas/rss.xml
+  # It's Everything West Texas — KACU; latest 2025-07-25
+- name: npr_j_corps
+  url: https://www.nprillinois.org/podcast/j-corps/rss.xml
+  # J-Corps — NPR Illinois 91.9 UIS; latest 2026-02-19
+- name: npr_jarvix_s_hot_dog_song_of_the_week
+  url: https://feeds.captivate.fm/jarvixs-hot-dog-song/
+  # Jarvix's Hot Dog! Song of the Week — KOSU; latest 2026-11-16
+- name: npr_jazz_after_hours
+  url: https://wvik-rss.streamguys1.com/wvikfm/jazzafterhours.xml
+  # Jazz After Hours — WVIK, Quad Cities NPR; latest 2026-11-29
+- name: npr_jazz_and_america
+  url: https://rss.libsyn.com/shows/285410/destinations/2194472.xml
+  # Jazz and America — WUCF Jazz; latest 2026-06-29
+- name: npr_jazz_beat
+  url: https://www.nepm.org/podcast/jazz-beat/rss.xml
+  # Jazz Beat — 88.5 NEPM; latest 2023-06-15
+- name: npr_jazz_united
+  url: https://www.wbgo.org/podcast/jazz-united-a-podcast-from-wbgo/rss.xml
+  # Jazz United — WBGO; latest 2023-10-18
+- name: npr_joy_beat
+  url: https://feeds.wgbh.org/7584/feed-rss.xml
+  # Joy Beat — GBH News Boston; latest 2025-04-15
+- name: npr_jpr_live_sessions
+  url: https://www.ijpr.org/podcast/jpr-live-sessions/rss.xml
+  # JPR Live Sessions — Jefferson Public Radio; latest 2026-11-20
+- name: npr_judy_carmichael_s_jazz_inspired
+  url: https://feeds.simplecast.com/QE1vJ8Hp
+  # Judy Carmichael's Jazz Inspired — WLIW; latest 2026-11-21
+- name: npr_justice_unraveled
+  url: https://www.ktep.org/podcast/justice-unraveled/rss.xml
+  # Justice Unraveled — KTEP; latest 2026-08-19
+- name: npr_k_pop_dreaming_for_npr_one
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/d79d326d-1f5e-409d-a5ee-af9c0186ea55/fae34a96-9819-4e0b-a8f3-afb80174c917/podcast.rss
+  # K-Pop Dreaming For NPR One — LAist 89.3; latest 2023-08-25
+- name: npr_kamau_right_now
+  url: https://feeds.soundcloud.com/users/soundcloud:users:198299688/sounds.rss
+  # Kamau Right Now! — KALW; latest 2017-08-18
+- name: npr_kanikapila_vintage
+  url: https://khpr-rss.streamguys1.com/kanikapilavintage/kanikapilavintage-apple-podcasts.xml
+  # Kanikapila Vintage — HPR-1 News/Talk; latest 2026-08-05
+- name: npr_kansas_city_today
+  url: https://www.kcur.org/podcast/kansas-city-today/rss.xml
+  # Kansas City Today — KCUR; latest 2026-12-03
+- name: npr_kawc_s_the_hot_spot
+  url: https://www.kawc.org/podcast/the-hot-spot/rss.xml
+  # KAWC's The Hot Spot — KAWC News; latest 2026-12-03
+- name: npr_kbbi_newscast
+  url: https://www.kbbi.org/podcast/kbbi-newscast/rss.xml
+  # KBBI Newscast — KBBI; latest 2026-12-03
+- name: npr_kcbx_news_podcast
+  url: https://www.kcbx.org/podcast/kcbx-news/rss.xml
+  # KCBX News Podcast — KCBX; latest 2026-12-03
+- name: npr_kedt_fm_community_focus
+  url: https://anchor.fm/s/100dc6b5c/podcast/rss
+  # KEDT-FM Community Focus — KEDT; latest 2025-10-22
+- name: npr_kedt_fm_south_texas_midday
+  url: https://anchor.fm/s/e7ab7240/podcast/rss
+  # KEDT-FM South Texas Midday — KEDT; latest 2026-12-03
+- name: npr_keeper_and_killer
+  url: https://feeds.megaphone.fm/WLRN9291499696
+  # Keeper and Killer — WLRN; latest 2025-12-10
+- name: npr_kentucky_arts_culture
+  url: https://www.weku.org/podcast/kentucky-arts-culture/rss.xml
+  # Kentucky Arts & Culture — WEKU; latest 2026-11-17
+- name: npr_kentucky_black_writers_collaborative_series
+  url: https://www.wuky.org/podcast/kentucky-black-writers-collaborative/rss.xml
+  # Kentucky Black Writers Collaborative Series — WUKY; latest 2023-11-27
+- name: npr_kentucky_politics_distilled
+  url: https://feeds.lpm.org/kpdpodcast
+  # Kentucky Politics Distilled — LPM News; latest 2025-02-28
+- name: npr_ketvarrluku
+  url: https://www.kyuk.org/podcast/ketvarrluku/rss.xml
+  # Ketvarrluku — KYUK; latest 2026-12-03
+- name: npr_kgou_am_newsbrief
+  url: https://www.kgou.org/podcast/kgou-am-newsbrief/rss.xml
+  # KGOU AM NewsBrief — KGOU; latest 2026-12-03
+- name: npr_kgou_pm_newsbrief
+  url: https://www.kgou.org/podcast/kgou-pm-newsbrief/rss.xml
+  # KGOU PM NewsBrief — KGOU; latest 2026-12-02
+- name: npr_kingpins_and_catalysts
+  url: https://www.omnycontent.com/d/playlist/0408ba5c-681d-4f92-b5eb-b11d00e19513/daab4d98-cd9b-450a-bac1-b2aa011d80e8/d085ac4c-8d74-40ec-9d65-b2aa011d85c3/podcast.rss
+  # Kingpins and Catalysts — WJCT News 89.9; latest 2025-05-20
+- name: npr_kios_at_the_movies
+  url: https://www.kios.org/podcast/kios-at-the-movies/rss.xml
+  # KIOS at the Movies — KIOS Omaha Public Radio; latest 2026-11-06
+- name: npr_kjzz_s_lit_squad
+  url: https://www.kjzz.org/podcast/kjzzs-lit-squad/rss.xml
+  # KJZZ's Lit Squad — KJZZ News; latest 2023-06-15
+- name: npr_kjzz_s_period_the_end
+  url: https://www.kjzz.org/podcast/kjzzs-period-the-end/rss.xml
+  # KJZZ's Period, The End — KJZZ News; latest 2023-11-28
+- name: npr_kjzz_s_reefer_growing_madness
+  url: https://www.kjzz.org/podcast/kjzzs-reefer-growing-madness/rss.xml
+  # KJZZ's Reefer Growing Madness — KJZZ News; latest 2025-03-26
+- name: npr_kjzz_s_state_of_the_arts_arizona
+  url: https://www.kjzz.org/podcast/state-of-the-arts-arizona/rss.xml
+  # KJZZ's State of the Arts Arizona — KJZZ News; latest 2024-12-06
+- name: npr_kjzz_s_sun_up
+  url: https://www.kjzz.org/podcast/kjzzs-sun-up/rss.xml
+  # KJZZ's Sun Up — KJZZ News; latest 2026-12-03
+- name: npr_kjzz_s_the_analogs
+  url: https://www.kjzz.org/podcast/kjzzs-the-analogs/rss.xml
+  # KJZZ's The Analogs — KJZZ News; latest 2026-10-22
+- name: npr_kmxt_weekly_wrap
+  url: https://www.kmxt.org/podcast/weekly-wrap/rss.xml
+  # KMXT Weekly Wrap — KMXT; latest 2026-11-21
+- name: npr_knau_local_news_now
+  url: https://www.knau.org/podcast/knau-local-news-now/rss.xml
+  # KNAU Local News Now — KNAU Classical Music and News; latest 2026-12-02
+- name: npr_knba_news
+  url: https://www.knba.org/podcast/knba-news/rss.xml
+  # KNBA News — KNBA; latest 2026-12-03
+- name: npr_know_it_all
+  url: https://anchor.fm/s/2b2f2724/podcast/rss
+  # Know It All — WYPR - 88.1 FM; latest 2021-07-12
+- name: npr_knpr_s_state_of_nevada
+  url: https://knpr.org/podcast/state-of-nevada/rss.xml
+  # KNPR's State of Nevada — KNPR News; latest 2026-12-02
+- name: npr_kpbs_investigates
+  url: https://feeds.cloud.kpbs.org/kpbs-investigates
+  # KPBS Investigates — KPBS Radio; latest 2024-08-28
+- name: npr_kpcw_sundance_reel
+  url: https://www.kpcw.org/podcast/the-sundance-reel/rss.xml
+  # KPCW Sundance Reel — KPCW; latest 2021-08-14
+- name: npr_ktep_newscast
+  url: https://www.ktep.org/podcast/newscast/rss.xml
+  # KTEP Newscast — KTEP; latest 2026-05-21
+- name: npr_kucb_fm_newsroom
+  url: https://www.kucb.org/podcast/kucb-newscasts/rss.xml
+  # KUCB-FM Newsroom — KUCB; latest 2021-08-25
+- name: npr_kuow_newscast
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/0abf1428-0375-48de-acf2-b101000c9050/e5269e84-ba39-409e-bce1-b2270169c7e7/podcast.rss
+  # KUOW Newscast — KUOW; latest 2026-12-03
+- name: npr_kvc_arts
+  url: https://www.kvcrnews.org/podcast/kvc-arts/rss.xml
+  # KVC-Arts — KVCR; latest 2026-11-24
+- name: npr_kvcr_midday_news_report
+  url: https://www.kvcrnews.org/podcast/kvcr-midday-news-report/rss.xml
+  # KVCR Midday News Report — KVCR; latest 2026-12-02
+- name: npr_kvnf_regional_newscast
+  url: https://www.kvnf.org/podcast/kvnf-regional-newscast/rss.xml
+  # KVNF Regional Newscast — KVNF Community Radio; latest 2026-12-03
+- name: npr_kvnf_s_local_motion
+  url: https://www.kvnf.org/podcast/local-motion/rss.xml
+  # KVNF's Local Motion — KVNF Community Radio; latest 2026-11-18
+- name: npr_kyle_meredith_with
+  url: https://feeds.lpm.org/kylemeredithpodcast
+  # Kyle Meredith With... — LPM News; latest 2026-12-02
+- name: npr_kyuk_local_english_news
+  url: https://www.kyuk.org/podcast/kyuk-local-english-news/rss.xml
+  # KYUK Local English News — KYUK; latest 2026-12-03
+- name: npr_kyuk_yugtun_qanemcit
+  url: https://www.kyuk.org/podcast/kyuk-yugtun-qanemcit/rss.xml
+  # KYUK Yugtun Qanemcit — KYUK; latest 2026-12-02
+- name: npr_la_l_nea_una_odisea_haitiana
+  url: https://www.tpr.org/podcast/la-linea/rss.xml
+  # La Línea: Una Odisea Haitiana — Texas Public Radio; latest 2022-06-15
+- name: npr_lagniappe
+  url: https://www.kedm.org/podcast/lagniappe/rss.xml
+  # Lagniappe — KEDM Public Radio; latest 2026-12-02
+- name: npr_latin_america_report
+  url: https://feeds.megaphone.fm/WLRN8288520975
+  # Latin America Report — WLRN; latest 2022-05-24
+- name: npr_le_show
+  url: https://www.wwno.org/podcast/le-show/rss.xml
+  # Le Show — WWNO - New Orleans Public Radio; latest 2026-11-29
+- name: npr_lehigh_valley_arts_salon
+  url: https://www.wdiy.org/podcast/lehigh-valley-arts-salon/rss.xml
+  # Lehigh Valley Arts Salon — WDIY; latest 2026-11-30
+- name: npr_lehigh_valley_business_beat
+  url: https://www.wdiy.org/podcast/lehigh-valley-business-beat/rss.xml
+  # Lehigh Valley Business Beat — WDIY; latest 2025-10-16
+- name: npr_let_me_tell_you_about_it
+  url: https://www.wbgo.org/podcast/let-me-tell-you-about-it-podcast/rss.xml
+  # Let Me Tell You About It — WBGO; latest 2022-02-15
+- name: npr_let_s_eat_with_chef_nick
+  url: https://www.lakeshorepublicmedia.org/podcast/lets-eat-with-chef-nick/rss.xml
+  # Let's Eat, with Chef Nick — Lakeshore Public Media; latest 2025-05-02
+- name: npr_let_s_talk_business
+  url: https://www.krcu.org/podcast/lets-talk-business/rss.xml
+  # Let's Talk Business — KRCU Public Radio; latest 2026-11-29
+- name: npr_lexington_farmers_market_report
+  url: https://www.wuky.org/podcast/farmers-market-report/rss.xml
+  # Lexington Farmers' Market Report — WUKY; latest 2026-11-27
+- name: npr_life_elsewhere
+  url: https://anchor.fm/s/6825b418/podcast/rss
+  # Life Elsewhere — WMNF; latest 2024-11-24
+- name: npr_life_transitions
+  url: https://www.kedm.org/podcast/life-transitions/rss.xml
+  # Life Transitions — KEDM Public Radio; latest 2026-03-21
+- name: npr_life_automated
+  url: https://feeds.megaphone.fm/KQINC3211069620
+  # Life, Automated — KQED; latest 2026-11-25
+- name: npr_life_meet_tech
+  url: https://www.wkar.org/podcast/life-meet-tech/rss.xml
+  # Life, Meet Tech — WKAR Public Media; latest 2023-09-25
+- name: npr_lifespan_stories_of_illness_accident_and_recovery
+  url: https://ohio.streamguys1.com/Lifespan/Lifespan.xml
+  # Lifespan: Stories of Illness, Accident, and Recovery — WOUB Public Media; latest 2025-04-09
+- name: npr_lights_audio_action
+  url: https://kwmu-rss.streamguys1.com/lights_audio_action/lights-audio-action-apple-podcasts.xml
+  # Lights, Audio, Action! — St. Louis Public Radio; latest 2023-02-14
+- name: npr_likely_stories
+  url: https://www.kwbu.org/podcast/likely-stories/rss.xml
+  # Likely Stories — KWBU; latest 2026-12-03
+- name: npr_line_in_the_land
+  url: https://www.tpr.org/podcast/line-in-the-land/rss.xml
+  # Line in the Land — Texas Public Radio; latest 2022-06-15
+- name: npr_line_one_your_health_connection
+  url: https://alaskapublic-rss.streamguys1.com/lineone/line-one-archives-alaska-public-media-apple-podcasts.xml
+  # Line One: Your Health Connection — Alaska Public Media; latest 2026-12-02
+- name: npr_listen_in_lubbock
+  url: https://radio.kttz.org/podcast/listen-in-lubbock/rss.xml
+  # Listen In, Lubbock — KTTZ 89.1FM; latest 2023-05-05
+- name: npr_listen_up
+  url: https://www.mynspr.org/podcast/listen-up/rss.xml
+  # Listen Up — North State Public Radio; latest 2026-11-20
+- name: npr_little_rock_public_radio
+  url: https://www.ualrpublicradio.org/podcast/daily-newscast/rss.xml
+  # Little Rock Public Radio — Little Rock Public Radio; latest 2026-12-03
+- name: npr_live_local_omaha
+  url: https://www.kios.org/podcast/live-local/rss.xml
+  # Live & Local Omaha — KIOS Omaha Public Radio; latest 2026-11-21
+- name: npr_live_from_jorma_kaukonen_s_fur_peace_ranch
+  url: https://ohio.streamguys1.com/FurPeace/livefromfurpeace.xml
+  # Live from Jorma Kaukonen's Fur Peace Ranch — WOUB Public Media; latest 2023-08-14
+- name: npr_live_from_the_white_pine
+  url: https://www.wxpr.org/podcast/live-from-the-white-pine/rss.xml
+  # Live from the White Pine — WXPR; latest 2026-10-28
+- name: npr_live_in_the_library
+  url: https://www.wutc.org/podcast/live-in-the-library/rss.xml
+  # Live In The Library — WUTC; latest 2026-11-04
+- name: npr_live_music_showcase
+  url: https://feeds.feedburner.com/wmnf/LiveMusicShowcase
+  # Live Music Showcase — WMNF; latest 2026-11-27
+- name: npr_local_features
+  url: https://www.wxpr.org/podcast/local-features/rss.xml
+  # Local Features — WXPR; latest 2021-09-23
+- name: npr_local_news_hour
+  url: https://www.kpcw.org/podcast/local-news-hour/rss.xml
+  # Local News Hour — KPCW; latest 2026-12-03
+- name: npr_long_island_in_conversation
+  url: https://feeds.captivate.fm/wliw-fm-in-conversation/
+  # Long Island In Conversation — WLIW; latest 2026-06-06
+- name: npr_lost_notes_groupies
+  url: https://feed.cdnstream1.com/zjb/feed/download/2a/54/3c/2a543c76-a959-494d-bbb8-8981aea5909d.xml
+  # Lost Notes: Groupies — KCRW; latest 2024-11-20
+- name: npr_lpm_daily_news_briefing
+  url: https://feeds.lpm.org/dailynewspodcast
+  # LPM Daily News Briefing — LPM News; latest 2026-12-03
+- name: npr_ma_s_house_podcast
+  url: https://rss.libsyn.com/shows/505458/destinations/4331238.xml
+  # Ma's House Podcast — WLIW; latest 2026-08-06
+- name: npr_madwavy_radio
+  url: https://www.wuky.org/podcast/madwavy-radio/rss.xml
+  # MadWavy Radio — WUKY; latest 2024-11-20
+- name: npr_maine_s_political_pulse
+  url: https://www.mainepublic.org/podcast/maines-political-pulse/rss.xml
+  # Maine's Political Pulse — Maine Public News; latest 2026-11-13
+- name: npr_making_it_here
+  url: https://www.omnycontent.com/d/playlist/aaa0c313-901c-4ae1-858a-ac7e008519f6/e9438480-d734-4bfd-b91f-ad240097af22/f3228eab-cb21-4689-8842-ad2400992171/podcast.rss
+  # Making It Here — WLIW; latest 2025-11-12
+- name: npr_making_menuhin
+  url: https://feeds.megaphone.fm/makingmenuhin
+  # Making Menuhin — VPM; latest 2020-06-05
+- name: npr_making_noise
+  url: https://publicfeeds.net/f/6330/feed-rss.xml
+  # Making Noise — WPLN News; latest 2024-02-29
+- name: npr_manu_minute
+  url: https://www.hawaiipublicradio.org/podcast/manu-minute/rss.xml
+  # Manu Minute — HPR-1 News/Talk; latest 2026-05-07
+- name: npr_manufacturing_danger_the_biolab_story
+  url: https://gpb-rss.streamguys1.com/gpb/manufacturing-danger-apple-podcasts.xml
+  # Manufacturing Danger: The BioLab Story — GPB - Georgia Public Broadcasting; latest 2026-10-26
+- name: npr_march_on_the_fight_for_pride
+  url: https://whyy.org/podcast-feeds/march-on/feed/?redirect=no
+  # March On: The Fight for Pride — WHYY; latest 2022-06-23
+- name: npr_marginalia
+  url: https://www.kmuw.org/podcast/marginalia/rss.xml
+  # Marginalia — KMUW; latest 2026-11-28
+- name: npr_martin_s_must_reads
+  url: https://www.krcu.org/podcast/martins-must-reads/rss.xml
+  # Martin's Must-Reads — KRCU Public Radio; latest 2026-12-01
+- name: npr_martini_shot
+  url: https://feed.cdnstream1.com/zjb/feed/download/ad/b0/79/adb07995-75d7-49ed-b1c7-0e360459e2c0.xml
+  # Martini Shot — KCRW; latest 2020-03-18
+- name: npr_masterpiece_studio
+  url: https://feeds.wgbh.org/99/feed-rss.xml
+  # MASTERPIECE Studio — GBH News Boston; latest 2026-11-09
+- name: npr_matter_of_spark_the_east_end_arts_podcast
+  url: https://rss.buzzsprout.com/2245274.rss
+  # Matter of Spark: The East End Arts Podcast — WLIW; latest 2026-10-15
+- name: npr_meet_me_here
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/b302bc02-a9ee-4353-86c0-b2ba012bff89/43974b84-e607-47c9-b79c-b2ba012c0877/podcast.rss
+  # Meet Me Here — KUOW; latest 2026-08-05
+- name: npr_men_in_charge_in_brief_s
+  url: https://www.spokanepublicradio.org/podcast/men-in-charge/rss.xml
+  # Men in Charge in Brief(s) — SPR News from Spokane Public Radio; latest 2026-11-29
+- name: npr_mental_health_matters
+  url: https://www.ijpr.org/podcast/mental-health-matters/rss.xml
+  # Mental Health Matters — Jefferson Public Radio; latest 2026-11-25
+- name: npr_mental_health_matters_2
+  url: https://www.kmuw.org/podcast/mental-health-matters/rss.xml
+  # Mental Health Matters — KMUW; latest 2025-08-06
+- name: npr_metrofocus_the_podcast
+  url: https://feeds.captivate.fm/metrofocus-the-podcast/
+  # MetroFocus: The Podcast — WLIW; latest 2023-11-09
+- name: npr_metropocalypse
+  url: https://wamu.org/feed/podcast/metropocalypse
+  # Metropocalypse — WAMU 88.5; latest 2016-12-19
+- name: npr_mga_kuwento
+  url: https://rss.libsyn.com/shows/489044/destinations/4172510.xml
+  # Mga Kuwento — KTOO; latest 2023-11-04
+- name: npr_michigan_public_presents
+  url: https://www.omnycontent.com/d/playlist/09bdf4bb-81f7-42fc-8ba4-aad90128d5d3/d707013b-0799-4b17-848f-b05a01064704/78b92dfe-7fd8-4cd0-88bb-b05a01102760/podcast.rss
+  # Michigan Public Presents — Michigan Public; latest 2024-10-24
+- name: npr_michmash_politics
+  url: https://feed.cdnstream1.com/zjb/feed/download/ef/4b/76/ef4b76e1-2e59-4341-9d79-ea0e72ac4eb9.xml
+  # MichMash Politics — WDET 101.9 FM; latest 2026-11-27
+- name: npr_midwest_beat_with_tom_lounges
+  url: https://www.lakeshorepublicmedia.org/podcast/midwest-beat-with-tom-lounges/rss.xml
+  # Midwest Beat with Tom Lounges — Lakeshore Public Media; latest 2026-06-03
+- name: npr_midwest_moxie
+  url: https://publicfeeds.net/f/11645/feed-rss.xml
+  # Midwest Moxie — WUWM 89.7 FM; latest 2025-12-27
+- name: npr_milestones_celebrating_the_culture
+  url: https://www.wbgo.org/podcast/milestones-celebrating-the-culture/rss.xml
+  # Milestones: Celebrating the Culture — WBGO; latest 2026-06-26
+- name: npr_mining_poldark
+  url: https://feeds.wgbh.org/191/feed-rss.xml
+  # Mining Poldark — GBH News Boston; latest 2019-11-18
+- name: npr_mississippi_edition
+  url: https://feeds.acast.com/public/shows/5d892b22719a100a4a0192bd
+  # Mississippi Edition — MPB Think Radio; latest 2025-11-05
+- name: npr_money_memories
+  url: https://feeds.lpm.org/moneymemoriespodcast
+  # Money Memories — LPM News; latest 2026-10-13
+- name: npr_montana_wildfire_news
+  url: https://www.mtpr.org/podcast/montana-wildfire-news/rss.xml
+  # Montana Wildfire News — Montana Public Radio; latest 2026-08-29
+- name: npr_montgomery_co
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/8649cb92-0717-42e5-9c71-b1db00f9722c/d33fba14-f64d-4c0f-8f43-b1db00f97256/podcast.rss
+  # Montgomery & Co. — WABE 90.1 Atlanta; latest 2024-12-23
+- name: npr_moonwalk
+  url: https://rss.libsyn.com/shows/80751/destinations/373002.xml
+  # Moonwalk — Houston Public Media News 88.7; latest 2020-09-02
+- name: npr_more_than_hashtags
+  url: https://www.kios.org/podcast/more-than-hashtags/rss.xml
+  # More Than Hashtags — KIOS Omaha Public Radio; latest 2026-11-19
+- name: npr_more_to_say
+  url: https://www.kuer.org/podcast/more-to-say/rss.xml
+  # More To Say — KUER 90.1; latest 2018-06-07
+- name: npr_more_to_the_story
+  url: https://www.wncw.org/podcast/more-to-the-story/rss.xml
+  # More To The Story — WNCW; latest 2026-11-20
+- name: npr_mother_s_war_on_violence
+  url: https://www.wcbu.org/podcast/mothers-war-on-violence/rss.xml
+  # Mother’s War On Violence — WCBU; latest 2024-12-13
+- name: npr_mountain_hurricane_helene_one_year_later
+  url: https://www.wvtf.org/podcast/mountain-hurricane-helene-one-year-later/rss.xml
+  # Mountain Hurricane- Helene: One Year Later — RADIO IQ; latest 2025-09-25
+- name: npr_mountain_money
+  url: https://www.kpcw.org/podcast/mountain-money/rss.xml
+  # Mountain Money — KPCW; latest 2026-11-30
+- name: npr_movie_minutes_with_robin_holabird
+  url: https://www.kunr.org/podcast/movie-minutes-with-robin-holabird/rss.xml
+  # Movie Minutes with Robin Holabird — KUNR Public Radio; latest 2026-12-01
+- name: npr_movie_review
+  url: https://www.kmuw.org/podcast/movie-review/rss.xml
+  # Movie Review — KMUW; latest 2026-12-03
+- name: npr_movie_reviews
+  url: https://www.spokanepublicradio.org/podcast/movie-reviews/rss.xml
+  # Movie Reviews — SPR News from Spokane Public Radio; latest 2026-12-02
+- name: npr_movies_101
+  url: https://www.spokanepublicradio.org/podcast/movies-101/rss.xml
+  # Movies 101 — SPR News from Spokane Public Radio; latest 2026-11-22
+- name: npr_music_101
+  url: https://feeds.simplecast.com/Dazy_HNo
+  # Music 101 — WVIK, Quad Cities NPR; latest 2026-12-01
+- name: npr_music_citizens
+  url: https://publicfeeds.net/f/7815/feed-rss.xml
+  # Music Citizens — WPLN News; latest 2026-04-30
+- name: npr_music_crossroads_of_texas
+  url: https://radio.kttz.org/podcast/music-crossroads-of-texas/rss.xml
+  # Music Crossroads of Texas — KTTZ 89.1FM; latest 2024-03-10
+- name: npr_music_journeys
+  url: https://www.wcbe.org/podcast/music-journeys/rss.xml
+  # Music Journeys — WCBE 90.5FM; latest 2026-08-10
+- name: npr_music_makes_us
+  url: https://publicfeeds.net/f/11874/feed-rss.xml
+  # Music Makes Us — PRX; latest 2026-12-01
+- name: npr_music_respawn
+  url: https://www.wshu.org/podcast/music-respawn/rss.xml
+  # Music Respawn — WSHU; latest 2024-03-12
+- name: npr_musical_space
+  url: https://www.kmuw.org/podcast/musical-space/rss.xml
+  # Musical Space — KMUW; latest 2020-03-24
+- name: npr_musically_speaking
+  url: https://www.kvcrnews.org/podcast/musically-speaking/rss.xml
+  # Musically Speaking — KVCR; latest 2024-03-25
+- name: npr_musician_s_spotlight
+  url: https://www.mtpr.org/podcast/musicians-spotlight/rss.xml
+  # Musician's Spotlight — Montana Public Radio; latest 2023-07-12
+- name: npr_mustang
+  url: https://publicfeeds.net/f/8315/feed-rss.xml
+  # Mustang — Boise State Public Radio News; latest 2023-12-06
+- name: npr_my_better_half
+  url: https://www.ijpr.org/podcast/my-better-half/rss.xml
+  # My Better Half — Jefferson Public Radio; latest 2026-11-16
+- name: npr_my_fellow_kansans
+  url: https://www.kcur.org/podcast/my-fellow-kansans/rss.xml
+  # My Fellow Kansans — KCUR; latest 2024-06-05
+- name: npr_my_telehealth_podcasts
+  url: https://www.southcarolinapublicradio.org/podcast/my-telehealth-podcasts/rss.xml
+  # My Telehealth Podcasts — SCPR News & Music; latest 2026-09-24
+- name: npr_n_h_news_recap
+  url: https://nhpr-rss.streamguys1.com/news_recap/nh-news-recap-itunes.xml
+  # N.H. News Recap — NHPR; latest 2026-11-20
+- name: npr_nancy_s_bookshelf
+  url: https://www.mynspr.org/podcast/nancys-bookshelf/rss.xml
+  # Nancy's Bookshelf — North State Public Radio; latest 2026-10-29
+- name: npr_narrative_edge
+  url: https://gpb-rss.streamguys1.com/gpb/narrative-apple-podcasts.xml
+  # Narrative Edge — GPB - Georgia Public Broadcasting; latest 2026-12-01
+- name: npr_nashvillager
+  url: https://publicfeeds.net/f/6858/feed-rss.xml
+  # NashVillager — WPLN News; latest 2026-12-03
+- name: npr_natural_election
+  url: https://www.kuaf.com/podcast/natural-election/rss.xml
+  # Natural Election — KUAF; latest 2022-11-08
+- name: npr_natural_north_dakota
+  url: https://news.prairiepublic.org/podcast/natural-north-dakota/rss.xml
+  # Natural North Dakota — Prairie Public FM1: News/Classical; latest 2026-11-28
+- name: npr_nature_notes
+  url: https://www.marfapublicradio.org/podcast/nature-notes/rss.xml
+  # Nature Notes — Marfa Public Radio; latest 2026-12-03
+- name: npr_nebraska_update
+  url: https://www.spreaker.com/show/4876916/episodes/feed
+  # Nebraska Update — Nebraska Public Media; latest 2026-12-03
+- name: npr_news_voices
+  url: https://www.wvia.org/podcast/news-voices/rss.xml
+  # NEWS VOICES — WVIA; latest 2026-11-30
+- name: npr_newscasts_khns_radio_khns_fm
+  url: https://khns.org/feed/podcast/khns-newscasts/
+  # Newscasts | KHNS Radio | KHNS FM — KHNS; latest 2026-12-02
+- name: npr_newsworthy
+  url: https://www.wfae.org/podcast/newsworthy/rss.xml
+  # NewsWorthy — WFAE; latest 2026-05-29
+- name: npr_next_door_strangers
+  url: https://www.kuer.org/podcast/next-door-strangers/rss.xml
+  # Next Door Strangers — KUER 90.1; latest 2018-12-18
+- name: npr_next_new_england
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/4ae658fa-8732-4823-b70d-aa09016c829d/654e059b-f06e-4660-96ef-aa09016c82a7/podcast.rss
+  # NEXT New England — Connecticut Public Radio; latest 2021-06-01
+- name: npr_next_up
+  url: https://www.kmuw.org/podcast/next-up/rss.xml
+  # Next Up — KMUW; latest 2023-04-26
+- name: npr_next_with_marcus_atkinson
+  url: https://anchor.fm/s/c3c6304/podcast/rss
+  # NEXT with Marcus Atkinson — WQLN; latest 2026-07-24
+- name: npr_nfp
+  url: https://anchor.fm/s/477dae14/podcast/rss
+  # NFP — KVLU; latest 2026-12-03
+- name: npr_nice_work
+  url: https://publicfeeds.net/f/14118/feed-rss.xml
+  # Nice Work — WFIU; latest 2026-06-26
+- name: npr_nick_schenkel_book_reviews
+  url: https://www.wbaa.org/podcast/nick-schenkel-book-reviews/rss.xml
+  # Nick Schenkel Book Reviews — WBAA Greater Lafayette; latest 2025-03-04
+- name: npr_nj_spotlight_news_with_briana_vannozzi
+  url: https://feed.podbean.com/njspotlightnews/feed.xml
+  # NJ Spotlight News with Briana Vannozzi — WLIW; latest 2026-09-30
+- name: npr_no_hill_for_a_climber
+  url: https://www.tpr.org/podcast/no-hill-for-a-climber/rss.xml
+  # No Hill For A Climber — Texas Public Radio; latest 2022-09-02
+- name: npr_nobody_knows_anything
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/c2e6e192-8697-48fc-99b1-b23b00045cfd/2cd8f4fd-d521-43ac-a0cb-b23b00045f56/podcast.rss
+  # NOBODY KNOWS ANYTHING — LAist 89.3; latest 2025-06-17
+- name: npr_noche_de_tango
+  url: https://radio.kttz.org/podcast/noche-de-tango/rss.xml
+  # Noche de Tango — KTTZ 89.1FM; latest 2024-02-10
+- name: npr_north_words
+  url: https://www.northcountrypublicradio.org/podcast/firstperson
+  # North Words — North Country Public Radio; latest 2026-11-27
+- name: npr_northern_light
+  url: https://www.northcountrypublicradio.org/podcast/northernlight
+  # Northern Light — North Country Public Radio; latest 2026-12-03
+- name: npr_northwest_public_radio
+  url: https://feeds.soundcloud.com/users/soundcloud:users:220959899/sounds.rss
+  # Northwest Public Radio — NWPB News (Northwest Public Broadcasting); latest 2016-06-21
+- name: npr_not_my_politics
+  url: https://publicfeeds.net/f/154/not-my-politics/feed-rss.xml
+  # Not My Politics — GBH News Boston; latest 2026-11-05
+- name: npr_notably_texan
+  url: https://www.ketr.org/podcast/notably-texan/rss.xml
+  # Notably Texan — 88.9 KETR; latest 2026-12-02
+- name: npr_note_to_self
+  url: https://feeds.simplecast.com/DM6Z9TeF
+  # Note to Self — WNYC; latest 2019-10-14
+- name: npr_noteworthy
+  url: https://anchor.fm/s/24857810/podcast/rss
+  # NoteWorthy — WDAV; latest 2020-08-13
+- name: npr_nothing_funny_about_money
+  url: https://gpb-od.streamguys1.com/gpb/nfam-itunes.xml
+  # Nothing Funny About Money — GPB - Georgia Public Broadcasting; latest 2020-04-05
+- name: npr_noticias_en_espa_ol_de_utah_public_radio
+  url: https://www.upr.org/podcast/noticias-en-espanol-de-utah-public-radio/rss.xml
+  # Noticias En Español De Utah Public Radio — Utah Public Radio; latest 2024-09-09
+- name: npr_nova_now
+  url: https://publicfeeds.net/f/322/nova-now/feed-rss.xml
+  # NOVA Now — GBH News Boston; latest 2021-10-28
+- name: npr_nova_remix
+  url: https://publicfeeds.net/f/322/nova-remix/feed-rss.xml
+  # NOVA Remix — GBH News Boston; latest 2026-05-12
+- name: npr_npr_news_now
+  url: https://feeds.npr.org/500005/podcast.xml
+  # NPR News Now — NPR; latest 2026-12-03
+- name: npr_nspr_headlines
+  url: https://www.mynspr.org/podcast/nspr-headlines/rss.xml
+  # NSPR Headlines — North State Public Radio; latest 2026-12-03
+- name: npr_ntx_now
+  url: https://publicfeeds.net/f/17649/feed-rss.xml
+  # NTX Now — KERA News; latest 2026-12-03
+- name: npr_off_exit
+  url: https://feed.podbean.com/offexit/feed.xml
+  # Off Exit — WLIW; latest 2024-10-03
+- name: npr_off_the_beaten_path_with_sam_dick
+  url: https://www.weku.org/podcast/off-the-beaten-path-with-sam-dick/rss.xml
+  # Off the Beaten Path with Sam Dick — WEKU; latest 2026-11-27
+- name: npr_off_the_walls
+  url: https://anchor.fm/s/9be97a0/podcast/rss
+  # Off The Walls — CPR News; latest 2022-01-12
+- name: npr_ohio_after_roe
+  url: https://feeds.megaphone.fm/ohio-after-roe
+  # Ohio After Roe — WKSU; latest 2023-02-14
+- name: npr_on_leadership
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/e993c11f-f3c6-4dbb-98d8-b1e300f7c988/d192cd91-a121-4d52-841e-b1e300f7c9a5/podcast.rss
+  # On Leadership — WABE 90.1 Atlanta; latest 2024-10-29
+- name: npr_on_repeat
+  url: https://www.kalw.org/podcast/on-repeat/rss.xml
+  # On Repeat — KALW; latest 2026-04-29
+- name: npr_on_stage
+  url: https://www.kmuw.org/podcast/on-stage/rss.xml
+  # On Stage — KMUW; latest 2020-03-09
+- name: npr_on_the_kids_shelf
+  url: https://www.kunr.org/podcast/on-the-kids-shelf/rss.xml
+  # On the Kids’ Shelf — KUNR Public Radio; latest 2025-04-02
+- name: npr_on_the_menu
+  url: https://www.krcu.org/podcast/on-the-menu/rss.xml
+  # On the Menu — KRCU Public Radio; latest 2026-11-17
+- name: npr_on_the_other_hand
+  url: https://feed.podbean.com/Ontheotherhand/feed.xml
+  # On the Other Hand — Little Rock Public Radio; latest 2026-11-29
+- name: npr_on_the_porch_with_silas_house
+  url: https://www.wuky.org/podcast/on-the-porch-with-silas-house/rss.xml
+  # On the Porch with Silas House — WUKY; latest 2022-07-11
+- name: npr_on_the_scene
+  url: https://www.kgou.org/podcast/on-the-scene/rss.xml
+  # On the Scene — KGOU; latest 2026-11-19
+- name: npr_on_the_shelf
+  url: https://www.kunr.org/podcast/on-the-shelf/rss.xml
+  # On the Shelf — KUNR Public Radio; latest 2026-04-12
+- name: npr_on_the_table
+  url: https://www.spreaker.com/show/3599558/episodes/feed
+  # On The Table — Nebraska Public Media; latest 2019-03-04
+- name: npr_on_track
+  url: https://feeds.lpm.org/ontrackpodcast
+  # On Track — LPM News; latest 2026-03-23
+- name: npr_once_again
+  url: https://www.spreaker.com/show/6599888/episodes/feed
+  # Once Again — Nebraska Public Media; latest 2026-08-20
+- name: npr_one_year_later
+  url: https://feed.cdnstream1.com/zjb/feed/download/27/8c/09/278c09c7-f3bf-42c8-86a0-5bc0efd960c8.xml
+  # One Year Later — KCRW; latest 2017-12-22
+- name: npr_only_human
+  url: https://feeds.simplecast.com/mCgOPHxg
+  # Only Human — WNYC; latest 2019-04-25
+- name: npr_opb_s_this_land_is_our_land
+  url: https://www.spreaker.com/show/2131624/episodes/feed
+  # OPB's This Land is Our Land — OPB; latest 2017-02-22
+- name: npr_open_spaces
+  url: https://www.wyomingpublicmedia.org/podcast/open-spaces-podcast/rss.xml
+  # Open Spaces — Wyoming Public Radio News; latest 2026-11-20
+- name: npr_opening_the_curtain
+  url: https://feed.cdnstream1.com/zjb/feed/download/ab/6e/3d/ab6e3d6b-b2fa-4ee5-956c-57933728cdb9.xml
+  # Opening the Curtain — KCRW; latest 2020-04-13
+- name: npr_operation_night_cat
+  url: https://feeds.megaphone.fm/TPG5446308633
+  # Operation Night Cat — NHPR; latest 2026-11-04
+- name: npr_oregon_on_the_record
+  url: https://www.klcc.org/podcast/oregon-on-the-record/rss.xml
+  # Oregon On The Record — KLCC - NPR for Oregonians; latest 2026-12-03
+- name: npr_oregon_rainmakers
+  url: https://www.klcc.org/podcast/klccs-oregon-rainmakers/rss.xml
+  # Oregon Rainmakers — KLCC - NPR for Oregonians; latest 2026-08-25
+- name: npr_out_and_about
+  url: https://www.omnycontent.com/d/playlist/090e86c6-4ab6-4873-b560-afff01256522/1b7cb7b6-0bb5-441a-a053-b000015bd651/c408b1ee-1625-4510-99d0-b000015bd65f/podcast.rss
+  # Out and About — WCBU; latest 2026-12-02
+- name: npr_out_of_print_the_unmaking_of_american_news
+  url: https://rss.libsyn.com/shows/597300/destinations/5194455.xml
+  # Out of Print: The Unmaking of American News — WLIW; latest 2026-01-08
+- name: npr_out_to_lunch
+  url: https://feeds.megaphone.fm/outtolunchwithjayrayner
+  # Out to Lunch — WWNO - New Orleans Public Radio; latest 2025-02-03
+- name: npr_outsiders
+  url: https://www.knkx.org/podcast/outsiders/rss.xml
+  # Outsiders — KNKX Public Radio; latest 2022-09-07
+- name: npr_ovation
+  url: https://www.omnycontent.com/d/playlist/430e4218-cd53-415e-9b8c-aff800c35258/d23fd59f-5554-452d-8c41-b0670149d6cc/102383ef-fadf-472c-a0e0-b067014c1731/podcast.rss
+  # Ovation — Tri States Public Radio; latest 2026-12-03
+- name: npr_overcoming_an_epidemic_opioids_in_pennsylvania
+  url: https://publicfeeds.net/f/11281/feed-rss.xml
+  # Overcoming an Epidemic: Opioids in Pennsylvania — WPSU; latest 2019-08-21
+- name: npr_overlooked
+  url: https://www.kcur.org/podcast/overlooked/rss.xml
+  # Overlooked — KCUR; latest 2024-12-18
+- name: npr_parched
+  url: https://pod.cpr.org/parched/
+  # Parched — CPR News; latest 2023-07-05
+- name: npr_patient_zero
+  url: https://feeds.megaphone.fm/TPG7024118676
+  # Patient Zero — NHPR; latest 2026-11-03
+- name: npr_peach_jam_podcast
+  url: https://gpb-rss.streamguys1.com/gpb/peachjam-apple-podcasts.xml
+  # Peach Jam Podcast — GPB - Georgia Public Broadcasting; latest 2026-08-11
+- name: npr_peril_and_promise
+  url: https://feeds.captivate.fm/peril-and-promise/
+  # Peril and Promise — WLIW; latest 2023-06-23
+- name: npr_person_place_thing_with_randy_cohen
+  url: https://rss.libsyn.com/shows/42365/destinations/130710.xml
+  # Person Place Thing with Randy Cohen — WAMC Northeast Public Radio; latest 2026-11-28
+- name: npr_perspectives
+  url: https://news.wfsu.org/podcast/perspectives-on-88-9-wfsu-fm/rss.xml
+  # Perspectives — WFSU; latest 2022-09-20
+- name: npr_petrie_dish
+  url: https://www.tpr.org/podcast/petrie-dish/rss.xml
+  # Petrie Dish — Texas Public Radio; latest 2026-11-29
+- name: npr_philadelphia_revealed
+  url: https://whyy-rss.streamguys1.com/podcast/philadelphia-revealed.xml
+  # Philadelphia Revealed — WHYY; latest 2024-09-11
+- name: npr_philosophical_currents
+  url: https://news.prairiepublic.org/podcast/philosophical-currents/rss.xml
+  # Philosophical Currents — Prairie Public FM1: News/Classical; latest 2026-11-02
+- name: npr_piano_puzzler
+  url: https://feeds.publicradio.org/public_feeds/piano-puzzler
+  # Piano Puzzler — American Public Media; latest 2025-10-29
+- name: npr_playing_with_food
+  url: https://www.kcbx.org/podcast/playing-with-food/rss.xml
+  # Playing With Food — KCBX; latest 2026-09-28
+- name: npr_plugged_into_politics
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/b73b4178-6a7e-46ab-814b-b21601288bae/4cf0c9ce-6930-459c-afde-b21601288bd5/podcast.rss
+  # Plugged Into Politics — WABE 90.1 Atlanta; latest 2026-11-20
+- name: npr_pnc_c_speak_greater_maryland
+  url: https://wtmd-rss.streamguys1.com/PNCCSpeak/pnc-c-speak-greater-maryland-apple-podcasts.xml
+  # PNC C-Speak: Greater Maryland — WYPR - 88.1 FM; latest 2026-11-16
+- name: npr_pnc_c_speak_the_language_of_executives_central_pa
+  url: https://www.omnycontent.com/d/playlist/3e742ece-a54b-4fab-a0ce-ad7300c82d8b/63ab09ca-5a13-4ff2-9250-ad960155f2e9/11a52fd5-edc5-4ed3-82d9-ad96015c6368/podcast.rss
+  # PNC C-Speak: The Language of Executives Central PA — WITF; latest 2026-10-28
+- name: npr_pocket_science
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/dfc07c8c-9db5-4376-98b4-b2e5013b4beb/9096bd18-83f5-4fd5-b896-b4780073f27b/podcast.rss
+  # Pocket Science — KUOW; latest 2026-11-23
+- name: npr_poe_theatre_on_the_air
+  url: https://wtmd-rss.streamguys1.com/PoeTheatrePodcast/poe-theatre-on-the-air.xml
+  # Poe Theatre on the Air — WYPR - 88.1 FM; latest 2026-11-17
+- name: npr_poetically_yours
+  url: https://www.northernpublicradio.org/poetically-yours/rss.xml
+  # Poetically Yours — WNIJ News | Northern Public Radio; latest 2026-11-19
+- name: npr_poetry_moment
+  url: https://www.spokanepublicradio.org/podcast/poetry-moment/rss.xml
+  # Poetry Moment — SPR News from Spokane Public Radio; latest 2026-12-03
+- name: npr_points_north_great_lakes_great_stories
+  url: https://publicfeeds.net/f/11016/feed-rss.xml
+  # Points North | Great Lakes. Great Stories. — IPR News; latest 2026-12-01
+- name: npr_political_breakfast_from_wabe
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/59036c5a-567d-49a2-bed3-b21601289a8c/6336f3e9-a18c-4951-953f-b21601289aaa/podcast.rss
+  # Political Breakfast from WABE — WABE 90.1 Atlanta; latest 2026-12-02
+- name: npr_political_junkie_with_ken_rudin_on_mpr_news
+  url: https://legacyfeeds.publicradio.org/mpr-news/political-junkie-with-ken-rudin-on-mpr-news/rss.xml
+  # Political Junkie with Ken Rudin on MPR News — MPR News; latest 2019-04-22
+- name: npr_politically_speaking
+  url: https://kwmu-rss.streamguys1.com/politically_speaking/politically-speaking-itunes.xml
+  # Politically Speaking — St. Louis Public Radio; latest 2026-12-03
+- name: npr_poor_will_s_almanack
+  url: https://www.wyso.org/podcast/poor-wills-almanack/rss.xml
+  # Poor Will's Almanack — WYSO; latest 2025-04-01
+- name: npr_pop_life
+  url: https://www.waer.org/podcast/pop-life/rss.xml
+  # Pop Life — WAER; latest 2023-07-17
+- name: npr_pop_of_culture
+  url: https://publicfeeds.net/f/6264/public/feed-rss.xml
+  # Pop of Culture — Indiana Public Radio; latest 2026-11-25
+- name: npr_porch_light_news
+  url: https://feeds.lpm.org/porchlight
+  # Porch Light News — LPM News; latest 2026-12-02
+- name: npr_possibly_podcast
+  url: https://www.omnycontent.com/d/playlist/fcae7ba9-6b75-4c96-b547-b3b100570d4c/36828e6a-046e-4e1f-86c4-b48f014ea2c7/d3614c57-8192-43b6-8cf6-b48f014ea2d5/podcast.rss
+  # Possibly Podcast — Ocean State Media; latest 2026-12-01
+- name: npr_power_play
+  url: https://feeds.megaphone.fm/ASD6648095030
+  # Power Play — WDAV; latest 2025-05-01
+- name: npr_powerful_women_let_s_talk
+  url: https://www.wgvunews.org/podcast/powerful-women-lets-talk/rss.xml
+  # POWERFUL WOMEN: LET’S TALK — WGVU News; latest 2026-11-02
+- name: npr_prairie_beat
+  url: https://news.prairiepublic.org/podcast/prairie-beat/rss.xml
+  # Prairie Beat — Prairie Public FM1: News/Classical; latest 2026-11-24
+- name: npr_presto
+  url: https://www.nepm.org/podcast/presto/rss.xml
+  # Presto! — 88.5 NEPM; latest 2019-10-28
+- name: npr_priced_out_a_podcast_on_affordable_housing
+  url: https://www.kunr.org/podcast/priced-out-a-podcast-on-affordable-housing/rss.xml
+  # Priced Out: A Podcast on Affordable Housing — KUNR Public Radio; latest 2018-07-17
+- name: npr_prickly_a_podcast_from_kjzz_s_politics_desk
+  url: https://www.kjzz.org/podcast/prickly-a-podcast-from-kjzzs-politics-desk/rss.xml
+  # Prickly: A podcast from KJZZ's Politics Desk — KJZZ News; latest 2026-09-04
+- name: npr_pride_in_the_name_of_love
+  url: https://www.wextradio.org/podcast/pride-in-the-name-of-love/rss.xml
+  # Pride: In the Name of Love — WEXT; latest 2023-06-29
+- name: npr_prognosis_ohio
+  url: https://www.wcbe.org/podcast/prognosis-ohio/rss.xml
+  # Prognosis Ohio — WCBE 90.5FM; latest 2023-12-21
+- name: npr_puente_why_we_report_across_borders
+  url: https://www.ktep.org/podcast/puente-why-we-report-across-borders/rss.xml
+  # PUENTE: Why We Report Across Borders — KTEP; latest 2026-10-08
+- name: npr_race_unwrapped
+  url: https://feeds.lpm.org/raceunwrappedpodcast
+  # Race Unwrapped — LPM News; latest 2026-08-11
+- name: npr_rad_scientist
+  url: https://feeds.cloud.kpbs.org/rad-scientist
+  # Rad Scientist — KPBS Radio; latest 2020-12-21
+- name: npr_radio_kitchen
+  url: https://wtmd-rss.streamguys1.com/RKPodcast/radio-kitchen.xml
+  # Radio Kitchen — WYPR - 88.1 FM; latest 2026-12-03
+- name: npr_radio_players_presents
+  url: https://www.wsiu.org/podcast/radio-players/rss.xml
+  # Radio Players Presents — WSIU Public Radio; latest 2026-11-09
+- name: npr_radio_real_la_veracidad_en_las_noticias
+  url: https://www.kmuw.org/podcast/radio-real/rss.xml
+  # Radio Real, la Veracidad en las Noticias — KMUW; latest 2025-06-27
+- name: npr_radio_times_rewind
+  url: https://whyy-rss.streamguys1.com/podcast/radiotimesrewind.xml
+  # Radio Times Rewind — WHYY; latest 2025-10-03
+- name: npr_rain_shine
+  url: https://rss.buzzsprout.com/1893798.rss
+  # Rain & Shine — KVNF Community Radio; latest 2026-11-25
+- name: npr_re_frame_of_mind
+  url: https://www.interlochenpublicradio.org/podcast/re-frame-of-mind/rss.xml
+  # Re:Frame of Mind — IPR News; latest 2024-02-02
+- name: npr_reach_why_research_matters
+  url: https://publicfeeds.net/f/11282/feed-rss.xml
+  # REACH: Why. Research. Matters. — WPSU; latest 2025-10-13
+- name: npr_reader_s_corner
+  url: https://publicfeeds.net/f/8508/feed-rss.xml
+  # Reader's Corner — Boise State Public Radio News; latest 2026-11-28
+- name: npr_real_humans_by_gina_kaufmann
+  url: https://www.kcur.org/podcast/real-humans-by-gina-kaufmann/rss.xml
+  # Real Humans By Gina Kaufmann — KCUR; latest 2022-05-15
+- name: npr_real_talk
+  url: https://anchor.fm/s/b58c4244/podcast/rss
+  # Real Talk — CPR News; latest 2026-11-30
+- name: npr_realife
+  url: https://feeds.captivate.fm/realife/
+  # ReaLife — WLIW; latest 2023-08-26
+- name: npr_red_river_radio_news_podcast
+  url: https://www.redriverradio.org/podcast/red-river-radio-news-podcast/rss.xml
+  # Red River Radio News Podcast — Red River Radio; latest 2024-04-05
+- name: npr_red_river_radio_spotlight_podcast
+  url: https://www.redriverradio.org/podcast/red-river-radio-spotlight-podcast/rss.xml
+  # Red River Radio Spotlight Podcast — Red River Radio; latest 2026-11-13
+- name: npr_red_white_and_righteous
+  url: https://publicfeeds.net/f/14679/feed-rss.xml
+  # Red, White, and Righteous — WFIU; latest 2025-11-13
+- name: npr_rediscovered_radio_women_s_voices_women_s_music_in_the_wyso
+  url: https://www.wyso.org/podcast/rediscovered-radio-womens-voices-womens-music-in-the-wyso-archives/rss.xml
+  # Rediscovered Radio: Women’s Voices, Women’s Music in the WYSO Archives — WYSO; latest 2025-09-16
+- name: npr_reflexions_podcast
+  url: https://www.kuaf.com/podcast/reflexions/rss.xml
+  # RefleXions Podcast — KUAF; latest 2023-01-19
+- name: npr_regionally_speaking_podcast
+  url: https://www.lakeshorepublicmedia.org/podcast/regionally-speaking/rss.xml
+  # Regionally Speaking Podcast — Lakeshore Public Media; latest 2026-03-06
+- name: npr_relationships_with_dr_rebecca_jankovich
+  url: https://www.kunr.org/podcast/relationships-with-dr-rebecca-jankovich/rss.xml
+  # Relationships with Dr. Rebecca Jankovich — KUNR Public Radio; latest 2021-01-05
+- name: npr_relative_fiction
+  url: https://feed.cdnstream1.com/zjb/feed/download/27/fb/ad/27fbad01-52ff-4b92-8c56-5dfa7bedf3bb.xml
+  # Relative Fiction — OPB; latest 2021-05-10
+- name: npr_repeat
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/29f960f3-9705-41d2-939b-ab09010ffff0/e47bd01d-723b-4fca-965e-ab09010ffffe/podcast.rss
+  # Repeat — LAist 89.3; latest 2018-06-21
+- name: npr_retake_with_john_horn
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/815fca98-9b99-457b-a850-ab220122eb04/59844cdf-aed7-4620-b045-ab220122eb21/podcast.rss
+  # Retake with John Horn — LAist 89.3; latest 2025-07-01
+- name: npr_richest_hill
+  url: https://www.mtpr.org/podcast/richest-hill/rss.xml
+  # Richest Hill — Montana Public Radio; latest 2020-12-15
+- name: npr_rightnowish
+  url: https://feeds.megaphone.fm/KQINC1259167478
+  # Rightnowish — KQED; latest 2024-07-18
+- name: npr_rise_detroit_s_machine_music
+  url: https://www.wkar.org/podcast/rise/rss.xml
+  # RISE: Detroit’s Machine Music — WKAR Public Media; latest 2025-06-10
+- name: npr_rising_forward_stories_of_change
+  url: https://publicfeeds.net/f/16395/feed-rss.xml
+  # Rising Forward: Stories of Change — WUWM 89.7 FM; latest 2026-09-29
+- name: npr_river_to_river
+  url: https://www.iowapublicradio.org/podcast/river-to-river/rss.xml
+  # River to River — Iowa Public Radio; latest 2026-12-03
+- name: npr_river_way_stories
+  url: https://wvik-rss.streamguys1.com/wvikfm/river-way-stories-itunes.xml
+  # River Way Stories — WVIK, Quad Cities NPR; latest 2026-11-28
+- name: npr_rji_momentum
+  url: https://www.kbia.org/podcast/rji-momentum/rss.xml
+  # RJI Momentum — KBIA 91.3 FM; latest 2026-10-21
+- name: npr_rogue_sounds
+  url: https://www.ijpr.org/podcast/rogue-sounds/rss.xml
+  # Rogue Sounds — Jefferson Public Radio; latest 2024-08-30
+- name: npr_romeo_y_julieta
+  url: https://feeds.simplecast.com/doe7Hi9m
+  # Romeo y Julieta — WNYC; latest 2021-03-18
+- name: npr_rooted_up_north
+  url: https://www.wxpr.org/podcast/rooted-up-north/rss.xml
+  # Rooted Up North — WXPR; latest 2025-08-25
+- name: npr_rough_translation
+  url: https://feeds.npr.org/510324/podcast.xml
+  # Rough Translation — NPR; latest 2023-12-27
+- name: npr_rural_healthcare_the_other_texas_drought
+  url: https://radio.kttz.org/podcast/rural-health-care-the-other-texas-drought/rss.xml
+  # Rural Healthcare: The Other Texas Drought — KTTZ 89.1FM; latest 2021-12-21
+- name: npr_rush_to_kill
+  url: https://f.prxu.org/5307/feed-rss.xml
+  # Rush to Kill — WFIU; latest 2025-01-23
+- name: npr_safe_to_drink
+  url: https://feeds.megaphone.fm/TPG1352813082
+  # Safe to Drink — NHPR; latest 2026-11-04
+- name: npr_salud
+  url: https://feeds.wgbh.org/2634/feed-rss.xml
+  # SALUD — GBH News Boston; latest 2023-05-10
+- name: npr_samaritans
+  url: https://feed.cdnstream1.com/zjb/feed/download/55/17/77/55177706-27ee-402a-9722-25718c9b7208.xml
+  # Samaritans — KCRW; latest 2021-04-02
+- name: npr_san_diego_news_now
+  url: https://feeds.cloud.kpbs.org/san-diego-news-now
+  # San Diego News Now — KPBS Radio; latest 2026-12-03
+- name: npr_savor
+  url: https://www.ijpr.org/podcast/savor/rss.xml
+  # Savor — Jefferson Public Radio; latest 2026-11-13
+- name: npr_say_yes_an_elliott_smith_podcast
+  url: https://feeds.lpm.org/sayyespodcast
+  # Say Yes: An Elliott Smith Podcast — LPM News; latest 2017-03-10
+- name: npr_scattered
+  url: https://feeds.simplecast.com/fOXNUQCU
+  # Scattered — WNYC; latest 2019-11-22
+- name: npr_scenic_roots
+  url: https://www.wutc.org/podcast/scenic-roots/rss.xml
+  # Scenic Roots — WUTC; latest 2026-12-01
+- name: npr_scheer_intelligence
+  url: https://feeds.captivate.fm/scheer-intelligence/
+  # Scheer Intelligence — KCRW; latest 2026-11-30
+- name: npr_school_of_jazz
+  url: https://www.knkx.org/school-of-jazz/rss.xml
+  # School Of Jazz — KNKX Public Radio; latest 2026-10-29
+- name: npr_science_diction
+  url: https://feeds.simplecast.com/27ggnLIf
+  # Science Diction — WNYC; latest 2023-08-07
+- name: npr_science_distilled
+  url: https://www.kunr.org/podcast/science-distilled/rss.xml
+  # Science Distilled — KUNR Public Radio; latest 2020-02-05
+- name: npr_science_on_the_radio
+  url: https://www.waer.org/podcast/science-on-the-radio/rss.xml
+  # Science on the Radio — WAER; latest 2024-11-21
+- name: npr_science_studio_special_artemis_ii
+  url: https://www.ktep.org/podcast/science-studio-special-artemis-ii/rss.xml
+  # Science Studio Special - Artemis II — KTEP; latest 2026-04-11
+- name: npr_screengrab
+  url: https://feed.cdnstream1.com/zjb/feed/download/50/c9/a3/50c9a3d6-c9cf-4958-893a-adf9eb094cc7.xml
+  # Screengrab — KCRW; latest 2020-03-17
+- name: npr_sdpb_news
+  url: https://www.sdpb.org/podcast/sdpb-news/rss.xml
+  # SDPB News — SDPB; latest 2026-12-03
+- name: npr_sea_change
+  url: https://publicfeeds.net/f/3426/feed-rss.xml
+  # Sea Change — WRKF Baton Rouge Public Radio; latest 2026-12-03
+- name: npr_season_watch
+  url: https://www.kaxe.org/season-watch/rss.xml
+  # Season Watch — KAXE; latest 2026-12-02
+- name: npr_seattle_eats
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/05a28714-28b6-4c23-81af-b1e0017229f6/1874ef98-ec0f-44dd-a4ec-b1e00173269e/podcast.rss
+  # Seattle Eats — KUOW; latest 2026-12-03
+- name: npr_second_opinion
+  url: https://feed.cdnstream1.com/zjb/feed/download/9e/0c/d4/9e0cd479-3546-4c31-9a47-b3cde162b512.xml
+  # Second Opinion — KCRW; latest 2026-11-29
+- name: npr_seeking_a_scientist
+  url: https://www.kcur.org/podcast/seeking-a-scientist/rss.xml
+  # Seeking A Scientist — KCUR; latest 2025-04-16
+- name: npr_shared_state
+  url: https://www.mtpr.org/podcast/shared-state/rss.xml
+  # Shared State — Montana Public Radio; latest 2022-03-17
+- name: npr_shhh_productions_vintage_radio_hour
+  url: https://www.wcbe.org/podcast/shhh-productions-vintage-radio-hour/rss.xml
+  # Shhh! Productions Vintage Radio Hour — WCBE 90.5FM; latest 2022-12-27
+- name: npr_shifting_gears
+  url: https://www.kdnk.org/podcast/shifting-gears/rss.xml
+  # Shifting Gears — KDNK; latest 2026-11-02
+- name: npr_shout_black_gospel_music_moments
+  url: https://www.kwbu.org/podcast/shout-black-gospel-music-moments/rss.xml
+  # Shout! Black Gospel Music Moments — KWBU; latest 2026-11-29
+- name: npr_show_me_the_state
+  url: https://feed.cdnstream1.com/zjb/feed/download/cb/2f/82/cb2f8249-421e-4576-a3fc-3f148443230e.xml
+  # Show Me The State — KBIA 91.3 FM; latest 2021-02-22
+- name: npr_shuffle
+  url: https://feeds.megaphone.fm/shuffle
+  # Shuffle — WKSU; latest 2026-11-19
+- name: npr_sick
+  url: http://feeds.feedburner.com/sickpodcast/TSxu
+  # Sick — WFYI Public Media; latest 2021-11-23
+- name: npr_side_player_stories
+  url: https://rss.libsyn.com/shows/355271/destinations/2903576.xml
+  # Side Player Stories — WUCF Jazz; latest 2023-08-10
+- name: npr_sights_sounds
+  url: https://www.kalw.org/podcast/sights-sounds/rss.xml
+  # Sights + Sounds — KALW; latest 2026-12-03
+- name: npr_signals_noise
+  url: https://www.ijpr.org/podcast/signals-noise/rss.xml
+  # Signals & Noise — Jefferson Public Radio; latest 2024-07-30
+- name: npr_simoncast
+  url: https://www.wsiu.org/podcast/simoncast/rss.xml
+  # Simoncast — WSIU Public Radio; latest 2024-08-01
+- name: npr_singers_unlimited_podcast
+  url: https://www.wbgo.org/podcast/singers-unlimited-podcast/rss.xml
+  # Singers Unlimited Podcast — WBGO; latest 2023-07-26
+- name: npr_slice_of_life_with_kccu_mary_mcclure
+  url: https://www.kccu.org/podcast/sol/rss.xml
+  # Slice of Life with KCCU Mary McClure — KCCU NPR News - Classical and Jazz Music; latest 2026-12-02
+- name: npr_small_joys_with_hanif_abdurraqib
+  url: https://www.wosu.org/podcast/small-joys-with-hanif-abdurraqib/rss.xml
+  # Small Joys with Hanif Abdurraqib — WOSU 89.7 NPR News; latest 2023-06-14
+- name: npr_small_studio_signal_boost
+  url: https://wfyi-rss.streamguys1.com/smsb/small-studio-signal-boost.xml
+  # Small Studio Signal Boost — WFYI Public Media; latest 2026-11-25
+- name: npr_small_wonders
+  url: https://feeds.transistor.fm/small-wonders
+  # Small Wonders — KWIT; latest 2025-05-06
+- name: npr_snollygoster_ohio_s_politics_podcast
+  url: https://wosu-rss.streamguys1.com/snollygoster/snollygoster-apple-podcasts.xml
+  # Snollygoster | Ohio's Politics Podcast — WOSU 89.7 NPR News; latest 2026-12-03
+- name: npr_so_ill
+  url: https://www.wsiu.org/soill/rss.xml
+  # SO ILL — WSIU Public Radio; latest 2026-10-29
+- name: npr_sold_out_rethinking_housing_in_america
+  url: https://feeds.megaphone.fm/soldout
+  # SOLD OUT: Rethinking Housing in America — KQED; latest 2025-03-05
+- name: npr_solutions_desk
+  url: https://alaskapublic-rss.streamguys1.com/solutionsdesk/solutions-desk-itunes.xml
+  # Solutions Desk — Alaska Public Media; latest 2019-02-14
+- name: npr_something_from_nothing
+  url: https://anchor.fm/s/2766158/podcast/rss
+  # Something From Nothing — WKMS; latest 2018-04-14
+- name: npr_something_wild
+  url: https://nhpr-rss.streamguys1.com/something_wild/something-wild-apple-podcasts.xml
+  # Something Wild — NHPR; latest 2026-11-25
+- name: npr_song_of_the_day
+  url: https://feeds.publicradio.org/public_feeds/song-of-the-day
+  # Song of the Day — KUT News; latest 2026-12-03
+- name: npr_songwriters_tour_riders
+  url: https://publicfeeds.net/f/19629/feed-rss.xml
+  # Songwriters & Tour Riders — KOSU; latest 2026-12-03
+- name: npr_sound_perimeter
+  url: https://publicfeeds.net/f/5439/feed-rss.xml
+  # Sound Perimeter — KUAF; latest 2026-11-23
+- name: npr_sound_politics
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/b4685d04-6e55-43b2-b5f8-b1b0012a48c3/623b2fb9-3250-451a-8859-b1b001414d68/podcast.rss
+  # Sound Politics — KUOW; latest 2026-11-25
+- name: npr_sound_remedies
+  url: https://publicfeeds.net/f/13464/sound-remedies
+  # Sound Remedies — Radio Milwaukee; latest 2021-10-05
+- name: npr_sounds_like_atl
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/d6cac236-0966-4487-aa2e-b1d2011036ff/d3152e06-c8f8-46c7-b269-b1d201103729/podcast.rss
+  # Sounds Like ATL — WABE 90.1 Atlanta; latest 2024-03-10
+- name: npr_south_carolina_business_review
+  url: https://www.southcarolinapublicradio.org/podcast/south-carolina-business-review/rss.xml
+  # South Carolina Business Review — SCPR News & Music; latest 2026-12-03
+- name: npr_south_side_stories
+  url: https://wbez-rss.streamguys1.com/south-side-stories/south-side-stories.xml
+  # South Side Stories — WBEZ; latest 2019-10-16
+- name: npr_southbound
+  url: https://www.wfae.org/podcast/southbound/rss.xml
+  # SouthBound — WFAE; latest 2025-07-30
+- name: npr_southern_remedy
+  url: https://feeds.acast.com/public/shows/5c82f1828aad6b8827ee23a0
+  # Southern Remedy — MPB Think Radio; latest 2026-12-02
+- name: npr_southern_songs_and_stories
+  url: https://www.wncw.org/podcast/southern-songs-and-stories/rss.xml
+  # Southern Songs and Stories — WNCW; latest 2025-12-04
+- name: npr_speaking_globally_from_troy_university_troy_public_radio
+  url: https://feed.podbean.com/speakingglobally/feed.xml
+  # Speaking Globally: from TROY University & TROY Public Radio — Troy Public Radio; latest 2025-10-24
+- name: npr_spm_news
+  url: https://www.kwit.org/podcast/spm-news/rss.xml
+  # SPM News — KWIT; latest 2026-12-02
+- name: npr_sports_voices
+  url: https://www.wvia.org/podcast/sports-voices/rss.xml
+  # Sports Voices — WVIA; latest 2026-11-27
+- name: npr_spotlight_central_florida_s_weekly_arts_culture_and_entertai
+  url: https://www.cfpublic.org/podcast/spotlight/rss.xml
+  # Spotlight: Central Florida's Weekly Arts, Culture and Entertainment Podcast — Central Florida Public Media; latest 2026-12-03
+- name: npr_spr_news_today
+  url: https://www.spokanepublicradio.org/podcast/spr-news-today/rss.xml
+  # SPR News Today — SPR News from Spokane Public Radio; latest 2026-12-02
+- name: npr_startup_capital_podcast
+  url: https://news.wfsu.org/podcast/startup-capital-podcast/rss.xml
+  # Startup Capital Podcast — WFSU; latest 2018-04-30
+- name: npr_state_of_the_arts
+  url: https://anchor.fm/s/fddd56b4/podcast/rss
+  # State of the Arts — KVLU; latest 2026-11-20
+- name: npr_statehouse_blend_kansas
+  url: https://www.kcur.org/podcast/statehouse-blend-kansas/rss.xml
+  # Statehouse Blend Kansas — KCUR; latest 2020-06-09
+- name: npr_statehouse_blend_missouri
+  url: https://www.kcur.org/podcast/statehouse-blend-missouri/rss.xml
+  # Statehouse Blend Missouri — KCUR; latest 2020-01-08
+- name: npr_stateimpact_oklahoma
+  url: https://feeds.captivate.fm/stateimpact-oklahoma/
+  # StateImpact Oklahoma — KOSU; latest 2026-12-03
+- name: npr_stateside_daily_archive
+  url: https://www.omnycontent.com/d/playlist/09bdf4bb-81f7-42fc-8ba4-aad90128d5d3/64ee7c9d-0eef-4609-9130-ac45012a3dce/fcb31a30-4b1f-4fef-896a-b337012c52e3/podcast.rss
+  # Stateside Daily Archive — Michigan Public; latest 2025-07-03
+- name: npr_statewide
+  url: https://www.nprillinois.org/podcast/statewide/rss.xml
+  # Statewide — NPR Illinois 91.9 UIS; latest 2026-12-03
+- name: npr_sticky_wicket
+  url: https://www.wwno.org/podcast/sticky-wicket/rss.xml
+  # Sticky Wicket — WWNO - New Orleans Public Radio; latest 2020-10-23
+- name: npr_still_newtown
+  url: https://www.wshu.org/podcast/still-newtown/rss.xml
+  # Still Newtown — WSHU; latest 2023-06-29
+- name: npr_still_working
+  url: https://www.wesanews.org/podcast/still-working/rss.xml
+  # Still Working — 90.5 WESA; latest 2020-02-04
+- name: npr_stop_and_frisk_revisit_or_resist
+  url: https://whyy.org/podcast-feeds/stop-and-frisk-revisit-or-resist/feed/?redirect=no
+  # Stop and Frisk: Revisit or Resist — WHYY; latest 2022-12-13
+- name: npr_stories_from_the_storm
+  url: https://cdn.houstonpublicmedia.org/podcasts/stories-from-the-storm-apple-podcasts.xml
+  # Stories from the Storm — Houston Public Media News 88.7; latest 2018-07-30
+- name: npr_stories_that_heal
+  url: https://www.interlochenpublicradio.org/podcast/stories-that-heal/rss.xml
+  # Stories That Heal — IPR News; latest 2024-06-03
+- name: npr_straight_talk_on_health
+  url: https://www.wgvunews.org/podcast/straight-talk-on-health/rss.xml
+  # Straight Talk on Health — WGVU News; latest 2026-11-30
+- name: npr_stranglehold
+  url: https://feeds.megaphone.fm/TPG7252926224
+  # Stranglehold — NHPR; latest 2026-10-21
+- name: npr_stripper_energy
+  url: https://feeds.cloud.kpbs.org/stripper-energy
+  # Stripper Energy — KPBS Radio; latest 2026-08-10
+- name: npr_studio_2
+  url: https://whyy-rss.streamguys1.com/podcast/studio-2.xml
+  # Studio 2 — WHYY; latest 2026-12-03
+- name: npr_studio_b_sessions
+  url: https://www.kbia.org/podcast/studio-b-sessions/rss.xml
+  # Studio B Sessions — KBIA 91.3 FM; latest 2023-01-10
+- name: npr_studiotulsa
+  url: https://www.publicradiotulsa.org/podcast/studiotulsa/rss.xml
+  # StudioTulsa — Public Radio Tulsa News; latest 2023-11-16
+- name: npr_subsurface
+  url: https://www.mtpr.org/podcast/subsurface-resisting-montanas-underwater-invaders/rss.xml
+  # SubSurface — Montana Public Radio; latest 2017-12-18
+- name: npr_sugar_land
+  url: https://publicfeeds.net/f/10159/feed-rss.xml
+  # Sugar Land — KUT News; latest 2023-07-27
+- name: npr_sundial
+  url: https://feeds.megaphone.fm/WLRN6972680574
+  # Sundial — WLRN; latest 2024-01-31
+- name: npr_suspect_convictions
+  url: https://feed.cdnstream1.com/zjb/feed/download/d0/09/6b/d0096b92-ec10-45b5-97ea-b7b91265df9e.xml
+  # Suspect Convictions — WGLT; latest 2019-05-22
+- name: npr_swing_shift
+  url: https://wvik-rss.streamguys1.com/wvikfm/swingshift-itunes.xml
+  # Swing Shift — WVIK, Quad Cities NPR; latest 2026-11-29
+- name: npr_swing_state_of_the_union
+  url: https://publicfeeds.net/f/11644/feed-rss.xml
+  # Swing State of the Union — WUWM 89.7 FM; latest 2026-11-16
+- name: npr_switchyard
+  url: https://rss.libsyn.com/shows/475317/destinations/4032831.xml
+  # Switchyard — Public Radio Tulsa News; latest 2025-10-13
+- name: npr_take_a_moment
+  url: https://publicfeeds.net/f/11057/feed-rss.xml
+  # Take a Moment — KUT News; latest 2026-12-03
+- name: npr_take_two
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/646718b1-a982-4e0b-9aa6-ab220123bbe9/979e9538-16cf-45aa-8e57-ab220123bbed/podcast.rss
+  # Take Two — LAist 89.3; latest 2022-11-09
+- name: npr_talk_louisiana
+  url: https://publicfeeds.net/f/6957/talk-louisiana
+  # Talk Louisiana — WRKF Baton Rouge Public Radio; latest 2026-12-03
+- name: npr_talkin_music
+  url: https://www.kvnf.org/podcast/talkin-music/rss.xml
+  # Talkin' Music — KVNF Community Radio; latest 2025-02-18
+- name: npr_talking_art
+  url: https://www.wvik.org/podcast/talking-art/rss.xml
+  # Talking Art — WVIK, Quad Cities NPR; latest 2026-12-03
+- name: npr_talking_sense
+  url: https://feeds.publicradio.org/public_feeds/talking-sense
+  # Talking Sense — MPR News; latest 2026-12-03
+- name: npr_talkline
+  url: https://www.kyuk.org/podcast/talkline/rss.xml
+  # Talkline — KYUK; latest 2026-11-20
+- name: npr_tallahassee_takeover
+  url: https://feeds.megaphone.fm/WLRN3504252913
+  # Tallahassee Takeover — WLRN; latest 2022-05-04
+- name: npr_tap_d_in
+  url: https://publicfeeds.net/f/13463/tapd-in
+  # Tap'd In — Radio Milwaukee; latest 2022-03-31
+- name: npr_tapped
+  url: https://www.azpm.org/podcast/tapped/rss.xml
+  # Tapped — NPR 89.1; latest 2024-10-09
+- name: npr_tbtl_too_beautiful_to_live
+  url: https://rss.libsyn.com/shows/478344/destinations/4064682.xml
+  # TBTL: Too Beautiful To Live — American Public Media; latest 2026-12-03
+- name: npr_teen_money_matters
+  url: https://www.wdiy.org/podcast/teen-money-matters/rss.xml
+  # Teen Money Matters — WDIY; latest 2026-11-26
+- name: npr_teen_scientist
+  url: https://www.wdiy.org/podcast/teen-scientist/rss.xml
+  # Teen Scientist — WDIY; latest 2026-12-03
+- name: npr_texas_matters
+  url: https://www.tpr.org/podcast/texas-matters/rss.xml
+  # Texas Matters — Texas Public Radio; latest 2026-11-27
+- name: npr_the_13th_step
+  url: https://feeds.megaphone.fm/TPG3563557930
+  # The 13th Step — NHPR; latest 2026-11-04
+- name: npr_the_3e_s_podcast
+  url: https://anchor.fm/s/53b6bfe0/podcast/rss
+  # The 3E's Podcast — WLIW; latest 2023-01-01
+- name: npr_the_859_rewind
+  url: https://www.wuky.org/podcast/the-859-rewind/rss.xml
+  # The 859 Rewind — WUKY; latest 2026-11-20
+- name: npr_the_afternoon_ramble
+  url: https://feeds.captivate.fm/the-afternoon-ramble/
+  # The Afternoon Ramble — WLIW; latest 2021-11-06
+- name: npr_the_afternoon_ramble_archive
+  url: https://feeds.captivate.fm/the-afternoon-ramble-archive/
+  # The Afternoon Ramble Archive — WLIW; latest 2026-12-03
+- name: npr_the_anti_dread_climate_podcast
+  url: https://feed.cdnstream1.com/zjb/feed/download/41/64/93/4164932d-81da-408a-b81f-77c9101e9bb6.xml
+  # The Anti-Dread Climate Podcast — KCRW; latest 2024-07-10
+- name: npr_the_arkansas_newswrap
+  url: https://www.ualrpublicradio.org/podcast/the-arkansas-newswrap/rss.xml
+  # The Arkansas Newswrap — Little Rock Public Radio; latest 2026-11-28
+- name: npr_the_artistic_heart
+  url: https://feeds.lpm.org/theartisticheart
+  # The Artistic Heart — LPM News; latest 2021-08-03
+- name: npr_the_arts_angle
+  url: https://www.kvpr.org/podcast/the-arts-angle/rss.xml
+  # The Arts Angle — KVPR; latest 2026-11-19
+- name: npr_the_beethoven_9
+  url: https://www.cpr.org/rss/beethoven.podcast.rss
+  # The Beethoven 9 — CPR News; latest 2015-12-03
+- name: npr_the_best_of_our_knowledge
+  url: https://www.wamc.org/podcast/the-best-of-our-knowledge/rss.xml
+  # The Best of Our Knowledge — WAMC Northeast Public Radio; latest 2026-08-24
+- name: npr_the_big_disaster_the_big_burn
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/95a0ba2f-2810-459a-a106-ab09010e1229/89b076fd-9b08-4f8b-95b2-ab09010e123c/podcast.rss
+  # The Big Disaster: The Big Burn — LAist 89.3; latest 2025-01-29
+- name: npr_the_big_why
+  url: https://www.mtpr.org/podcast/the-big-why/rss.xml
+  # The Big Why — Montana Public Radio; latest 2026-07-20
+- name: npr_the_body_show
+  url: https://www.hawaiipublicradio.org/podcast/the-body-show/rss.xml
+  # The Body Show — HPR-1 News/Talk; latest 2024-07-25
+- name: npr_the_book_show
+  url: https://www.wamc.org/podcast/the-book-show/rss.xml
+  # The Book Show — WAMC Northeast Public Radio; latest 2026-12-01
+- name: npr_the_broadside
+  url: https://rss.art19.com/the-broadside
+  # The Broadside — WUNC News; latest 2026-12-03
+- name: npr_the_buzz
+  url: https://media.azpm.org/master/doc/buzz.xml
+  # The Buzz — NPR 89.1; latest 2025-06-06
+- name: npr_the_capitol_connection
+  url: https://www.wamc.org/podcast/the-capitol-connection/rss.xml
+  # The Capitol Connection — WAMC Northeast Public Radio; latest 2026-09-09
+- name: npr_the_checkout
+  url: https://www.wbgo.org/podcast/the-checkout/rss.xml
+  # The Checkout — WBGO; latest 2022-02-18
+- name: npr_the_chiaroscuro_podcast
+  url: https://feeds.soundcloud.com/users/soundcloud:users:966482371/sounds.rss
+  # The Chiaroscuro Podcast — WVIA; latest 2025-01-27
+- name: npr_the_cities
+  url: https://wvik-rss.streamguys1.com/wvikfm/the-cities-itunes.xml
+  # The Cities — WVIK, Quad Cities NPR; latest 2026-11-28
+- name: npr_the_city_club_of_cleveland_podcast
+  url: https://www.cityclub.org/inc/podcast.php
+  # The City Club of Cleveland Podcast — WKSU; latest 2026-11-20
+- name: npr_the_city_lights_collective
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/59709110-36d6-4f15-9fcb-b216012865ef/c2912173-9add-43da-bdf6-b2160128660b/podcast.rss
+  # The City Lights Collective — WABE 90.1 Atlanta; latest 2025-09-25
+- name: npr_the_colorado_dream
+  url: https://feeds.transistor.fm/the-colorado-dream
+  # The Colorado Dream — KUNC; latest 2026-07-27
+- name: npr_the_common
+  url: https://rss.wbur.org/the-common/podcast
+  # The Common — WBUR; latest 2025-05-29
+- name: npr_the_community_campfire
+  url: https://www.kpcw.org/podcast/the-community-campfire/rss.xml
+  # The Community Campfire — KPCW; latest 2026-11-20
+- name: npr_the_connector_idaho_daily_news
+  url: https://publicfeeds.net/f/8607/feed-rss.xml
+  # The Connector: Idaho Daily News — Boise State Public Radio News; latest 2026-12-03
+- name: npr_the_conserving_earth_podcast
+  url: https://www.redriverradio.org/podcast/conserving-earth/rss.xml
+  # The Conserving Earth Podcast — Red River Radio; latest 2026-08-13
+- name: npr_the_conversation
+  url: https://www.hawaiipublicradio.org/podcast/the-conversation/rss.xml
+  # The Conversation — HPR-1 News/Talk; latest 2026-12-03
+- name: npr_the_cooler
+  url: https://feeds.megaphone.fm/KQINC1856991166
+  # The Cooler — KQED; latest 2020-02-01
+- name: npr_the_creative_way
+  url: https://www.ijpr.org/podcast/the-creative-way/rss.xml
+  # The Creative Way — Jefferson Public Radio; latest 2026-11-22
+- name: npr_the_detroit_evening_report
+  url: https://feed.cdnstream1.com/zjb/feed/download/2a/be/f2/2abef210-c2a5-4717-a0b6-dbf74b7212ae.xml
+  # The Detroit Evening Report — WDET 101.9 FM; latest 2026-10-16
+- name: npr_the_dinner_party_download
+  url: https://legacyfeeds.publicradio.org/dinner-party-download/rss.xml
+  # The Dinner Party Download — American Public Media; latest 2022-05-03
+- name: npr_the_dish
+  url: https://www.omnycontent.com/d/playlist/09bdf4bb-81f7-42fc-8ba4-aad90128d5d3/19ea0678-7ec9-43d9-892a-b22d0172808d/31b3a82f-9a43-413c-bb4d-b22d017281eb/podcast.rss
+  # The Dish — Michigan Public; latest 2026-11-25
+- name: npr_the_document
+  url: https://feed.cdnstream1.com/zjb/feed/download/86/ce/ec/86ceec67-90c8-4e23-b369-239a357be24d.xml
+  # The Document — KCRW; latest 2019-07-15
+- name: npr_the_education_beat_evidence_to_excellence
+  url: https://publicfeeds.net/f/17880/feed-rss.xml
+  # The Education Beat: Evidence to Excellence — SCPR News & Talk; latest 2026-09-29
+- name: npr_the_enduring_gap
+  url: https://www.tpr.org/podcast/the-enduring-gap/rss.xml
+  # The Enduring Gap — Texas Public Radio; latest 2022-03-08
+- name: npr_the_engagement
+  url: https://wtmd-rss.streamguys1.com/TheEngagement/the-engagement-apple-podcasts.xml
+  # The Engagement — WYPR - 88.1 FM; latest 2026-12-03
+- name: npr_the_environment_report
+  url: https://www.michiganpublic.org/podcast/the-environment-report/rss.xml
+  # The Environment Report — Michigan Public; latest 2021-08-06
+- name: npr_the_fabulous_413
+  url: https://publicfeeds.net/f/3459/feed-rss.xml
+  # The Fabulous 413 — 88.5 NEPM; latest 2026-12-03
+- name: npr_the_fifth_branch
+  url: https://feeds.acast.com/public/shows/667d895491bcf9d0d483a813
+  # The Fifth Branch — WFYI Public Media; latest 2024-08-01
+- name: npr_the_finest
+  url: https://feeds.cloud.kpbs.org/the-finest
+  # The Finest — KPBS Radio; latest 2026-11-05
+- name: npr_the_florida_roundup
+  url: https://feeds.megaphone.fm/WLRN7859491340
+  # The Florida Roundup — WLRN; latest 2026-11-27
+- name: npr_the_florida_roundup_2
+  url: https://publicfeeds.net/f/9664/feed-rss.xml
+  # The Florida Roundup — WUSF 89.7; latest 2026-11-13
+- name: npr_the_friday_wrap_with_john_gibson_podcast
+  url: https://news.wnin.org/podcast/the-friday-wrap-with-john-gibson-podcast/rss.xml
+  # The Friday Wrap with John Gibson Podcast — WNIN; latest 2025-09-05
+- name: npr_the_front_row
+  url: https://radio.kttz.org/podcast/the-front-row/rss.xml
+  # The Front Row — KTTZ 89.1FM; latest 2024-02-06
+- name: npr_the_full_story
+  url: https://www.wshu.org/podcast/the-full-story/rss.xml
+  # The Full Story — WSHU; latest 2025-01-03
+- name: npr_the_future_of_policing_in_columbus
+  url: https://www.wcbe.org/podcast/the-future-of-policing-in-columbus/rss.xml
+  # The Future Of Policing In Columbus — WCBE 90.5FM; latest 2023-05-19
+- name: npr_the_gestalt_gardener
+  url: https://feeds.acast.com/public/shows/5c82f085c1f1f55f193322c5
+  # The Gestalt Gardener — MPB Think Radio; latest 2026-11-23
+- name: npr_the_great_american_folk_show
+  url: https://news.prairiepublic.org/podcast/the-great-american-folk-show/rss.xml
+  # The Great American Folk Show — Prairie Public FM1: News/Classical; latest 2026-08-29
+- name: npr_the_great_composers
+  url: https://www.cpr.org/rss/the-great-composers.podcast.rss
+  # The Great Composers — CPR News; latest 2018-11-03
+- name: npr_the_guestlist_with_sean_cannon
+  url: https://feeds.lpm.org/theguestlistpodcast
+  # The Guestlist With Sean Cannon — LPM News; latest 2019-03-26
+- name: npr_the_hour_of_now_from_wskg
+  url: https://rss.libsyn.com/shows/294290/destinations/2312459.xml
+  # The Hour Of Now from WSKG — WSKG News; latest 2025-06-28
+- name: npr_the_howl
+  url: https://www.northcountrypublicradio.org/podcast/thehowl
+  # The Howl — North Country Public Radio; latest 2026-07-22
+- name: npr_the_inner_game
+  url: https://www.kdnk.org/podcast/the-inner-game/rss.xml
+  # The Inner Game — KDNK; latest 2026-10-13
+- name: npr_the_inside_dish
+  url: https://www.wdiy.org/podcast/the-inside-dish/rss.xml
+  # The Inside Dish — WDIY; latest 2026-11-02
+- name: npr_the_jam_session_radio_hour
+  url: https://anchor.fm/s/1748f9c4/podcast/rss
+  # The Jam Session Radio Hour — WLIW; latest 2024-01-05
+- name: npr_the_jefferson_exchange
+  url: https://www.ijpr.org/podcast/the-jefferson-exchange/rss.xml
+  # The Jefferson Exchange — Jefferson Public Radio; latest 2026-12-02
+- name: npr_the_klcc_conundrum
+  url: https://www.klcc.org/podcast/the-klcc-conundrum/rss.xml
+  # The KLCC Conundrum — KLCC - NPR for Oregonians; latest 2026-11-27
+- name: npr_the_language_lens
+  url: https://publicfeeds.net/f/16428/feed-rss.xml
+  # The Language Lens — WITF; latest 2026-08-04
+- name: npr_the_last_year_at_forest_cove
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/8016476f-ba9f-415c-a4e7-b1cd012fdde6/1d81fadb-b452-44c3-8c8d-b1cd012fde1e/podcast.rss
+  # The Last Year at Forest Cove — WABE 90.1 Atlanta; latest 2025-08-04
+- name: npr_the_late_set
+  url: https://www.wrti.org/podcast/late-set/rss.xml
+  # The Late Set — WRTI; latest 2026-11-24
+- name: npr_the_latin_alternative
+  url: https://feed.podbean.com/thelatinalternative/feed.xml
+  # The Latin Alternative — WEXT; latest 2026-11-04
+- name: npr_the_leap
+  url: https://feeds.megaphone.fm/KQINC4570846266
+  # The Leap — KQED; latest 2018-07-24
+- name: npr_the_legal_eagle_files
+  url: https://feed.cdnstream1.com/zjb/feed/download/2b/a6/4d/2ba64db5-11b2-4445-8399-0380026cf092.xml
+  # The Legal Eagle Files — KCRW; latest 2020-06-09
+- name: npr_the_legislative_gazette
+  url: https://www.wamc.org/podcast/the-legislative-gazette/rss.xml
+  # The Legislative Gazette — WAMC Northeast Public Radio; latest 2026-09-10
+- name: npr_the_legislature_today
+  url: https://feedpress.me/legtodaypodcast
+  # The Legislature Today — West Virginia Public Broadcasting; latest 2026-03-13
+- name: npr_the_limits_with_jay_williams
+  url: https://feeds.npr.org/510365/podcast.xml
+  # The Limits with Jay Williams — NPR; latest 2022-12-13
+- name: npr_the_loh_down_on_science
+  url: https://www.omnycontent.com/d/playlist/acc8cc57-ff7c-44c5-9bd6-ab0900fbdc43/dbea70f2-addb-4e5f-9e2d-ab09010d04b9/bfa45218-c486-4ff0-8d0b-ab09010d04da/podcast.rss
+  # The Loh Down on Science — LAist 89.3; latest 2026-12-03
+- name: npr_the_long_island_daily
+  url: https://feeds.captivate.fm/the-long-island-daily/
+  # The Long Island Daily — WLIW; latest 2026-12-02
+- name: npr_the_lunch_hour_a_midday_music_break
+  url: https://www.kuaf.com/thelunchhour/rss.xml
+  # The Lunch Hour: A Midday Music Break — KUAF; latest 2023-10-20
+- name: npr_the_media_project
+  url: https://www.wamc.org/podcast/the-media-project/rss.xml
+  # The Media Project — WAMC Northeast Public Radio; latest 2026-11-28
+- name: npr_the_middle_with_jeremy_hobson
+  url: https://feeds.megaphone.fm/IMP6147234312
+  # The Middle with Jeremy Hobson — Illinois Public Media - WILL; latest 2026-11-30
+- name: npr_the_midstory_hour
+  url: https://feeds.captivate.fm/the-midstory-hour/
+  # The Midstory Hour — WGTE; latest 2026-11-26
+- name: npr_the_mind_over_matter_podcast
+  url: https://www.wvia.org/podcast/mind-over-matter/rss.xml
+  # The Mind Over Matter Podcast — WVIA; latest 2023-06-22
+- name: npr_the_morning_agenda
+  url: https://publicfeeds.net/f/17319/feed-rss.xml
+  # The Morning Agenda — WITF; latest 2026-12-03
+- name: npr_the_mountain_life
+  url: https://www.kpcw.org/podcast/the-mountain-life/rss.xml
+  # The Mountain Life — KPCW; latest 2026-12-02
+- name: npr_the_nature_of_idaho
+  url: https://www.kisu.org/podcast/the-nature-of-idaho/rss.xml
+  # The Nature of Idaho — KISU; latest 2026-11-05
+- name: npr_the_new_yorker_fiction
+  url: https://feeds.megaphone.fm/CNE2112124476
+  # The New Yorker: Fiction — WNYC; latest 2026-12-01
+- name: npr_the_new_yorker_poetry
+  url: https://feeds.megaphone.fm/CNE2606789144
+  # The New Yorker: Poetry — WNYC; latest 2026-11-18
+- name: npr_the_newsroom
+  url: https://www.whqr.org/podcast/the-newsroom/rss.xml
+  # The Newsroom — WHQR; latest 2026-11-13
+- name: npr_the_next_harvest
+  url: https://feed.cdnstream1.com/zjb/feed/download/02/ab/a2/02aba209-f2a6-4430-86a4-f2d7d15a7ad3.xml
+  # The Next Harvest — KBIA 91.3 FM; latest 2026-11-25
+- name: npr_the_next_louisville
+  url: https://feeds.lpm.org/thenextlouisvillepodcast
+  # The Next Louisville — LPM News; latest 2019-10-22
+- name: npr_the_obvious_question
+  url: https://feed.cdnstream1.com/zjb/feed/download/3c/33/19/3c331992-90b6-4de1-9075-6a3b48784a7f.xml
+  # The Obvious Question — KBIA 91.3 FM; latest 2020-02-08
+- name: npr_the_ohio_country
+  url: https://www.wyso.org/podcast/the-ohio-country/rss.xml
+  # The Ohio Country — WYSO; latest 2025-03-01
+- name: npr_the_ohio_statehouse_scoop
+  url: https://feeds.megaphone.fm/the-scoop
+  # The Ohio Statehouse Scoop — WKSU; latest 2026-11-23
+- name: npr_the_one_oh_one
+  url: https://www.kclu.org/theoneohone/rss.xml
+  # The One Oh One — KCLU; latest 2023-12-15
+- name: npr_the_open_ears_project
+  url: https://feeds.simplecast.com/3nFw1Et0
+  # The Open Ears Project — WNYC; latest 2026-04-30
+- name: npr_the_organist
+  url: https://rss.libsyn.com/shows/239693/destinations/1787987.xml
+  # The Organist — KCRW; latest 2019-04-18
+- name: npr_the_other_california
+  url: https://www.kvpr.org/podcast/the-other-california/rss.xml
+  # The Other California — KVPR; latest 2022-05-27
+- name: npr_the_other_side
+  url: https://www.wskg.org/podcast/the-other-side/rss.xml
+  # The Other Side — WSKG News; latest 2025-06-17
+- name: npr_the_parker_edison_project
+  url: https://feeds.cloud.kpbs.org/the-parker-edison-project
+  # The Parker Edison Project — KPBS Radio; latest 2023-06-23
+- name: npr_the_people_s_pharmacy
+  url: https://www.peoplespharmacy.com/feed/podcast
+  # The People's Pharmacy — WUNC News; latest 2026-11-25
+- name: npr_the_playlist_league
+  url: https://www.cpr.org/rss/the-playlist-league.podcast.rss
+  # The Playlist League — CPR News; latest 2019-04-19
+- name: npr_the_podcast_where_they_read_stories
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/42eaa89e-56c0-4fa9-a6c0-b1db01027a6b/e5078c12-bc61-4edf-afce-b1db01027a95/podcast.rss
+  # The Podcast Where They Read Stories — WABE 90.1 Atlanta; latest 2024-08-22
+- name: npr_the_poets_weave
+  url: https://f.prxu.org/4714/feed-rss.xml
+  # The Poets Weave — WFIU; latest 2026-11-29
+- name: npr_the_political_mind_of_jerry_brown
+  url: https://feeds.megaphone.fm/KQINC1385334313
+  # The Political Mind of Jerry Brown — KQED; latest 2020-01-23
+- name: npr_the_pope_s_long_con
+  url: https://feeds.lpm.org/longconpodcast
+  # The Pope's Long Con — LPM News; latest 2025-11-11
+- name: npr_the_power_grab
+  url: https://wosu-rss.streamguys1.com/powergrab/the-power-grab-apple-podcasts.xml
+  # The Power Grab — WOSU 89.7 NPR News; latest 2024-04-11
+- name: npr_the_public_storyteller
+  url: https://www.wlrn.org/podcast/the-public-storyteller/rss.xml
+  # The Public Storyteller — WLRN; latest 2026-11-12
+- name: npr_the_range
+  url: https://www.kmuw.org/podcast/the-range/rss.xml
+  # The Range — KMUW; latest 2026-11-27
+- name: npr_the_reading_life
+  url: https://www.wwno.org/podcast/the-reading-life/rss.xml
+  # The Reading Life — WWNO - New Orleans Public Radio; latest 2026-11-20
+- name: npr_the_realness
+  url: https://feeds.simplecast.com/FAEieRlq
+  # The Realness — WNYC; latest 2019-05-21
+- name: npr_the_recap
+  url: https://www.omnycontent.com/d/playlist/430e4218-cd53-415e-9b8c-aff800c35258/dafe8a37-11d5-48cb-8cb4-b0b60153503f/5eabc0ca-6453-47d8-974c-b0b60154f52f/podcast.rss
+  # The Recap — Tri States Public Radio; latest 2026-12-03
+- name: npr_the_red_river_radio_bird_calls_podcast
+  url: https://www.redriverradio.org/podcast/the-red-river-radio-bird-calls-podcast/rss.xml
+  # The Red River Radio Bird Calls Podcast — Red River Radio; latest 2026-11-13
+- name: npr_the_rounds
+  url: https://feed.podbean.com/therounds/feed.xml
+  # The Rounds — Troy Public Radio; latest 2026-08-20
+- name: npr_the_rundown_from_wuft_news
+  url: https://www.wuft.org/podcast/the-rundown/rss.xml
+  # The Rundown from WUFT News — WUFT 89.1/90.1 NPR News/Talk for North Florida; latest 2026-12-03
+- name: npr_the_session
+  url: https://rss.libsyn.com/shows/317330/destinations/2560154.xml
+  # The Session — Montana Public Radio; latest 2025-05-12
+- name: npr_the_shakeout
+  url: https://www.tpr.org/podcast/the-shakeout/rss.xml
+  # The Shakeout — Texas Public Radio; latest 2021-01-08
+- name: npr_the_shelley_irwin_show
+  url: https://www.wgvunews.org/podcast/the-shelley-irwin-show/rss.xml
+  # The Shelley Irwin Show — WGVU News; latest 2026-12-03
+- name: npr_the_sit_down_with_russ_latino
+  url: https://feeds.acast.com/public/shows/671819d830187dfb6c8d65c0
+  # The Sit Down with Russ Latino — MPB Think Radio; latest 2026-12-03
+- name: npr_the_sound_of_home_a_plainstory_podcast
+  url: https://www.spreaker.com/show/3599528/episodes/feed
+  # The Sound of Home: A PlainStory Podcast — Nebraska Public Media; latest 2019-12-06
+- name: npr_the_south_florida_roundup
+  url: https://feeds.megaphone.fm/WLRN9000683378
+  # The South Florida Roundup — WLRN; latest 2026-11-27
+- name: npr_the_statue
+  url: https://whyy.org/podcast-feeds/the-statue/feed/?redirect=no
+  # The Statue — WHYY; latest 2023-02-14
+- name: npr_the_stoop_storytelling_series
+  url: https://wtmd-rss.streamguys1.com/Stoop/the-stoop-storytelling-series.xml
+  # The Stoop Storytelling Series — WYPR - 88.1 FM; latest 2026-11-30
+- name: npr_the_string
+  url: https://rss.libsyn.com/shows/95531/destinations/488569.xml
+  # The String — WMOT; latest 2026-11-19
+- name: npr_the_sweaty_penguin
+  url: https://anchor.fm/s/1d786e38/podcast/rss
+  # The Sweaty Penguin — WLIW; latest 2024-01-13
+- name: npr_the_third_story
+  url: https://www.wbgo.org/podcast/the-third-story/rss.xml
+  # The Third Story — WBGO; latest 2026-11-27
+- name: npr_the_time_of_our_life
+  url: https://www.kvpr.org/podcast/the-time-of-our-life/rss.xml
+  # The Time of Our Life — KVPR; latest 2020-07-23
+- name: npr_the_true_false_podcast
+  url: https://feedpress.me/truefalse
+  # The True/False Podcast — KBIA 91.3 FM; latest 2022-02-09
+- name: npr_the_upside_of_jazz
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/8b3f8de2-0df5-47a1-a17e-b3de01329548/d4740079-d53a-4677-bb72-b3de01329a7a/podcast.rss
+  # The Upside of Jazz — WABE 90.1 Atlanta; latest 2026-11-28
+- name: npr_the_urban_jazz_experience
+  url: https://feeds.captivate.fm/urban-jazz-experience/
+  # The Urban Jazz Experience — WLIW; latest 2026-12-03
+- name: npr_the_walk_home
+  url: https://www.knkx.org/podcast/the-walk-home/rss.xml
+  # The Walk Home — KNKX Public Radio; latest 2024-03-02
+- name: npr_the_warehouse
+  url: https://news.wfsu.org/podcast/the-warehouse/rss.xml
+  # The Warehouse — WFSU; latest 2026-12-03
+- name: npr_the_wedge
+  url: https://pod.cpr.org/thewedge/
+  # The Wedge — CPR News; latest 2022-12-16
+- name: npr_the_weekend_jamboree
+  url: https://feeds.captivate.fm/23c4cfc551cf3a589545b6/
+  # The Weekend Jamboree — WLIW; latest 2026-11-28
+- name: npr_the_weekly_reader
+  url: https://wtmd-rss.streamguys1.com/TheWeeklyReaderPodcast/the-weekly-reader.xml
+  # The Weekly Reader — WYPR - 88.1 FM; latest 2026-12-02
+- name: npr_the_well_woman_show
+  url: https://feeds.captivate.fm/thewellwomanshow/
+  # The Well Woman Show — KUNM; latest 2026-11-18
+- name: npr_the_well_being_report
+  url: https://www.wdiy.org/podcasts/the-well-being-report/rss.xml
+  # The Well-Being Report — WDIY; latest 2026-11-16
+- name: npr_the_wheelhouse
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/253f0668-0463-4ab4-8eb3-a9fb004c97e7/095040de-af32-45ce-990f-a9fb004c97f5/podcast.rss
+  # The Wheelhouse — Connecticut Public Radio; latest 2026-12-01
+- name: npr_the_why_philly_explained
+  url: https://whyy.org/podcast-feeds/the-why/feed/?redirect=no
+  # The Why: Philly Explained — WHYY; latest 2020-12-14
+- name: npr_the_wide_open
+  url: https://www.mtpr.org/podcast/wideopen/rss.xml
+  # The Wide Open — Montana Public Radio; latest 2026-11-30
+- name: npr_the_wild_with_chris_morgan
+  url: https://www.omnycontent.com/d/playlist/fa64d43e-1285-4f73-948e-aeae00546c65/006ec8d5-630d-4d8b-b4c6-b14b015f012f/eff031f4-40db-423f-adc0-b14b015f0146/podcast.rss
+  # The Wild with Chris Morgan — KUOW; latest 2026-12-01
+- name: npr_the_worm
+  url: https://www.ypradio.org/podcast/the-worm/rss.xml
+  # The Worm — Yellowstone Public Radio; latest 2026-12-03
+- name: npr_the_write_question
+  url: https://www.mtpr.org/podcast/the-write-question/rss.xml
+  # The Write Question — Montana Public Radio; latest 2026-11-28
+- name: npr_the_writer_s_dish
+  url: https://www.ijpr.org/podcast/the-writers-dish/rss.xml
+  # The Writer's Dish — Jefferson Public Radio; latest 2024-12-06
+- name: npr_the_youth_development_center
+  url: https://feeds.megaphone.fm/TPG4317158876
+  # The Youth Development Center — NHPR; latest 2026-11-04
+- name: npr_the_zest
+  url: https://publicfeeds.net/f/9670/feed-rss.xml
+  # The Zest — WUSF 89.7; latest 2026-12-03
+- name: npr_theater_talk
+  url: https://www.btpm.org/podcast/theater-talk/rss.xml
+  # Theater Talk — BTPM NPR; latest 2026-11-27
+- name: npr_there_goes_the_neighborhood
+  url: https://feeds.simplecast.com/IH4WVqz7
+  # There Goes the Neighborhood — WNYC; latest 2019-11-07
+- name: npr_these_miracles_work_a_hold_steady_podcast
+  url: https://feeds.lpm.org/thesemiraclesworkpodcast
+  # These Miracles Work: A Hold Steady Podcast — LPM News; latest 2018-12-07
+- name: npr_think_twice
+  url: https://www.wyso.org/podcast/thinktwice/rss.xml
+  # Think Twice — WYSO; latest 2026-12-01
+- name: npr_thirst_gap_learning_to_live_with_less_on_the_colorado_river
+  url: https://feeds.transistor.fm/thirst-gap-learning-to-live-with-less-on-the-colorado-river
+  # Thirst Gap: Learning to Live with Less on the Colorado River — KUNC; latest 2023-05-22
+- name: npr_this_bites
+  url: https://publicfeeds.net/f/13397/this-bites
+  # This Bites — Radio Milwaukee; latest 2026-11-20
+- name: npr_this_day_in_maine
+  url: https://www.mainepublic.org/podcast/this-day-in-maine/rss.xml
+  # This Day in Maine — Maine Public News; latest 2026-12-03
+- name: npr_this_green_earth
+  url: https://www.kpcw.org/podcast/this-green-earth/rss.xml
+  # This Green Earth — KPCW; latest 2026-12-01
+- name: npr_this_is_our_hawai_i
+  url: https://www.hawaiipublicradio.org/podcast/this-is-our-hawaii/rss.xml
+  # This Is Our Hawaiʻi — HPR-1 News/Talk; latest 2023-11-17
+- name: npr_this_song
+  url: https://pinecast.com/feed/this-song
+  # This Song — KUT News; latest 2018-08-30
+- name: npr_this_week_in_oklahoma_politics
+  url: https://publicfeeds.net/f/9894/feed-rss.xml
+  # This Week in Oklahoma Politics — KOSU; latest 2026-12-03
+- name: npr_thoughts_on_tech_things
+  url: https://wtmd-rss.streamguys1.com/ThoughtsOnTechandThingsPodcast/thoughts-on-tech-and-things-apple-podcasts.xml
+  # Thoughts On Tech & Things — WYPR - 88.1 FM; latest 2026-11-27
+- name: npr_threshold
+  url: https://feeds.captivate.fm/threshold/
+  # Threshold — Montana Public Radio; latest 2026-12-03
+- name: npr_tiny_desk_concerts_audio
+  url: https://feeds.npr.org/510306/podcast.xml
+  # Tiny Desk Concerts - Audio — NPR; latest 2022-04-14
+- name: npr_to_the_point
+  url: https://feed.cdnstream1.com/zjb/feed/download/fb/86/91/fb8691a1-358f-4951-a7f1-fb4a42e98836.xml
+  # To the Point — KCRW; latest 2023-03-10
+- name: npr_to_your_health
+  url: https://www.krcu.org/podcast/to-your-health/rss.xml
+  # To Your Health — KRCU Public Radio; latest 2026-12-02
+- name: npr_today_s_top_tune
+  url: https://feed.cdnstream1.com/zjb/feed/download/0c/01/c0/0c01c01b-56b7-4df8-8efb-6a7162abcfb8.xml
+  # Today's Top Tune — KCRW; latest 2026-12-03
+- name: npr_together_on_purpose
+  url: https://feeds.publicradio.org/public_feeds/together-on-purpose
+  # Together on Purpose — MPR News; latest 2026-11-25
+- name: npr_tones_drones
+  url: https://anchor.fm/s/372edd58/podcast/rss
+  # Tones & Drones — KVLU; latest 2026-07-27
+- name: npr_tough_and_universal_stories_of_grit
+  url: https://feeds.lpm.org/toughanduniversalpodcast
+  # Tough and Universal: Stories of Grit — LPM News; latest 2018-11-02
+- name: npr_town_square_with_ernie_manouse
+  url: https://cdn.houstonpublicmedia.org/podcasts/town-square-apple-podcasts.xml
+  # Town Square with Ernie Manouse — Houston Public Media News 88.7; latest 2023-08-11
+- name: npr_tpr_news_now
+  url: https://www.tpr.org/podcast/tpr-news-now/rss.xml
+  # TPR News Now — Texas Public Radio; latest 2026-12-03
+- name: npr_tpr_noticias_al_d_a
+  url: https://www.tpr.org/podcast/tpr-noticias-al-dia/rss.xml
+  # TPR Noticias al Día — Texas Public Radio; latest 2024-06-28
+- name: npr_tpr_takes_on_fiesta
+  url: https://www.tpr.org/podcast/tpr-takes-on-fiesta/rss.xml
+  # TPR Takes On: Fiesta — Texas Public Radio; latest 2018-04-23
+- name: npr_track_one
+  url: https://www.ualrpublicradio.org/podcast/track-one/rss.xml
+  # Track One — Little Rock Public Radio; latest 2026-03-20
+- name: npr_tracked_and_traced
+  url: https://feed.cdnstream1.com/zjb/feed/download/bf/79/c5/bf79c52c-8aea-493f-8348-1e30fd735448.xml
+  # Tracked and Traced — WDET 101.9 FM; latest 2022-08-02
+- name: npr_tradeoffs
+  url: https://feeds.acast.com/public/shows/170f7fea-3078-4315-9c6b-57b666e73855
+  # Tradeoffs — NPR Network; latest 2026-12-03
+- name: npr_trafficked
+  url: https://www.wyso.org/podcast/trafficked/rss.xml
+  # Trafficked — WYSO; latest 2021-10-18
+- name: npr_trailblazers
+  url: https://www.wdiy.org/podcast/trailblazers/rss.xml
+  # Trailblazers — WDIY; latest 2026-12-01
+- name: npr_transmission
+  url: https://www.knkx.org/podcast/transmission/rss.xml
+  # Transmission — KNKX Public Radio; latest 2022-09-07
+- name: npr_transmissions_from_deep_ellum_a_snarky_puppy_podcast
+  url: https://www.wbgo.org/podcast/transmissions-from-deep-ellum-a-snarky-puppy-podcast/rss.xml
+  # Transmissions from Deep Ellum, a Snarky Puppy podcast — WBGO; latest 2022-11-16
+- name: npr_treenote
+  url: https://www.kuer.org/podcast/treenote/rss.xml
+  # TreeNote — KUER 90.1; latest 2026-12-03
+- name: npr_troy_university_s_sounds_of_the_stage
+  url: https://feed.podbean.com/soundsofthestage/feed.xml
+  # Troy University’s Sounds of the Stage — Troy Public Radio; latest 2026-09-24
+- name: npr_tuned_to_yesterday
+  url: https://www.wrvo.org/podcast/tuned-to-yesterday/rss.xml
+  # Tuned to Yesterday — WRVO; latest 2026-12-03
+- name: npr_twenty_four_seven_a_podcast_about_caregiving
+  url: https://www.tpr.org/podcast/twenty-four-seven/rss.xml
+  # Twenty-Four Seven: A Podcast About Caregiving — Texas Public Radio; latest 2022-12-24
+- name: npr_un_re_solved
+  url: https://feeds.wgbh.org/381/feed-rss.xml
+  # Un(re)solved — GBH News Boston; latest 2021-07-16
+- name: npr_unaffordable_and_unsheltered
+  url: https://www.kjzz.org/podcast/unaffordable-and-unsheltered/rss.xml
+  # UnAffordable and UnSheltered — KJZZ News; latest 2023-01-06
+- name: npr_under_the_microscope
+  url: https://anchor.fm/s/7d43fb84/podcast/rss
+  # Under the Microscope — KBIA 91.3 FM; latest 2026-07-20
+- name: npr_underground_history
+  url: https://www.ijpr.org/podcast/underground-history/rss.xml
+  # Underground History — Jefferson Public Radio; latest 2026-12-02
+- name: npr_undisciplined
+  url: https://www.upr.org/podcasts/103321/rss.xml
+  # UnDisciplined — Utah Public Radio; latest 2026-12-03
+- name: npr_university_showcase
+  url: https://www.kunm.org/podcast/university-showcase/rss.xml
+  # University Showcase — KUNM; latest 2026-08-31
+- name: npr_unplanned_democracy
+  url: https://www.sdpb.org/podcast/unplanned-democracy/rss.xml
+  # Unplanned Democracy — SDPB; latest 2024-10-16
+- name: npr_unsettled
+  url: https://www.iowapublicradio.org/podcast/unsettled/rss.xml
+  # Unsettled — Iowa Public Radio; latest 2026-05-15
+- name: npr_untold_stories
+  url: https://news.wjct.org/podcast/untold-stories/rss.xml
+  # Untold Stories — WJCT News 89.9; latest 2025-04-14
+- name: npr_up_from_dust
+  url: https://www.kcur.org/podcast/up-from-dust/rss.xml
+  # Up From Dust — KCUR; latest 2026-11-09
+- name: npr_up_north_report
+  url: https://www.kaxe.org/upnorthreport/rss.xml
+  # Up North Report — KAXE; latest 2026-12-03
+- name: npr_us_as_we_are
+  url: https://www.ijpr.org/podcast/us-as-we-are/rss.xml
+  # Us As We Are — Jefferson Public Radio; latest 2023-12-15
+- name: npr_us_in_the_time_of_coronavirus
+  url: https://www.omnycontent.com/d/playlist/ac0be969-d7df-460c-a66c-a6f900e1ebd1/a9da3866-a00c-4c01-92ac-ab9100d9ea79/10c78da3-7fc3-48ee-b8ad-ab9100e0bb2f/podcast.rss
+  # Us. In The Time Of Coronavirus — Connecticut Public Radio; latest 2020-05-29
+- name: npr_utah_climate_center_forecast
+  url: https://www.upr.org/podcast/utah-climate-center-forecast/rss.xml
+  # Utah Climate Center Forecast — Utah Public Radio; latest 2026-05-23
+- name: npr_utah_news_now
+  url: https://www.kuer.org/podcast/utah-news-now/rss.xml
+  # Utah News Now — KUER 90.1; latest 2026-12-03
+- name: npr_valley_edition
+  url: https://www.kvpr.org/podcast/valley-edition/rss.xml
+  # Valley Edition — KVPR; latest 2022-06-24
+- name: npr_valley_voices
+  url: https://www.nepm.org/podcast/valley-voices/rss.xml
+  # Valley Voices — 88.5 NEPM; latest 2025-08-29
+- name: npr_valley_voices_2
+  url: https://www.kdnk.org/podcast/valley-voices/rss.xml
+  # Valley Voices — KDNK; latest 2026-12-03
+- name: npr_valley_voices_3
+  url: https://www.wdiy.org/podcast/valley-voices/rss.xml
+  # Valley Voices — WDIY; latest 2026-11-23
+- name: npr_valley_writers_read
+  url: https://www.kvpr.org/podcast/valley-writers-read/rss.xml
+  # Valley Writers Read — KVPR; latest 2021-10-20
+- name: npr_vermont_this_week
+  url: https://podcasts.vpr.net/vermont-this-week
+  # Vermont This Week — Vermont Public News; latest 2026-11-25
+- name: npr_views_of_the_news
+  url: https://feedpress.me/ViewsOnKBIA
+  # Views of the News — KBIA 91.3 FM; latest 2024-05-09
+- name: npr_virginia_on_demand
+  url: https://www.wvtf.org/podcast/virginia/rss.xml
+  # Virginia On Demand — RADIO IQ; latest 2026-12-03
+- name: npr_vital_voices
+  url: https://www.wets.org/podcast/vital-voices/rss.xml
+  # Vital Voices — WETS; latest 2026-11-26
+- name: npr_voices_of_helene
+  url: https://www.bpr.org/podcast/voices-of-helene/rss.xml
+  # Voices of Helene — BPR News; latest 2025-01-06
+- name: npr_voidcast
+  url: https://news.wjct.org/podcast/voidcast/rss.xml#_ga=2.104693319.675902518.1591017260-1657174588.1570641999
+  # VOIDCAST — WJCT News 89.9; latest 2020-04-16
+- name: npr_vpm_daily_newscast
+  url: https://feeds.megaphone.fm/vpmdailynewscast
+  # VPM Daily Newscast — VPM; latest 2026-12-03
+- name: npr_wake_up_create
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/b360dd55-e569-4856-9980-b1c7012c9c7d/6534049f-4676-45d5-8ccc-b1c7012c9cb1/podcast.rss
+  # Wake Up & Create — WABE 90.1 Atlanta; latest 2024-06-03
+- name: npr_washtenaw_united
+  url: https://www.wemu.org/podcast/washtenaw-united/rss.xml
+  # Washtenaw United — 89.1 WEMU; latest 2026-11-30
+- name: npr_wbez_presents
+  url: https://api.wbez.org/v2/shows/c43d0e20-8e61-4582-9854-e0f27f029b8c.rss
+  # WBEZ Presents — WBEZ; latest 2019-10-02
+- name: npr_wbgo_media_workshop
+  url: https://www.wbgo.org/podcast/jazz-media-workshop/rss.xml
+  # WBGO Media Workshop — WBGO; latest 2023-08-30
+- name: npr_wboi_s_behind_the_mic
+  url: https://www.omnycontent.com/d/playlist/2b18a741-1909-4da1-8f56-ae7e0137f786/5d9376b1-21dc-47ab-8ba0-ae8901116c47/00521a61-c5d5-4612-a107-ae8901116c5a/podcast.rss
+  # WBOI's Behind The Mic — WBOI; latest 2021-09-29
+- name: npr_wcbu_newscasts
+  url: https://www.omnycontent.com/d/playlist/090e86c6-4ab6-4873-b560-afff01256522/c938367f-a05d-415b-8650-b00600c8ae06/4d684ebc-1e9d-455b-bd30-b00600c8ebbc/podcast.rss
+  # WCBU Newscasts — WCBU; latest 2026-12-03
+- name: npr_wcbu_reports
+  url: https://www.omnycontent.com/d/playlist/090e86c6-4ab6-4873-b560-afff01256522/ff950c9a-4bba-4077-9237-b000014b3a44/97e68716-4dab-4b7b-a549-b000014b3a6e/podcast.rss
+  # WCBU Reports — WCBU; latest 2026-12-02
+- name: npr_we_made_you_a_song
+  url: https://www.wmra.org/podcast/we-made-you-a-song/rss.xml
+  # We Made You A Song — WMRA News; latest 2021-12-14
+- name: npr_we_outside
+  url: https://www.wyso.org/podcast/we-outside/rss.xml
+  # We Outside — WYSO; latest 2026-07-29
+- name: npr_we_question_learn
+  url: https://anchor.fm/s/e70b0bc/podcast/rss
+  # We Question & Learn — WQLN; latest 2026-06-02
+- name: npr_wealthtrack
+  url: https://anchor.fm/s/39e1f1c/podcast/rss
+  # WEALTHTRACK — WLIW; latest 2026-11-20
+- name: npr_weku_news_podcast
+  url: https://www.weku.org/podcast/weku-news-podcast/rss.xml
+  # WEKU News Podcast — WEKU; latest 2026-12-03
+- name: npr_welcome_to_appalachamerica
+  url: https://feeds.lpm.org/appalachamerica
+  # Welcome to AppalachAmerica — LPM News; latest 2021-06-14
+- name: npr_welcome_to_forgottonia
+  url: https://www.omnycontent.com/d/playlist/430e4218-cd53-415e-9b8c-aff800c35258/7b7308f1-a91a-45e1-bd5f-b06c014f4a74/ebab204f-3199-458a-a171-b06c015013eb/podcast.rss
+  # Welcome to Forgottonia — Tri States Public Radio; latest 2026-12-01
+- name: npr_wellness_lehigh_valley
+  url: https://www.wdiy.org/podcast/wellness-lehigh-valley/rss.xml
+  # Wellness Lehigh Valley — WDIY; latest 2025-12-18
+- name: npr_wellness_wake_up_call
+  url: https://wvik-rss.streamguys1.com/wvikfm/wellness-wake-up-call-itunes.xml
+  # Wellness Wake Up Call — WVIK, Quad Cities NPR; latest 2026-11-30
+- name: npr_wellness_wednesday
+  url: https://www.kyuk.org/podcast/wellness-wednesday/rss.xml
+  # Wellness Wednesday — KYUK; latest 2026-12-02
+- name: npr_wesa_s_good_question_podcast
+  url: https://www.wesanews.org/podcast/good-question-podcast/rss.xml
+  # WESA's Good Question! Podcast — 90.5 WESA; latest 2022-09-29
+- name: npr_west_texas_dispatch
+  url: https://www.kacu.org/podcast/west-texas-dispatch/rss.xml
+  # West Texas Dispatch — KACU; latest 2026-12-02
+- name: npr_west_texas_roots
+  url: https://www.kacu.org/podcast/west-texas-roots/rss.xml
+  # West Texas Roots — KACU; latest 2026-12-02
+- name: npr_west_texas_talk
+  url: https://www.marfapublicradio.org/podcast/west-texas-talk/rss.xml
+  # West Texas Talk — Marfa Public Radio; latest 2020-10-02
+- name: npr_west_virginia_morning
+  url: https://feedpress.me/WestVirginiaMorning
+  # West Virginia Morning — West Virginia Public Broadcasting; latest 2026-12-03
+- name: npr_west_virginia_week
+  url: https://feedpress.me/WestVirginiaWeek
+  # West Virginia Week — West Virginia Public Broadcasting; latest 2026-11-21
+- name: npr_western_slope_skies
+  url: https://www.kvnf.org/podcast/western-slope-skies/rss.xml
+  # Western Slope Skies — KVNF Community Radio; latest 2026-11-20
+- name: npr_western_tales_poetry
+  url: https://feeds.feedburner.com/westerntales
+  # Western Tales & Poetry — Wyoming Public Radio News; latest 2025-09-08
+- name: npr_wfae_studios
+  url: https://www.wfae.org/podcast/wfae-studios/rss.xml
+  # WFAE Studios — WFAE; latest 2021-03-15
+- name: npr_wfpk_s_first_cut
+  url: https://feeds.lpm.org/firstcut
+  # WFPK's First Cut — LPM News; latest 2021-08-19
+- name: npr_wfyi_news_now
+  url: https://wfyi-rss.streamguys1.com/NEWSNOW/wfyi-news-now.xml
+  # WFYI News Now — WFYI Public Media; latest 2026-12-03
+- name: npr_wglt_newscasts
+  url: https://www.omnycontent.com/d/playlist/090e86c6-4ab6-4873-b560-afff01256522/d682d42f-80e9-4ef9-8bc1-b00600c7cbda/66852ccf-bd87-429d-89ed-b00600c83501/podcast.rss
+  # WGLT Newscasts — WGLT; latest 2026-12-03
+- name: npr_wglt_s_sound_ideas
+  url: https://www.omnycontent.com/d/playlist/090e86c6-4ab6-4873-b560-afff01256522/3a94513f-fcdf-4ba6-8294-b000014acaba/8f3a183b-2d70-4686-965b-b000014acae4/podcast.rss
+  # WGLT's Sound Ideas — WGLT; latest 2026-12-03
+- name: npr_what_am_i_looking_at_the_podcast
+  url: https://www.kasu.org/podcast/what-am-i-looking-at/rss.xml
+  # What Am I Looking At? - The Podcast — KASU; latest 2021-08-25
+- name: npr_what_is_owed
+  url: https://feeds.wgbh.org/6000/feed-rss.xml
+  # What is Owed? — GBH News Boston; latest 2024-04-04
+- name: npr_what_the_health_from_kff_health_news
+  url: https://whatthehealth.feeds.wamu.org
+  # What the Health? From KFF Health News — WAMU 88.5; latest 2026-12-03
+- name: npr_what_we_re_reading
+  url: https://www.kaxe.org/podcast/what-were-reading/rss.xml
+  # What We're Reading — KAXE; latest 2026-11-30
+- name: npr_what_s_good_atlanta
+  url: https://www.omnycontent.com/d/playlist/5ec71174-b7c1-46da-88de-b18e00b479cf/f7cf5e93-d843-4530-8b3b-b1db010727b7/475fdbcd-e211-4f0b-b5f2-b1db010727c3/podcast.rss
+  # What's Good, Atlanta? — WABE 90.1 Atlanta; latest 2026-05-29
+- name: npr_what_s_happenin_qc
+  url: https://wvik-rss.streamguys1.com/wvik/whats-happenin-qc.xml
+  # What's Happenin' QC — WVIK, Quad Cities NPR; latest 2026-02-19
+- name: npr_what_s_health_got_to_do_with_it
+  url: https://news.wjct.org/podcast/whats-health-got-to-do-with-it/rss.xml
+  # What's Health Got to Do with It? — WJCT News 89.9; latest 2026-11-28
+- name: npr_what_s_in_project_2025
+  url: https://www.kalw.org/podcast/whats-in-project-2025/rss.xml
+  # What's in Project 2025? — KALW; latest 2024-12-16
+- name: npr_when_we_find_them
+  url: https://www.cfpublic.org/podcast/when-we-find-them/rss.xml
+  # When We Find Them — Central Florida Public Media; latest 2026-10-28
+- name: npr_where_it_hurts
+  url: https://kwmu-rss.streamguys1.com/where_it_hurts/where-it-hurts-itunes.xml
+  # Where It Hurts — St. Louis Public Radio; latest 2021-10-12
+- name: npr_where_y_eat
+  url: https://publicfeeds.net/f/6925/where-y-eat
+  # Where Y'Eat — WWNO - New Orleans Public Radio; latest 2026-11-26
+- name: npr_who_what_daily_news_podcast
+  url: https://www.wboi.org/podcast/who-and-what/rss.xml
+  # Who & What: Daily News Podcast — WBOI; latest 2026-12-03
+- name: npr_who_lies_beneath_the_asylum
+  url: https://ohio.streamguys1.com/WhoLiesBeneath/WhoLiesBeneath.xml
+  # WHO Lies Beneath: The Asylum — WOUB Public Media; latest 2023-12-12
+- name: npr_who_what_when
+  url: https://publicfeeds.net/f/7914/feed-rss.xml
+  # Who What When — SCPR News & Talk; latest 2026-11-28
+- name: npr_who_s_gonna_govern
+  url: https://pod.cpr.org/whosgonnagovern/
+  # Who's Gonna Govern? — CPR News; latest 2026-06-09
+- name: npr_whqr_presents
+  url: https://www.whqr.org/podcast/whqr-presents/rss.xml
+  # WHQR Presents... — WHQR; latest 2026-11-13
+- name: npr_wichita_soundscapes
+  url: https://www.kmuw.org/podcast/wichita-soundscapes/rss.xml
+  # Wichita Soundscapes — KMUW; latest 2026-11-25
+- name: npr_wichita_s_early_edition
+  url: https://www.kmuw.org/podcast/wichitas-early-edition/rss.xml
+  # Wichita's Early Edition — KMUW; latest 2026-12-03
+- name: npr_wild_about_utah
+  url: https://www.upr.org/podcast/wild-about-utah/rss.xml
+  # Wild About Utah — Utah Public Radio; latest 2026-11-30
+- name: npr_wisconsin_today
+  url: https://www.wpr.org/daily-podcasts/wisconsin-today-broadcast/rss.xml
+  # Wisconsin Today — WPR News; latest 2026-12-03
+- name: npr_wisconsin_today_morning_news
+  url: https://www.wpr.org/daily-podcasts/wisconsin-today/rss.xml
+  # Wisconsin Today: Morning News — WPR News; latest 2026-12-03
+- name: npr_wisconsin_weekend
+  url: https://www.wpr.org/feeds/wisconsin-weekend/rss.xml
+  # Wisconsin Weekend — WPR News; latest 2026-11-21
+- name: npr_witf_music
+  url: https://publicfeeds.net/f/19464/feed-rss.xml
+  # WITF Music — WITF; latest 2026-11-05
+- name: npr_witf_news_stories
+  url: https://publicfeeds.net/f/17022/feed-rss.xml
+  # WITF News Stories — WITF; latest 2026-12-03
+- name: npr_wkno_daily
+  url: https://www.wknofm.org/podcast/wkno-daily/rss.xml
+  # WKNO Daily — WKNO; latest 2026-12-03
+- name: npr_wliw_fm_book_club
+  url: https://feeds.captivate.fm/live-from-authors-night/
+  # WLIW-FM Book Club — WLIW; latest 2026-08-09
+- name: npr_wlrn_presents
+  url: https://feeds.megaphone.fm/WLRN3962345590
+  # WLRN Presents — WLRN; latest 2026-11-17
+- name: npr_wmra_daily
+  url: https://www.wmra.org/podcast/wmra-daily/rss.xml
+  # WMRA Daily — WMRA News; latest 2026-12-03
+- name: npr_wnyc_news
+  url: https://feeds.simplecast.com/mRUNvEsd
+  # WNYC News — WNYC; latest 2026-12-02
+- name: npr_women_s_history_month_2026_on_classical_wmht
+  url: https://www.classicalwmht.org/podcast/womens-history-month-2026-on-classical-wmht/rss.xml
+  # Women's History Month 2026 on Classical WMHT — Classical WMHT; latest 2026-03-31
+- name: npr_women_s_history_month_on_wmht
+  url: https://www.classicalwmht.org/podcast/women/rss.xml
+  # Women's History Month on WMHT — Classical WMHT; latest 2025-03-31
+- name: npr_word_matters
+  url: https://rss.art19.com/word-matters
+  # Word Matters — 88.5 NEPM; latest 2026-05-06
+- name: npr_words_out_west
+  url: https://rss.libsyn.com/shows/319298/destinations/2579597.xml
+  # Words Out West — Montana Public Radio; latest 2024-09-02
+- name: npr_work_it
+  url: https://www.wfae.org/podcast/work-it/rss.xml
+  # Work It — WFAE; latest 2020-12-18
+- name: npr_worth_repeating
+  url: https://www.tpr.org/podcast/worth-repeating/rss.xml
+  # Worth Repeating — Texas Public Radio; latest 2026-07-21
+- name: npr_writing_lessons
+  url: https://www.wuky.org/podcast/writing-lessons/rss.xml
+  # Writing Lessons — WUKY; latest 2025-07-10
+- name: npr_wsiu_news_updates
+  url: https://www.wsiu.org/podcast/wsiu-news-updates/rss.xml
+  # WSIU News Updates — WSIU Public Radio; latest 2026-12-02
+- name: npr_wskg_arts_in_depth
+  url: https://www.wskg.org/podcast/arts-in-depth/rss.xml
+  # WSKG Arts In Depth — WSKG News; latest 2026-05-13
+- name: npr_wskg_newscast
+  url: https://rss.libsyn.com/shows/287969/destinations/2239247.xml
+  # WSKG Newscast — WSKG News; latest 2026-12-03
+- name: npr_wskg_s_making
+  url: https://anchor.fm/s/10fd16748/podcast/rss
+  # WSKG's Making — WSKG News; latest 2026-04-03
+- name: npr_wskg_s_the_revolution_will_be_poeticized
+  url: https://anchor.fm/s/1147a90e4/podcast/rss
+  # WSKG's The Revolution Will Be Poeticized — WSKG News; latest 2026-07-07
+- name: npr_wusf_studio_sessions_podcast
+  url: https://publicfeeds.net/f/9663/feed-rss.xml
+  # WUSF Studio Sessions Podcast — WUSF 89.7; latest 2026-11-24
+- name: npr_wuwm_news
+  url: https://feedpress.me/wuwmnews
+  # WUWM News — WUWM 89.7 FM; latest 2026-12-03
+- name: npr_wvia_pop_shop
+  url: https://publicfeeds.net/f/18838/feed-rss.xml
+  # WVIA Pop Shop — WVIA; latest 2026-12-03
+- name: npr_wxpr_all_things_outdoors
+  url: https://www.wxpr.org/podcast/all-things-outdoors/rss.xml
+  # WXPR All Things Outdoors — WXPR; latest 2026-11-23
+- name: npr_wxpr_explore_up_north
+  url: https://www.wxpr.org/podcast/explore-up-north/rss.xml
+  # WXPR Explore Up North — WXPR; latest 2022-10-20
+- name: npr_wxpr_off_the_record
+  url: https://www.wxpr.org/podcast/off-the-record/rss.xml
+  # WXPR Off the Record — WXPR; latest 2026-11-11
+- name: npr_wxpr_the_stream
+  url: https://www.wxpr.org/podcast/wxpr-the-stream/rss.xml
+  # WXPR The Stream — WXPR; latest 2024-12-19
+- name: npr_wxpr_wildlife_matters
+  url: https://www.wxpr.org/podcast/wildlife-matters/rss.xml
+  # WXPR Wildlife Matters — WXPR; latest 2022-07-05
+- name: npr_wxpr_the_story_of_how_it_started
+  url: https://www.wxpr.org/podcast/wxpr-the-story-of-how-it-started/rss.xml
+  # WXPR: The Story of How It Started — WXPR; latest 2023-12-15
+- name: npr_wyoming_debrief
+  url: https://www.wyomingpublicmedia.org/podcast/wyoming-debrief/rss.xml
+  # Wyoming Debrief — Wyoming Public Radio News; latest 2026-12-03
+- name: npr_wypr_news_roundup
+  url: https://wtmd-rss.streamguys1.com/WYPRNewsRoundup/wypr-news-roundup-apple-podcasts.xml
+  # WYPR News Roundup — WYPR - 88.1 FM; latest 2026-11-20
+- name: npr_wyso_today
+  url: https://www.wyso.org/podcast/wysotoday/rss.xml
+  # WYSO Today — WYSO; latest 2026-12-03
+- name: npr_yackety_science
+  url: https://www.publicradiotulsa.org/podcast/yackety-science/rss.xml
+  # Yackety Science — Public Radio Tulsa News; latest 2026-11-20
+- name: npr_yana_lv
+  url: https://www.wdiy.org/podcast/yana-lv/rss.xml
+  # YANA LV — WDIY; latest 2025-11-20
+- name: npr_you_bet_your_garden
+  url: https://www.wdiy.org/podcast/you-bet-your-garden/rss.xml
+  # You Bet Your Garden — WDIY; latest 2026-05-29
+- name: npr_you_know_the_place
+  url: https://rss.libsyn.com/shows/242915/destinations/1818218.xml
+  # You Know The Place — Boise State Public Radio News; latest 2022-12-29
+- name: npr_you_re_saying_it_wrong
+  url: https://www.kmuw.org/podcast/youre-saying-it-wrong/rss.xml
+  # You're Saying It Wrong — KMUW; latest 2026-11-28
+- name: npr_young_artists_spotlight
+  url: https://www.kvpr.org/podcast/young-artists-spotlight/rss.xml
+  # Young Artists Spotlight — KVPR; latest 2025-05-30
+- name: npr_young_valley_leaders
+  url: https://www.wdiy.org/podcast/young-valley-leaders/rss.xml
+  # Young Valley Leaders — WDIY; latest 2026-11-09
+- name: npr_young_unhoused_and_unseen
+  url: https://whyy-rss.streamguys1.com/podcast/young-unhoused-and-unseen.xml
+  # Young, Unhoused and Unseen — WHYY; latest 2023-12-27
+- name: npr_your_child_s_brain
+  url: https://wtmd-rss.streamguys1.com/YourChildsBrainPodcast/your-childs-brain.xml
+  # Your Child's Brain — WYPR - 88.1 FM; latest 2026-12-03
+- name: npr_your_new_mexico_government
+  url: https://www.kunm.org/podcast/your-new-mexico-gover/rss.xml
+  # Your New Mexico Government — KUNM; latest 2022-03-04
+- name: npr_yuk_to_yuk
+  url: https://www.kyuk.org/podcast/yuk-to-yuk/rss.xml
+  # Yuk to Yuk — KYUK; latest 2026-11-16
+- name: npr_qu_onda_michigan
+  url: https://www.wkar.org/podcast/que-onda-michigan/rss.xml
+  # ¿Qué Onda Michigan? — WKAR Public Media; latest 2024-11-29
 tal:
 # This American Life as passages with audio offsets, not one item per episode: the feed (latest 15) is expanded
 # through each episode's timed transcript (src/qdrss/tal.py); scripts/backfill_tal.py adds the history.

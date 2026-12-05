@@ -235,3 +235,8 @@ async def test_the_feeds_of_a_collection(tmp_path):
         assert feed["name"] == "s" and feed["station"] == "KQED" and feed["publisher"] == "KQED Studios"
         assert feed["episodes"] == 1 and feed["latest"] and feed["last_fetch"] and feed["last_error"] is None
         assert client.get("/prx/feeds").status_code == 200
+        # Served from memory until the next refresh: a fetch that lands meanwhile is not shown yet.
+        services.store.db.execute("UPDATE sources SET last_error = 'timeout' WHERE name = 's'")
+        assert client.get("/api/feeds?collection=ai").json()["feeds"][0]["last_error"] is None
+        services._feed_lists.clear()
+        assert client.get("/api/feeds?collection=ai").json()["feeds"][0]["last_error"] == "timeout"

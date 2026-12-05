@@ -32,6 +32,9 @@ from starlette.routing import Route
 NO_CACHE = {"cache-control": "no-cache"}
 # Public names for collections whose manifest name should not show in URLs.
 COLLECTION_ALIASES = {"prx": "npr"}
+# How long a collection's feed list is served from memory, and may be kept by browsers. The ingest job
+# runs in its own process, so this bounds how stale the list can be after it.
+FEED_LIST_TTL = 600
 
 from . import nlweb, querylog, stations, usage
 from .activity import Activity, iso
@@ -133,6 +136,9 @@ class Services:
         self.last_refresh: dict = {}
         self._task: asyncio.Task | None = None
         self._counts_cache: tuple[float, dict] | None = None
+        # The feed list of each collection (/api/feeds), as sent. Its query aggregates every episode of the
+        # collection (about 0.3 s for NPR) and the answer changes once a day, when the feeds are fetched.
+        self._feed_lists: dict[str, tuple[float, bytes]] = {}
         # Rendered feeds, keyed by the request. A feed only changes when the
         # corpus does, so entries live until the next refresh completes (or the
         # TTL, whichever is first). Readers poll the same URL for months; without
@@ -195,6 +201,7 @@ class Services:
             logger.exception("indexing failed; serving the previous state")
         self._counts_cache = None
         self._feeds.clear()
+        self._feed_lists.clear()
 
     async def embed_missing(self) -> int:
         """Shared-store mode: embed items that arrived without a vector, in batches."""
@@ -257,6 +264,7 @@ class Services:
         self.last_refresh = summary
         self._counts_cache = None
         self._feeds.clear()
+        self._feed_lists.clear()
 
     async def _loop(self) -> None:
         while True:
@@ -670,14 +678,18 @@ def create_app(services: Services) -> Starlette:
         names = sorted(name for name, c in services.collections.items() if c == collection)
         if not names:
             return JSONResponse({"error": f"unknown collection {collection!r}"}, status_code=400)
-        noted = stations.notes(services.config.sources_path, collection)
-        rows = await services.store.source_summary(names)
-        feeds = []
-        for row in rows:
-            show, publisher = noted.get(row["name"], (None, None))
-            feeds.append({**row, "title": row["title"] or show or row["name"], "publisher": publisher,
-                          "station": stations.station(publisher) if publisher else "Other"})
-        return JSONResponse({"collection": collection, "feeds": feeds}, headers=NO_CACHE)
+        cached = services._feed_lists.get(collection)
+        if not cached or time.monotonic() - cached[0] >= FEED_LIST_TTL:
+            noted = stations.notes(services.config.sources_path, collection)
+            feeds = []
+            for row in await services.store.source_summary(names):
+                show, publisher = noted.get(row["name"], (None, None))
+                feeds.append({**row, "title": row["title"] or show or row["name"], "publisher": publisher,
+                              "station": stations.station(publisher) if publisher else "Other"})
+            body = JSONResponse({"collection": collection, "feeds": feeds}).body
+            cached = services._feed_lists[collection] = (time.monotonic(), body)
+        return Response(cached[1], media_type="application/json",
+                        headers={"cache-control": f"public, max-age={FEED_LIST_TTL}"})
 
     async def tal_page(_: Request) -> Response:
         # This American Life by section: results are passages, each with the second it starts at.
