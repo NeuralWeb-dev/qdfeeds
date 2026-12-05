@@ -22,6 +22,7 @@ from starlette.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
+    RedirectResponse,
     Response,
     StreamingResponse,
 )
@@ -29,6 +30,8 @@ from starlette.routing import Route
 
 # Pages change with each deploy; without this browsers reuse a stale copy.
 NO_CACHE = {"cache-control": "no-cache"}
+# Public names for collections whose manifest name should not show in URLs.
+COLLECTION_ALIASES = {"prx": "npr"}
 # How long a collection's feed list is served from memory, and may be kept by browsers. The ingest job
 # runs in its own process, so this bounds how stale the list can be after it.
 FEED_LIST_TTL = 600
@@ -389,7 +392,7 @@ def create_app(services: Services) -> Starlette:
                 return PlainTextResponse("fresh must be a number of days (the half-life of the boost), or on", status_code=400)
             if fresh != 0 and not 1 <= fresh <= 3650:
                 return PlainTextResponse("fresh must be 0 (off) or between 1 and 3650 days", status_code=400)
-        collection = params.get("collection", "").strip() or None
+        collection = COLLECTION_ALIASES.get(c := params.get("collection", "").strip(), c) or None
         if collection and collection not in services.collections.values():
             return PlainTextResponse(f"unknown collection {collection!r}", status_code=400)
         vertical = params.get("vertical", "").strip()
@@ -649,21 +652,29 @@ def create_app(services: Services) -> Starlette:
 
     async def nyt(_: Request) -> Response:
         # A landing page for the NYT podcasts collection alone: one question box,
-        # archive search on, results previewed and the topic feed's URL to copy.
+        # archive search on, results previewed and the query feed's URL to copy.
         return FileResponse(STATIC / "nyt.html", headers=NO_CACHE)
 
-    async def npr(_: Request) -> Response:
-        # The same landing page for the NPR and public-radio podcasts collection.
-        return FileResponse(STATIC / "npr.html", headers=NO_CACHE)
+    async def prx(_: Request) -> Response:
+        # The same landing page for the public-radio podcasts collection.
+        return FileResponse(STATIC / "prx.html", headers=NO_CACHE)
 
-    async def npr_feeds_page(_: Request) -> Response:
-        # Every feed of the NPR collection, grouped by station, with how current each is.
-        return FileResponse(STATIC / "npr-feeds.html", headers=NO_CACHE)
+    async def prx_feeds_page(_: Request) -> Response:
+        # Every feed of the public-radio collection, grouped by station, with how current each is.
+        return FileResponse(STATIC / "prx-feeds.html", headers=NO_CACHE)
+
+    def moved(path: str):
+        # The public-radio pages used to live at /npr; old links and shared searches keep working.
+        async def redirect(request: Request) -> Response:
+            query = request.url.query
+            return RedirectResponse(path + (f"?{query}" if query else ""), status_code=301)
+        return redirect
 
     async def feeds_api(request: Request) -> Response:
         """The feeds of one collection: each one's show, publisher and station (from the manifest's notes),
         episode count, newest episode, last fetch and last fetch error (from the store)."""
         collection = request.query_params.get("collection", "").strip()
+        collection = COLLECTION_ALIASES.get(collection, collection)
         names = sorted(name for name, c in services.collections.items() if c == collection)
         if not names:
             return JSONResponse({"error": f"unknown collection {collection!r}"}, status_code=400)
@@ -734,8 +745,10 @@ def create_app(services: Services) -> Starlette:
             Route("/api/search", search_api, methods=["GET", "POST"]),
             Route("/api/verticals", verticals),
             Route("/api/models", ranking_models),
-            Route("/npr", npr),
-            Route("/npr/feeds", npr_feeds_page),
+            Route("/prx", prx),
+            Route("/prx/feeds", prx_feeds_page),
+            Route("/npr", moved("/prx")),
+            Route("/npr/feeds", moved("/prx/feeds")),
             Route("/api/feeds", feeds_api),
             Route("/tal", tal_page),
             Route("/feed.xml", feed),

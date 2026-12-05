@@ -65,16 +65,16 @@
 
 <form id="form">
   <div class="ask">
-    <input id="q" type="text" placeholder="e.g. A story about a family keeping a secret" required autofocus aria-label="Topic">
+    <input id="q" type="text" placeholder="e.g. A story about a family keeping a secret" required autofocus aria-label="Query">
     <button id="go" type="submit">Search</button>
   </div>
-  <div id="examples" aria-label="Example topics"></div>
+  <div id="examples" aria-label="Example queries"></div>
   <label class="check"><input id="archive" type="checkbox" checked> Include past episodes (otherwise only this week's new ones)</label>
-  <label class="check"><input id="fresh" type="checkbox" checked> Favor recent episodes (a topic's newer episodes are preferred over slightly closer old ones)</label>
+  <label class="check"><input id="fresh" type="checkbox" checked> Favor recent episodes (a query's newer episodes are preferred over slightly closer old ones)</label>
 </form>
 
 <div id="feed">
-  <div class="row"><strong style="color: var(--fg)">Your topic feed</strong><span>each item is one passage and says where in the episode it is</span></div>
+  <div class="row"><strong style="color: var(--fg)">Your query feed</strong><span>each item is one passage and says where in the episode it is</span></div>
   <code id="feedurl"></code>
   <div class="row"><button type="button" class="ghost" id="copy">Copy</button><span id="copied"></span></div>
 </div>
@@ -83,7 +83,7 @@
 <div id="results"></div>
 <div id="player"><div class="now" id="now"></div><audio id="audio" controls preload="none"></audio></div>
 
-<footer>Passages come from <a href="https://www.thisamericanlife.org">thisamericanlife.org</a> transcripts, which carry the times; act names are the transcribers' and can lag a section. Audio plays from the show's own site. More at <a href="/?collection=npr">rss.neuralweb.dev</a>.</footer>
+<footer>Passages come from <a href="https://www.thisamericanlife.org">thisamericanlife.org</a> transcripts, which carry the times; act names are the transcribers' and can lag a section. Audio plays from the show's own site. More at <a href="/">rss.neuralweb.dev</a>.</footer>
 
 <script>
 // Each returned 4-35 passages from at least 4 episodes against the full corpus (891 episodes, #1-#899, checked 2026-10-07).
@@ -198,7 +198,7 @@ function render(xml) {
 
 $('form').addEventListener('submit', async event => {
   event.preventDefault();
-  pickedBar.show($('q').value.trim());   // however the topic arrived (typed, sample or shared link), the samples fold away while its results show
+  pickedBar.show($('q').value.trim());   // however the query arrived (typed, sample or shared link), the samples fold away while its results show
   const url = feedUrl();
   history.replaceState(null, '', `?${new URLSearchParams({ q: $('q').value.trim(), ...($('archive').checked ? {} : { archive: '0' }), ...($('fresh').checked ? {} : { fresh: '0' }) })}`);
   $('feedurl').textContent = url;
@@ -211,7 +211,7 @@ $('form').addEventListener('submit', async event => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(response.status === 429 ? 'Too many searches right now. Try again in a minute.' : `Search failed (${response.status})`);
     const count = render(await response.text());
-    $('status').textContent = count ? `${count} passage${count === 1 ? '' : 's'}, grouped by episode, with the time each starts` : 'No matching passages. Try wording the topic differently.';
+    $('status').textContent = count ? `${count} passage${count === 1 ? '' : 's'}, grouped by episode, with the time each starts` : 'No matching passages. Try wording the query differently.';
   } catch (error) {
     $('status').textContent = error.message;
   } finally {
