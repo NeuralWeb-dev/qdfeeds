@@ -145,3 +145,15 @@ def test_sectioned_manifest(tmp_path):
 
     with pytest.raises(ValueError):
         load_sources(path)
+
+
+async def test_a_full_run_rereads_an_unchanged_feed_and_fills_in_media(store: Store):
+    bare = RSS.replace(b"<enclosure", b"<ignored")
+    media = b'<enclosure url="https://cdn.test/new.mp3" type="audio/mpeg" length="9"/></item>'
+    server = Server((200, {"ETag": '"v1"'}, bare), (200, {"ETag": '"v1"'}, bare.replace(b"</item>", media, 1)))
+    await run(server, store)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(server.handler)) as client:
+        await refresh([SOURCE], store, client=client, full=True)
+    assert "If-None-Match" not in server.requests[1].headers
+    filled = await store.extras([i.id for i in store.all_items()])
+    assert len(filled) == 1 and "cdn.test/new.mp3" in next(iter(filled.values()))

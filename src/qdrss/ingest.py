@@ -92,39 +92,42 @@ async def refresh(
     *,
     concurrency: int = 6,
     client: httpx.AsyncClient | None = None,
+    full: bool = False,
 ) -> list[Outcome]:
+    """Fetch each source and store its new items. full=True re-reads every feed even when it has not changed
+    (no conditional request, no same-body skip), so stored items get what they were first stored without."""
     owned = client is None
     client = client or httpx.AsyncClient(
         follow_redirects=True, timeout=TIMEOUT, headers={"User-Agent": "qdrss/0.1"}
     )
     limit = asyncio.Semaphore(concurrency)
     try:
-        return list(await asyncio.gather(*(_fetch_isolated(s, store, client, limit) for s in sources)))
+        return list(await asyncio.gather(*(_fetch_isolated(s, store, client, limit, full) for s in sources)))
     finally:
         if owned:
             await client.aclose()
 
 
 async def _fetch_isolated(
-    source: Source, store: Store, client: httpx.AsyncClient, limit: asyncio.Semaphore
+    source: Source, store: Store, client: httpx.AsyncClient, limit: asyncio.Semaphore, full: bool = False
 ) -> Outcome:
     """One source whose writes the store keeps refusing fails alone, not the whole crawl. Its
     validators are not updated, so the next run fetches it again and stores what was missed."""
     try:
-        return await _fetch_one(source, store, client, limit)
+        return await _fetch_one(source, store, client, limit, full)
     except StoreUnavailable as exc:
         logger.warning("%s: %s; retried next run", source.name, exc)
         return Outcome(source, error=str(exc))
 
 
 async def _fetch_one(
-    source: Source, store: Store, client: httpx.AsyncClient, limit: asyncio.Semaphore
+    source: Source, store: Store, client: httpx.AsyncClient, limit: asyncio.Semaphore, full: bool = False
 ) -> Outcome:
     previous = await store.source_state(source.name)
     headers: dict[str, str] = {}
-    if previous.get("etag"):
+    if previous.get("etag") and not full:
         headers["If-None-Match"] = previous["etag"]  # type: ignore[index]
-    if previous.get("last_modified"):
+    if previous.get("last_modified") and not full:
         headers["If-Modified-Since"] = previous["last_modified"]  # type: ignore[index]
 
     async with limit:
@@ -146,7 +149,7 @@ async def _fetch_one(
 
     digest = hashlib.sha256(body).hexdigest()
     validators = _validators(response, previous, digest)
-    if previous.get("sha256") == digest:
+    if previous.get("sha256") == digest and not full:
         await store.remember_source(source.name, source.url, **validators)
         return Outcome(source)
 
