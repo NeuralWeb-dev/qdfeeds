@@ -73,7 +73,8 @@ class Store:
     # --- items ---------------------------------------------------------------
 
     async def insert_missing(self, items: list[Item]) -> int:
-        """Insert items whose id is new. Existing rows are never touched."""
+        """Insert items whose id is new. An existing row is changed only to add the media file (extra) it
+        was stored without, so episodes ingested before enclosures were kept get them on the next fetch."""
         rows = [
             (
                 item.id,
@@ -94,7 +95,16 @@ class Store:
             cursor = self.db.executemany(
                 "INSERT OR IGNORE INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows
             )
-        return cursor.rowcount
+            inserted = cursor.rowcount
+            self.db.executemany("UPDATE items SET extra = ? WHERE id = ? AND extra = ''",
+                                [(row[10], row[0]) for row in rows if row[10]])
+        return inserted
+
+    async def extras(self, ids: list[str]) -> dict[str, str]:
+        """The stored extra of each id that has one."""
+        marks = ",".join("?" * len(ids))
+        rows = self.db.execute(f"SELECT id, extra FROM items WHERE extra != '' AND id IN ({marks})", ids).fetchall()
+        return dict(rows)
 
     def all_items(self) -> list[Item]:
         rows = self.db.execute("SELECT * FROM items ORDER BY ingested_at, id").fetchall()

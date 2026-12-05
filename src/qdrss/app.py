@@ -10,6 +10,7 @@ import re
 import sys
 import time
 from collections.abc import AsyncIterator
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlencode
@@ -46,6 +47,7 @@ from .feeds import parse_date
 from .hosted import Hosted
 from .index import Index, build_index
 from .ingest import load_sources, refresh, select_sources
+from .models import Match
 from .providers import Embeddings, HashEmbeddings, KeywordRanker, OpenRouter, Ranker
 from .rank import RankingError
 from .usage import UsageLedger
@@ -336,6 +338,19 @@ def _feed_response(request: Request, body: bytes, etag: str, spent: dict | None 
     return Response(body, media_type="application/rss+xml; charset=utf-8", headers=headers)
 
 
+async def _with_current_extras(store, matches: list[Match]) -> list[Match]:
+    """Matches with each item's stored extra. The vector service holds items as they were first ingested, so an
+    episode whose media file was added later (see insert_missing) would otherwise go out without its enclosure."""
+    if not matches or not hasattr(store, "extras"):
+        return matches
+    try:
+        current = await store.extras([m.item.id for m in matches])
+    except Exception:  # the feed still goes out, without media for older episodes
+        logger.exception("could not read item extras")
+        return matches
+    return [replace(m, item=replace(m.item, extra=current[m.item.id]))
+            if current.get(m.item.id, m.item.extra) != m.item.extra else m for m in matches]
+
 def create_app(services: Services) -> Starlette:
     async def feed(request: Request) -> Response:
         started = time.monotonic()
@@ -413,6 +428,8 @@ def create_app(services: Services) -> Starlette:
                                    scope.sources if scope else None, scope.collections if scope else None, vertical,
                                    model)
         base = str(request.base_url).rstrip("/")
+        if request.headers.get("x-forwarded-proto") == "https" and base.startswith("http://"):
+            base = "https://" + base[len("http://"):]  # Cloud Run ends TLS in front of the app
         # since= makes the request time-specific, so only default-window fetches
         # are cached (those are what feed readers send).
         key = (q, limit, threshold, collection, fresh, vertical, model, base) if since is None else None
@@ -436,6 +453,7 @@ def create_app(services: Services) -> Starlette:
             return PlainTextResponse(f"ranking unavailable: {exc}", status_code=503)
         except VectorServiceError as exc:
             return PlainTextResponse(f"vector search unavailable: {exc}", status_code=503)
+        matches = await _with_current_extras(services.store, matches)
         body = render_rss(feed_request, matches, base)
         etag = '"' + hashlib.sha256(",".join(m.item.id for m in matches).encode()).hexdigest()[:24] + '"'
         if key:

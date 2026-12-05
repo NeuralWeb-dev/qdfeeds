@@ -216,8 +216,22 @@ def render_rss(request: FeedRequest, matches: list[Match], base_url: str) -> byt
         ET.SubElement(node, f"{{{NS}}}category").text = match.category
         ET.SubElement(node, f"{{{NS}}}ingestedAt").text = item.ingested_at.isoformat()
         ET.SubElement(node, f"{{{NS}}}source").text = item.source
+        _enclosure(node, item.extra)
         _section(node, item.extra)
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
+
+
+def _enclosure(node: ET.Element, extra: str) -> None:
+    """The episode's media file, which podcast apps (Player FM, Overcast, ...) require of every item: the
+    upstream enclosure, or for a This American Life passage its episode's audio (the #t= start is dropped)."""
+    try:
+        info = json.loads(extra) if extra else {}
+    except ValueError:
+        return
+    media = info.get("enclosure") or ({"url": info["audio"].split("#")[0], "type": "audio/mpeg"} if info.get("audio") else None)
+    if media and media.get("url"):
+        ET.SubElement(node, "enclosure", url=media["url"], type=media.get("type") or "audio/mpeg",
+                      length=str(media.get("length") or 0))
 
 
 def _section(node: ET.Element, extra: str) -> None:

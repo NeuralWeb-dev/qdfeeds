@@ -54,7 +54,8 @@ class PostgresStore:
     # --- items ---------------------------------------------------------------
 
     async def insert_missing(self, items: list[Item]) -> int:
-        """Store items not yet stored; existing ones are untouched. Returns how many were new."""
+        """Store items not yet stored. An existing row is changed only to add the media file (extra) it was
+        stored without; modified_at stays, so the vector service does not re-read it. Returns how many were new."""
         if not items:
             return 0
         rows = [(i.id, i.source, i.source_title, i.collection or "default", i.url, i.title,
@@ -66,8 +67,17 @@ class PostgresStore:
                 for row in rows:
                     await copy.write_row(row)
             await cur.execute(f"INSERT INTO items ({ITEM_COLUMNS}) SELECT {ITEM_COLUMNS} FROM incoming "
-                              "ON CONFLICT (id) DO NOTHING")
-            return cur.rowcount
+                              "ON CONFLICT (id) DO UPDATE SET extra = EXCLUDED.extra "
+                              "WHERE items.extra = '' AND EXCLUDED.extra <> '' "
+                              "RETURNING (xmax = 0) AS inserted")
+            return sum(1 for row in await cur.fetchall() if row["inserted"])
+
+    async def extras(self, ids: list[str]) -> dict[str, str]:
+        """The stored extra of each id that has one."""
+        async with self.pool.connection() as conn:
+            rows = await (await conn.execute(
+                "SELECT id, extra FROM items WHERE id = ANY(%s) AND extra <> ''", (ids,))).fetchall()
+        return {r["id"]: r["extra"] for r in rows}
 
     async def items_without_embedding(self, limit: int = 500) -> list[Item]:
         async with self.pool.connection() as conn:

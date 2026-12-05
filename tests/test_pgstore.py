@@ -1,6 +1,7 @@
 """PostgresStore against a real Postgres (the VM's qdrss_test database); skipped without QDRSS_TEST_PG_HOST."""
 
 import os
+from dataclasses import replace
 from datetime import timedelta
 
 import numpy as np
@@ -62,3 +63,17 @@ async def test_connections_closed_by_a_postgres_restart_are_replaced_not_failed(
         await conn.execute("SELECT pg_terminate_backend(%s)", (mine,))
     await other.close()
     assert await store.count() == 0
+
+
+async def test_a_stored_item_gets_its_media_once_and_keeps_modified_at(store):
+    a = make_item("1", "rust release")
+    assert await store.insert_missing([a]) == 1
+    async with store.pool.connection() as conn:
+        before = (await (await conn.execute("SELECT modified_at FROM items")).fetchone())["modified_at"]
+    media = '{"enclosure":{"url":"https://cdn.test/1.mp3","type":"audio/mpeg"}}'
+    assert await store.insert_missing([replace(a, extra=media), make_item("2", "go")]) == 1  # only 2 is new
+    assert await store.extras([a.id, "nope"]) == {a.id: media}
+    await store.insert_missing([replace(a, extra='{"enclosure":{"url":"https://other.test/x.mp3"}}')])
+    assert await store.extras([a.id]) == {a.id: media}  # set once, never replaced
+    async with store.pool.connection() as conn:
+        assert (await (await conn.execute("SELECT modified_at FROM items WHERE id = %s", (a.id,))).fetchone())["modified_at"] == before

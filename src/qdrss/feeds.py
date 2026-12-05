@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
@@ -60,11 +61,12 @@ def _rss(root: ET.Element, source: str, ingested_at: datetime) -> list[Item]:
         guid = _text(node, "guid").strip()
         raw_date = (_text(node, "pubDate") or _text(node, "date")).strip()
         url = link or (guid if guid.startswith(("http://", "https://")) else "")
-        if not url:
-            enclosure = _child(node, "enclosure")
-            url = enclosure.get("url", "") if enclosure is not None else ""
+        enclosure = _enclosure(_child(node, "enclosure"))
+        if not url and enclosure:
+            url = enclosure["url"]
         items.append(
-            _item(source, source_title, guid, url, title, content, raw_date, ingested_at)
+            _item(source, source_title, guid, url, title, content, raw_date, ingested_at,
+                  json.dumps({"enclosure": enclosure}, separators=(",", ":")) if enclosure else "")
         )
     return items
 
@@ -93,6 +95,7 @@ def _item(
     content: str,
     raw_date: str,
     ingested_at: datetime,
+    extra: str = "",
 ) -> Item:
     # Identity: guid, else link, else a hash of title + raw date. Namespaced by
     # source because upstream guids are only unique within their own feed.
@@ -107,7 +110,18 @@ def _item(
         published_at=parse_date(raw_date),
         published_raw=raw_date,
         ingested_at=ingested_at,
+        extra=extra,
     )
+
+
+def _enclosure(node: ET.Element | None) -> dict | None:
+    """An episode's media file, as its <enclosure> gives it: what podcast apps play and require of a feed."""
+    if node is None or not node.get("url", "").startswith(("http://", "https://")):
+        return None
+    out = {"url": node.get("url", "").strip(), "type": (node.get("type") or "audio/mpeg").strip()}
+    if (node.get("length") or "").strip().isdigit():
+        out["length"] = int(node.get("length").strip())
+    return out
 
 
 def parse_date(value: str) -> datetime | None:
