@@ -105,7 +105,7 @@ const QD = 'https://qdrss.dev/ns';
 const tabs = document.getElementById('tabs');
 let collection = '';  // '' = every collection
 
-const LABELS = { ai: 'AI', history: 'History', finance: 'Finance', international: 'International', cricket: 'Cricket', american_football: 'American football', soccer: 'Soccer', nonprofit: 'Nonprofits', war: 'War', nytimes: 'NYT', npr: 'NPR', tal: 'This American Life' };
+const LABELS = { ai: 'AI', history: 'History', finance: 'Finance', international: 'International', cricket: 'Cricket', american_football: 'American football', soccer: 'Soccer', nonprofit: 'Nonprofits', war: 'War', nytimes: 'NYT', npr: 'Public radio', tal: 'This American Life' };
 // Example queries per collection; each returned several matches against the live corpus.
 const EXAMPLES = {
   npr: ['The economics of housing, rent and the cost of living',
@@ -238,7 +238,7 @@ async function loadTabs() {
 }
 
 // Collections with a page listing every feed they cover.
-const COVERAGE = { npr: ['/npr/feeds', 'Public Radio Feeds: every show covered, by station'] };
+const COVERAGE = { npr: ['/prx/feeds', 'Public Radio Feeds: every show covered, by station'] };
 
 function selectTab(name) {
   collection = name;
@@ -297,7 +297,7 @@ function render(list, heading) {
 }
 
 // Below this many matches in the window, the preview also shows earlier ones.
-// The feed only ever adds new items, so a niche topic can look empty on a quiet
+// The feed only ever adds new items, so a niche query can look empty on a quiet
 // week (cricket's spin-bowling example: 0 this week, dozens in the archive).
 const EARLIER_BELOW = 5;
 
@@ -335,7 +335,7 @@ async function preview(url) {
 
 form.addEventListener('submit', (ev) => {
   ev.preventDefault();
-  pickedBar.show(document.getElementById('q').value.trim());   // however the topic arrived (typed, sample or shared link), the samples fold away while its results show
+  pickedBar.show(document.getElementById('q').value.trim());   // however the query arrived (typed, sample or shared link), the samples fold away while its results show
   const url = feedUrl();
   urlText.textContent = url; openLink.href = url; urlBox.style.display = 'block';
   // The archive is on by default, so only turning it off goes in the link.

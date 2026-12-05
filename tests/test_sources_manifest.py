@@ -33,11 +33,17 @@ def test_npr_collection():
 
 def test_npr_landing_page(tmp_path):
     with TestClient(create_app(make_services(tmp_path))) as client:
-        page = client.get("/npr")
+        page = client.get("/prx")
         assert page.status_code == 200
-        assert b"NPR podcasts by topic" in page.content
-        assert b"collection: 'npr'" in page.content
+        assert b"Public radio podcasts by query" in page.content
+        assert b"collection: 'prx'" in page.content
         assert client.get("/nyt").status_code == 200
+        old = client.get("/npr?q=jazz", follow_redirects=False)
+        assert old.status_code == 301 and old.headers["location"] == "/prx?q=jazz"
+        assert client.get("/npr/feeds", follow_redirects=False).headers["location"] == "/prx/feeds"
+        assert client.get("/api/feeds?collection=prx").json() == client.get("/api/feeds?collection=npr").json()
+        assert b"npr" not in page.content.lower().replace(b"unpriced", b"")
+        assert b"topic" not in page.content.lower()
 
 
 def test_nytnews_collection():

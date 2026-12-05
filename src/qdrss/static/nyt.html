@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYT podcasts by topic</title>
+<title>NYT podcasts by query</title>
 <style>
   :root { --fg: #1a1a1a; --muted: #666; --line: #ddd; --bg: #fff; --accent: #0b5fff; --tag: #eef3ff; }
   @media (prefers-color-scheme: dark) {
@@ -49,21 +49,21 @@
 <body>
 <p class="topnav"><a href="https://neuralweb.dev/design/qdrss/" target="_blank" rel="noopener">How it works</a></p>
 
-<h1>NYT podcasts by topic</h1>
-<p class="sub">Follow a subject, not a show. Ask in your own words and get every New York Times podcast episode about it, from The Daily, The Ezra Klein Show, Hard Fork and 70 other Times shows, back to 2006. Then subscribe to the topic as an RSS feed.</p>
+<h1>NYT podcasts by query</h1>
+<p class="sub">Follow a subject, not a show. Ask in your own words and get every New York Times podcast episode about it, from The Daily, The Ezra Klein Show, Hard Fork and 70 other Times shows, back to 2006. Then subscribe to the query as an RSS feed.</p>
 
 <form id="form">
   <div class="ask">
-    <input id="q" type="text" placeholder="e.g. Phones, social media and teenagers' mental health" required autofocus aria-label="Topic">
+    <input id="q" type="text" placeholder="e.g. Phones, social media and teenagers' mental health" required autofocus aria-label="Query">
     <button id="go" type="submit">Search</button>
   </div>
-  <div id="examples" aria-label="Example topics"></div>
+  <div id="examples" aria-label="Example queries"></div>
   <label class="check"><input id="archive" type="checkbox" checked> Include past episodes (otherwise only this week's new ones)</label>
-  <label class="check"><input id="fresh" type="checkbox" checked> Favor recent episodes (a topic's newer episodes are preferred over slightly closer old ones)</label>
+  <label class="check"><input id="fresh" type="checkbox" checked> Favor recent episodes (a query's newer episodes are preferred over slightly closer old ones)</label>
 </form>
 
 <div id="feed">
-  <div class="row"><strong style="color: var(--fg)">Your topic feed</strong><span>add it to any RSS reader to get new episodes as they appear</span></div>
+  <div class="row"><strong style="color: var(--fg)">Your query feed</strong><span>add it to any RSS reader to get new episodes as they appear</span></div>
   <code id="feedurl"></code>
   <div class="row"><button type="button" class="ghost" id="copy">Copy</button><span id="copied"></span></div>
 </div>
@@ -71,7 +71,7 @@
 <div id="status"></div>
 <ol id="results"></ol>
 
-<footer>Feeds link to each episode's page; they work in RSS readers (Feedly, NetNewsWire, Reeder), not as playable podcasts. More topics and collections at <a href="/?collection=nytimes">rss.neuralweb.dev</a>.</footer>
+<footer>Feeds link to each episode's page; they work in RSS readers (Feedly, NetNewsWire, Reeder), not as playable podcasts. More queries and collections at <a href="/?collection=nytimes">rss.neuralweb.dev</a>.</footer>
 
 <script>
 // Each returned at least 6 episodes from at least 3 shows, at least 4 of them strong matches, against the full archive (checked 2026-10-08).
@@ -157,7 +157,7 @@ const pickedBar = (() => {
   return { show(q) { label.textContent = q; label.title = q; ex.hidden = true; bar.hidden = false; },
            hide() { bar.hidden = true; ex.hidden = false; } };
 })();
-for (const [name, topics] of Object.entries(EXAMPLES)) {
+for (const [name, queries] of Object.entries(EXAMPLES)) {
   const group = document.createElement('div');
   group.className = 'group';
   const title = document.createElement('h2');
@@ -165,7 +165,7 @@ for (const [name, topics] of Object.entries(EXAMPLES)) {
   group.append(title);
   const chips = document.createElement('div');
   chips.className = 'chips';
-  for (const q of topics) {
+  for (const q of queries) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = q;
@@ -223,7 +223,7 @@ function render(xml) {
 
 $('form').addEventListener('submit', async event => {
   event.preventDefault();
-  pickedBar.show($('q').value.trim());   // however the topic arrived (typed, sample or shared link), the samples fold away while its results show
+  pickedBar.show($('q').value.trim());   // however the query arrived (typed, sample or shared link), the samples fold away while its results show
   const url = feedUrl();
   history.replaceState(null, '', `?${new URLSearchParams({ q: $('q').value.trim(), ...($('archive').checked ? {} : { archive: '0' }), ...($('fresh').checked ? {} : { fresh: '0' }) })}`);
   $('feedurl').textContent = url;
@@ -236,7 +236,7 @@ $('form').addEventListener('submit', async event => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(response.status === 429 ? 'Too many searches right now. Try again in a minute.' : `Search failed (${response.status})`);
     const count = render(await response.text());
-    $('status').textContent = count ? `${count} episode${count === 1 ? '' : 's'}, newest first` : 'No matching episodes. Try wording the topic differently.';
+    $('status').textContent = count ? `${count} episode${count === 1 ? '' : 's'}, newest first` : 'No matching episodes. Try wording the query differently.';
   } catch (error) {
     $('status').textContent = error.message;
   } finally {

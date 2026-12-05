@@ -31,9 +31,9 @@
 </style>
 </head>
 <body>
-<p class="topnav"><a href="/npr">← Search NPR podcasts by topic</a></p>
+<p class="topnav"><a href="/prx">← Search public radio podcasts by query</a></p>
 <h1>Public Radio Feeds</h1>
-<p class="sub">Every NPR and public-radio show the topic search covers, grouped by the station or network that makes it. Each feed is checked for new episodes once a day.</p>
+<p class="sub">Every public-radio show the query search covers, grouped by the station or network that makes it. Each feed is checked for new episodes once a day.</p>
 <div id="summary">Loading…</div>
 <input id="filter" type="search" placeholder="Filter by show or station" aria-label="Filter by show or station">
 <div id="groups"></div>
@@ -80,7 +80,7 @@ function render(feeds, filter) {
 
 (async () => {
   try {
-    const { feeds } = await (await fetch('/api/feeds?collection=npr')).json();
+    const { feeds } = await (await fetch('/api/feeds?collection=prx')).json();
     const recent = days => feeds.filter(f => f.latest && Date.now() - new Date(f.latest) < days * DAY).length;
     const episodes = feeds.reduce((n, f) => n + f.episodes, 0);
     const checked = feeds.map(f => f.last_fetch).filter(Boolean).sort().at(-1);
