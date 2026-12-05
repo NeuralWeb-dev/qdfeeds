@@ -72,6 +72,24 @@ class PostgresStore:
                               "RETURNING (xmax = 0) AS inserted")
             return sum(1 for row in await cur.fetchall() if row["inserted"])
 
+    async def items_without_extra(self, collection: str) -> list[tuple[str, str, str, datetime | None]]:
+        """(id, source, url, published_at) of the collection's items stored with no extra (no audio file)."""
+        async with self.pool.connection() as conn:
+            rows = await (await conn.execute(
+                "SELECT id, source, url, published_at FROM items WHERE collection = %s AND extra = ''",
+                (collection,))).fetchall()
+        return [(r["id"], r["source"], r["url"], r["published_at"]) for r in rows]
+
+    async def fill_extras(self, extras: dict[str, str]) -> int:
+        """Set extra on rows that have none; modified_at stays. Returns how many rows changed."""
+        if not extras:
+            return 0
+        async with self.pool.connection() as conn, conn.cursor() as cur:
+            await cur.execute(
+                "UPDATE items SET extra = v.extra FROM unnest(%s::text[], %s::text[]) AS v(id, extra) "
+                "WHERE items.id = v.id AND items.extra = ''", (list(extras), list(extras.values())))
+            return cur.rowcount
+
     async def extras(self, ids: list[str]) -> dict[str, str]:
         """The stored extra of each id that has one."""
         async with self.pool.connection() as conn:

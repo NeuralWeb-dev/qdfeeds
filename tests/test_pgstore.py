@@ -77,3 +77,12 @@ async def test_a_stored_item_gets_its_media_once_and_keeps_modified_at(store):
     assert await store.extras([a.id]) == {a.id: media}  # set once, never replaced
     async with store.pool.connection() as conn:
         assert (await (await conn.execute("SELECT modified_at FROM items WHERE id = %s", (a.id,))).fetchone())["modified_at"] == before
+
+
+async def test_items_without_audio_are_listed_and_filled_once(store):
+    a, b = make_item("1", "rust"), make_item("2", "go")
+    await store.insert_missing([a, b])
+    assert sorted(r[0] for r in await store.items_without_extra("default")) == [a.id, b.id]
+    assert await store.fill_extras({a.id: '{"enclosure":{"url":"https://x.test/a.mp3"}}', "nope": "{}"}) == 1
+    assert await store.fill_extras({a.id: '{"enclosure":{"url":"https://x.test/other.mp3"}}'}) == 0
+    assert [r[0] for r in await store.items_without_extra("default")] == [b.id]

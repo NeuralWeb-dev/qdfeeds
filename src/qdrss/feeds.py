@@ -80,8 +80,12 @@ def _atom(root: ET.Element, source: str, ingested_at: datetime) -> list[Item]:
         link = _atom_link(entry)
         guid = _text(entry, "id").strip()
         raw_date = (_text(entry, "published") or _text(entry, "updated")).strip()
+        media = next((x for x in _children(entry, "link") if x.get("rel") == "enclosure" and x.get("href")), None)
+        enclosure = _enclosure(ET.Element("enclosure", url=media.get("href", ""), type=media.get("type") or "",
+                                          length=media.get("length") or "")) if media is not None else None
         items.append(
-            _item(source, source_title, guid, link, title, content, raw_date, ingested_at)
+            _item(source, source_title, guid, link, title, content, raw_date, ingested_at,
+                  json.dumps({"enclosure": enclosure}, separators=(",", ":")) if enclosure else "")
         )
     return items
 
