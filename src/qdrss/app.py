@@ -182,9 +182,9 @@ class Services:
         if self.shared:
             self.ready_at = datetime.now(UTC)
 
-    async def refresh_once(self) -> None:
+    async def refresh_once(self, full: bool = False) -> None:
         outcomes = await refresh(
-            self.sources, self.store, concurrency=self.config.fetch_concurrency
+            self.sources, self.store, concurrency=self.config.fetch_concurrency, full=full
         )
         self.last_refresh = {
             "at": datetime.now(UTC).isoformat(),
@@ -805,7 +805,8 @@ def ingest_main() -> None:
         services.sources = select_sources(services.sources, os.environ.get("QDRSS_INGEST_COLLECTIONS", ""))
         await services.setup()
         try:
-            await services.refresh_once()
+            # QDRSS_INGEST_FULL=1 re-reads every feed, changed or not (a one-off backfill, e.g. of enclosures).
+            await services.refresh_once(full=os.environ.get("QDRSS_INGEST_FULL", "") in ("1", "true", "yes"))
             r = services.last_refresh
             print(f"new items: {r['new_items']}; errors: {len(r['errors'])}")
             for name, err in r["errors"].items():
