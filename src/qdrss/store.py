@@ -100,6 +100,20 @@ class Store:
                                 [(row[10], row[0]) for row in rows if row[10]])
         return inserted
 
+    async def items_without_extra(self, collection: str) -> list[tuple[str, str, str, datetime | None]]:
+        """(id, source, url, published_at) of the collection's items stored with no extra (no audio file)."""
+        rows = self.db.execute("SELECT id, source, url, published_at FROM items WHERE collection = ? AND extra = ''",
+                               (collection,)).fetchall()
+        return [(i, s, u, datetime.fromisoformat(p) if p else None) for i, s, u, p in rows]
+
+    async def fill_extras(self, extras: dict[str, str]) -> int:
+        """Set extra on rows that have none. Returns how many rows changed."""
+        with self.db:
+            before = self.db.total_changes
+            self.db.executemany("UPDATE items SET extra = ? WHERE id = ? AND extra = ''",
+                                [(e, i) for i, e in extras.items()])
+            return self.db.total_changes - before
+
     async def extras(self, ids: list[str]) -> dict[str, str]:
         """The stored extra of each id that has one."""
         marks = ",".join("?" * len(ids))
