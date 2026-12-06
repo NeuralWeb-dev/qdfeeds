@@ -4,7 +4,7 @@ A decision model answers one closed question per record, how well it satisfies t
 five-level scale, and writes nothing else. So a match it keeps carries no reason, and the page shows the
 item's own description as its snippet. The levels are absolute (each record is judged against the
 criteria, not against the others), so a page of 40 goes in one call and halves of a page that is too large
-for the model are comparable. Ported from the NLWeb samples (askhub/decision_models.py), with the same
+for the model are comparable. Ported from the NeuralWeb samples (askhub/decision_models.py), with the same
 scale, threshold and retries.
 """
 

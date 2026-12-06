@@ -4,7 +4,7 @@ The ledger for the request in progress sits in a context variable, so the OpenRo
 every call it makes (embedding, ranking, rewrite, summary) without each caller passing it down, and the
 ranking batches gathered in parallel all land in the same ledger. Feed fetches set no ledger and record
 nothing. OpenRouter reports each call's cost in its usage block; a call without one counts as unpriced.
-Adapted from the NLWeb samples' askhub/usage.py, whose wire format the search page already knows.
+Adapted from the NeuralWeb samples' askhub/usage.py, whose wire format the search page already knows.
 """
 
 from __future__ import annotations

@@ -25,7 +25,7 @@ many times, in parallel: *is this article about this question?*
 5. **Assemble.** Code sorts the matches newest first, caps them at the limit, and renders JSON for the
    search page, RSS for feed readers, or the email newsletter (`search_api`, `src/qdrss/app.py:312`).
 
-Cooking and Wirecutter tabs call the NLWeb backends instead. Ingest is a separate scheduled Cloud Run
+Cooking and Wirecutter tabs call the NeuralWeb samples backends instead. Ingest is a separate scheduled Cloud Run
 job (`qdrss-ingest`) that fetches the feeds and embeds new items in batches.
 
 ## What the harness owns

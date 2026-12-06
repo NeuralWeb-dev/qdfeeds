@@ -1,6 +1,6 @@
 # Life of a query: QDFeeds (query-defined feeds)
 
-*Design document, 2026-10-09. Covers `rssnlweb` as deployed in revision `qdrss-00034-zix`. Every claim carries a file and line reference; numbers marked "measured" were read from the running service the same day. Sibling documents: `ard-finder/docs/life-of-a-query.md`, `NeuralKG2/docs/life-of-a-query.md`, `nlweb-samples/docs/life-of-a-query.md`.*
+*Design document, 2026-10-09. Covers QDFeeds as deployed in revision `qdrss-00034-zix`. Every claim carries a file and line reference; numbers marked "measured" were read from the running service the same day. Sibling documents: `ard-finder/docs/life-of-a-query.md`, `NeuralKG2/docs/life-of-a-query.md`, `nlweb-samples/docs/life-of-a-query.md`.*
 
 ## 0. How to read this
 
@@ -68,7 +68,7 @@ GET /feed.xml?q=<interest>[&collection=npr][&limit=40][&since=2000-01-01][&thres
 
 **7. Threshold, order, limit.** `strong` keeps only strong; `relevant` keeps both. The survivors are sorted by **publication time, newest first** (ingestion time for an item without one) (the model's verdict and the similarity do not affect order), then cut to `limit`. So a feed is a chronological stream of the matching items, not a relevance ranking, and it may hold fewer than `limit` items because only 40 candidates are considered.
 
-**8. Render** RSS 2.0. Channel title `rssnlweb: <q>`. Each item has the title, link, `guid` (the item id), `pubDate`, `source` (the show), a description `[strong] <why>` followed by the first 1000 characters of the text, and a `qd:` extension: `qd:category`, `qd:ingestedAt`, `qd:source`, and for transcript passages `qd:episode`, `qd:act`, `qd:offsetSeconds`, `qd:endSeconds`, `qd:transcript` and `qd:audio`.
+**8. Render** RSS 2.0. Channel title `NeuralWeb RSS: <q>`. Each item has the title, link, `guid` (the item id), `pubDate`, `source` (the show), a description `[strong] <why>` followed by the first 1000 characters of the text, and a `qd:` extension: `qd:category`, `qd:ingestedAt`, `qd:source`, and for transcript passages `qd:episode`, `qd:act`, `qd:offsetSeconds`, `qd:endSeconds`, `qd:transcript` and `qd:audio`.
 
 ### 2.3 Where QDFeeds is deterministic and where it is not
 

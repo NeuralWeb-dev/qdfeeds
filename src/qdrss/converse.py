@@ -3,7 +3,7 @@
 Both are single scoped calls to the writing model (gpt-oss-120b by default), made by the harness at a fixed
 point: the rewrite before retrieval, the summary after ranking. Neither decides what runs next.
 
-The rewrite prompt is the NLWeb samples' (askhub/pre_retrieval.py), which was tuned on follow-ups there:
+The rewrite prompt is the NeuralWeb samples' (askhub/pre_retrieval.py), which was tuned on follow-ups there:
 a conversation is one request being refined, so the subject and constraints carry forward, and the rewrite
 is the smallest edit to the previous query in the user's own words (a paraphrase retrieved a different pool).
 """

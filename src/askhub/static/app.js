@@ -497,7 +497,7 @@ function showSamples() {
   }
 }
 
-document.title = `Ask ${collection.label} \u00b7 NLWeb Samples`;
+document.title = `Ask ${collection.label} \u00b7 NeuralWeb Samples`;
 $("scope-chip").textContent = `${collection.label} \u00b7 ${collection.source}`;
 updateComposerMode();
 showSamples();
