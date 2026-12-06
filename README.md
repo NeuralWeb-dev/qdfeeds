@@ -111,10 +111,10 @@ model from `/api/models`. The harness then:
 1. rewrites a follow-up to stand alone (one call to the writing model, `converse.py`; a failed
    rewrite is said on the page and the question is searched as typed);
 2. searches the tab exactly as a feed does, with the chosen ranking model (Cooking and
-   Wirecutter ask their NLWeb backends, passing the mode and model on);
+   Wirecutter ask their NeuralWeb samples backends, passing the mode and model on);
 3. streams JSON lines: `query`, `results`, then `summary` (one call to the writing model over
    the top 12) or `summary_error`, then `usage`: calls, tokens, model time and dollars by model
-   and step, as OpenRouter reported them (`usage.py`; an NLWeb backend's own usage is merged in).
+   and step, as OpenRouter reported them (`usage.py`; a samples backend's own usage is merged in).
 
 A repeated question is served from the cache and its usage says so. The feed URL a turn offers
 is for the rewritten query and always ranks with the default model.

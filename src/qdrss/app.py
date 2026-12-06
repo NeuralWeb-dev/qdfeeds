@@ -63,7 +63,7 @@ SEARCH_FRESH = 180.0
 SEARCH_LIMIT = 20
 STATIC = Path(__file__).parent / "static"
 DECISION_MODELS = nlweb.DECISION_MODELS
-# Ranking models the search page offers, as on the NLWeb samples' page (askhub/static/app.js). "" is the
+# Ranking models the search page offers, as on the NeuralWeb samples' page (askhub/static/app.js). "" is the
 # service's default. Ids in DECISION_MODELS are decision models, called through the Decisions API.
 RANKING_CHOICES = {
     "": "Auto",
@@ -469,7 +469,7 @@ def create_app(services: Services) -> Starlette:
         alone) and the last turn's result titles, so a follow-up is rewritten to stand alone before it is
         searched. Results come first, each as soon as it is found (time to the first result matters most):
         the archive and live feeds, newest first among the matches with a preference for recent items, or
-        an NLWeb backend for Cooking and Wirecutter. The summary follows, then what this turn's model calls
+        a NeuralWeb samples backend for Cooking and Wirecutter. The summary follows, then what this turn's model calls
         cost, by model and step. Lines: {"type": "query" | "results" | "summary" | "summary_error" |
         "error" | "usage", ...}; a "results" line with "partial": true is the list so far (it replaces the
         last), and a row with "pending": true is kept but not yet described. A search that fails before
@@ -508,7 +508,7 @@ def create_app(services: Services) -> Starlette:
         turn.update(turn=len(previous) + 1, ranking_model=model or None)
         if model not in RANKING_CHOICES:
             return refuse({"error": f"ranking_model must be one of: {', '.join(m for m in RANKING_CHOICES if m)}"}, 400)
-        ranker = None if vertical.askhub else services.ranker_for(model)  # an NLWeb backend ranks for itself
+        ranker = None if vertical.askhub else services.ranker_for(model)  # a samples backend ranks for itself
         if ranker is None and not vertical.askhub:
             return refuse({"error": "only the default ranking model is available here"}, 400)
         ledger = UsageLedger()

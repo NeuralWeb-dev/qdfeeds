@@ -7,7 +7,7 @@ Cloud Run's own request log has the URL of a feed fetch but not the body of a se
 
 A line carries what was asked and how it went: the endpoint, vertical, query (and the standalone
 rewrite of a follow-up), status, result count, latency, model spend, the caller's user agent and
-address ("ip", resolved by askhub's rate_limit.client_ip, as the NLWeb samples resolve it). No other
+address ("ip", resolved by askhub's rate_limit.client_ip, as the NeuralWeb samples resolve it). No other
 header and nothing from the configuration. Feed readers
 polling a standing feed are logged too, marked "client": "program" by their user agent.
 """

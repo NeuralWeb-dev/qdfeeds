@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NLWeb Samples</title>
+  <title>NeuralWeb Samples</title>
   <style>
     :root { color-scheme: light; --ink: #1d2433; --muted: #52607d; --accent: #3b5ccc; --line: #dfe4ef; --card: #fff; --bg: #f6f7fb; }
     * { box-sizing: border-box; }
@@ -28,8 +28,8 @@
 </head>
 <body>
   <main>
-    <p class="topnav"><a href="https://neuralweb.dev/design/nlweb/" target="_blank" rel="noopener">How it works</a></p>
-    <h1>NLWeb Samples</h1>
+    <p class="topnav"><a href="https://neuralweb.dev/design/samples/" target="_blank" rel="noopener">How it works</a></p>
+    <h1>NeuralWeb Samples</h1>
     <p class="lede">Ask questions in plain language over schema.org data published by five sites. Each collection has its own page, and the search there covers only that site.</p>
     <nav class="grid" aria-label="Collections">
       <a class="card" href="recipes/"><span class="emoji" aria-hidden="true">🍲</span><span class="name">Recipes</span><span class="source">NYT Cooking<span class="count" data-kind="recipes"></span></span><span class="example">“A showstopper Thanksgiving main that works for vegan and gluten-free guests”</span></a>
@@ -38,7 +38,7 @@
       <a class="card" href="trails/"><span class="emoji" aria-hidden="true">🥾</span><span class="name">Trails</span><span class="source">AllTrails<span class="count" data-kind="trails"></span></span><span class="example">“A moderate redwood loop near Mill Valley, under 5 miles, dogs allowed”</span></a>
       <a class="card" href="homes/"><span class="emoji" aria-hidden="true">🏡</span><span class="name">Bay Area homes</span><span class="source">Zillow<span class="count" data-kind="homes"></span></span><span class="example">“4 bedrooms in Fremont or Pleasanton under $2M, on a big lot”</span></a>
     </nav>
-    <footer>Built on <a href="https://github.com/nlweb-ai/NLWeb">NLWeb</a>. Also available to agents over MCP at <code>/mcp</code>.</footer>
+    <footer>Also available to agents over MCP at <code>/mcp</code>.</footer>
   </main>
   <script>
     fetch("/health").then(r => r.json()).then(health => {

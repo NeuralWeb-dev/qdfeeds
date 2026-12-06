@@ -224,7 +224,7 @@ const recall = k => { try { return localStorage.getItem(k); } catch { return nul
 
 // ------------------------------------------------------------ saved conversations
 // The browser owns the conversation: the search API is stateless, and each turn is stored whole, so
-// reopening one shows what was shown. Adapted from the NLWeb samples' threadstore.js.
+// reopening one shows what was shown. Adapted from the NeuralWeb samples' threadstore.js.
 class Threads {
   constructor(db) { this.db = db; }
   static async open() {
