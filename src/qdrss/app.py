@@ -18,6 +18,7 @@ from urllib.parse import urlencode
 import numpy as np
 import uvicorn
 from starlette.applications import Starlette
+from starlette.datastructures import QueryParams
 from starlette.requests import Request
 from starlette.responses import (
     FileResponse,
@@ -100,6 +101,8 @@ class Services:
         self.activity = Activity()
         self.sources = load_sources(config.sources_path)
         self.collections = {s.name: s.collection for s in self.sources}
+        # Each source by its feed URL, so a caller (Feeder's query-driven feeds) can scope a search to its own shows.
+        self.by_feed_url = {feed_key(s.url): s.name for s in self.sources}
         # Each search-page tab's scope (collections or sources), resolved once.
         self.verticals = {v.id: resolve_vertical(v, self.sources) for v in VERTICALS.values() if not v.askhub}
         # A shared store (Postgres on the VM, or Cosmos before it) is written by the ingest job and read by every
@@ -323,6 +326,24 @@ def _line(event: dict) -> bytes:
     return (json.dumps(event, ensure_ascii=False) + "\n").encode()
 
 
+def feed_key(url: str) -> str:
+    """A feed URL as compared across callers: no scheme, "www." or trailing slash, host in lower case."""
+    url = re.sub(r"^[a-z]+://", "", url.strip(), flags=re.IGNORECASE).rstrip("/")
+    host, _, path = url.partition("/")
+    host = host.lower().removeprefix("www.")
+    return f"{host}/{path}" if path else host
+
+
+async def feed_params(request: Request) -> QueryParams:
+    """The feed's parameters: the query string, and for a POST the form body too (a scope of many feed URLs
+    does not fit in a URL)."""
+    if request.method != "POST":
+        return request.query_params
+    form = await request.form()
+    merged = list(request.query_params.multi_items()) + [(k, v) for k, v in form.multi_items() if isinstance(v, str)]
+    return QueryParams(merged)
+
+
 def _feed_response(request: Request, body: bytes, etag: str, spent: dict | None = None) -> Response:
     """The ETag is the list of item ids, so a reader whose copy is current gets a 304. `spent` is what this
     request cost (a UsageLedger's wire form), sent as X-Cost-USD, X-Model-Calls and X-Unpriced-Calls; a feed
@@ -355,23 +376,23 @@ def create_app(services: Services) -> Starlette:
     async def feed(request: Request) -> Response:
         started = time.monotonic()
         try:
-            response = await _feed(request)
+            params = await feed_params(request)
+            response = await _feed(request, params)
         except Exception as exc:
             services.activity.record(500, time.monotonic() - started, f"{type(exc).__name__}: {exc}")
-            log_feed(request, 500, started, None, type(exc).__name__)
+            log_feed(request, request.query_params, 500, started, None, type(exc).__name__)
             raise
         body = bytes(response.body)
         error = body.decode("utf-8", "replace") if response.status_code >= 400 else None
         services.activity.record(response.status_code, time.monotonic() - started,
                                  error if response.status_code >= 500 else None)
-        log_feed(request, response.status_code, started,
+        log_feed(request, params, response.status_code, started,
                  body.count(b"<item>") if response.status_code == 200 else None, error,
                  float(response.headers.get("x-cost-usd") or 0))
         return response
 
-    def log_feed(request: Request, status: int, started: float, results: int | None, error: str | None,
+    def log_feed(request: Request, params, status: int, started: float, results: int | None, error: str | None,
                  cost_usd: float = 0.0) -> None:
-        params = request.query_params
         querylog.emit({
             "endpoint": "/feed.xml", "query": params.get("q", "").strip(),
             "vertical": params.get("vertical") or None, "collection": params.get("collection") or None,
@@ -381,8 +402,7 @@ def create_app(services: Services) -> Starlette:
             "user_agent": request.headers.get("user-agent", ""), "ip": querylog.caller_ip(request.scope),
         })
 
-    async def _feed(request: Request) -> Response:
-        params = request.query_params
+    async def _feed(request: Request, params) -> Response:
         q = params.get("q", "").strip()
         if not q:
             return PlainTextResponse("q is required", status_code=400)
@@ -426,21 +446,34 @@ def create_app(services: Services) -> Starlette:
             return PlainTextResponse("index not built yet", status_code=503)
 
         scope = services.verticals.get(vertical)
+        sources = scope.sources if scope else None
+        # feed=URL (repeated): only these shows, by their RSS URLs. A caller whose shows are not all in the index
+        # learns how many were from X-Feeds-Indexed; none at all is an error, not an empty feed.
+        indexed_header = {}
+        if wanted := [u for u in params.getlist("feed") if u.strip()]:
+            known = frozenset(services.by_feed_url[k] for u in wanted if (k := feed_key(u)) in services.by_feed_url)
+            if not known:
+                return PlainTextResponse("none of these feeds is in the index", status_code=404)
+            sources = known & sources if sources is not None else known
+            indexed_header = {"X-Feeds-Indexed": f"{len(known)}/{len(wanted)}"}
         base = str(request.base_url).rstrip("/")
         if request.headers.get("x-forwarded-proto") == "https" and base.startswith("http://"):
             base = "https://" + base[len("http://"):]  # Cloud Run ends TLS in front of the app
         # since= makes the request time-specific, so only default-window fetches
         # are cached (those are what feed readers send).
-        key = (q, limit, threshold, collection, fresh, vertical, model, base) if since is None else None
+        key = ((q, limit, threshold, collection, fresh, vertical, model, base, sources if wanted else None)
+               if since is None else None)
         cached = services._feeds.get(key) if key else None
         if cached and time.monotonic() - cached[0] < services.feed_ttl:
-            return _feed_response(request, cached[1], cached[2])
+            response = _feed_response(request, cached[1], cached[2])
+            response.headers.update(indexed_header)
+            return response
         ledger = UsageLedger()
         usage.CURRENT.set(ledger)
         if fresh is None:
             fresh = await recency.half_life(q, collection, services.ranker)
         feed_request = FeedRequest(q, since, limit, threshold, collection, fresh,
-                                   scope.sources if scope else None, scope.collections if scope else None, vertical,
+                                   sources, scope.collections if scope else None, vertical,
                                    model)
         try:
             matches = await evaluate(
@@ -464,7 +497,9 @@ def create_app(services: Services) -> Starlette:
             if len(services._feeds) > 5000:
                 services._feeds.pop(next(iter(services._feeds)))
             services._feeds[key] = (time.monotonic(), body, etag)
-        return _feed_response(request, body, etag, ledger.wire())
+        response = _feed_response(request, body, etag, ledger.wire())
+        response.headers.update(indexed_header)
+        return response
 
     async def search_api(request: Request) -> Response:
         """One turn of the NYT search page, streamed as JSON lines.
@@ -773,7 +808,7 @@ def create_app(services: Services) -> Starlette:
             Route("/npr/feeds", moved("/prx/feeds")),
             Route("/api/feeds", feeds_api),
             Route("/tal", tal_page),
-            Route("/feed.xml", feed),
+            Route("/feed.xml", feed, methods=["GET", "POST"]),
             Route("/collections", collections),
             Route("/health", health),
             Route("/healthz", health),

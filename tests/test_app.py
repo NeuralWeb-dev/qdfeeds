@@ -240,3 +240,29 @@ async def test_the_feeds_of_a_collection(tmp_path):
         assert client.get("/api/feeds?collection=ai").json()["feeds"][0]["last_error"] is None
         services._feed_lists.clear()
         assert client.get("/api/feeds?collection=ai").json()["feeds"][0]["last_error"] == "timeout"
+
+
+async def test_a_feed_can_be_scoped_to_shows_by_their_feed_urls(tmp_path):
+    services = make_services(tmp_path)
+    (tmp_path / "sources.yaml").write_text(
+        "npr:\n- name: s\n  url: https://a.test/f\n- name: t\n  url: https://www.b.test/feed/\n")
+    services = Services(services.config, HashEmbeddings(), KeywordRanker())
+    await services.store.insert_missing([make_item("1", "rust in s", "rust"), make_item("2", "rust in t", "rust", source="t")])
+    services.index = await build_index(services.store, services.embedder, services.collections)
+    services.ready_at = NOW
+    services.start = lambda: None
+    since = (NOW - timedelta(days=7)).isoformat()
+
+    def titles(response):
+        return [i.findtext("title") for i in ET.fromstring(response.content).iter("item")]
+
+    with TestClient(create_app(services)) as client:
+        assert sorted(titles(client.get("/feed.xml", params={"q": "rust", "since": since}))) == ["rust in s", "rust in t"]
+        # The URL as a publisher gives it: another scheme, "www." dropped, no trailing slash.
+        r = client.get("/feed.xml", params={"q": "rust", "since": since, "feed": "http://B.test/feed"})
+        assert titles(r) == ["rust in t"] and r.headers["x-feeds-indexed"] == "1/1"
+        # Many feeds go in a POST body; unknown ones are counted, not fatal.
+        r = client.post("/feed.xml", data={"q": "rust", "since": since,
+                                           "feed": ["https://a.test/f", "https://b.test/feed", "https://c.test/x"]})
+        assert sorted(titles(r)) == ["rust in s", "rust in t"] and r.headers["x-feeds-indexed"] == "2/3"
+        assert client.get("/feed.xml", params={"q": "rust", "feed": "https://c.test/x"}).status_code == 404
