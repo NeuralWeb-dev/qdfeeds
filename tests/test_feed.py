@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import pytest
 
-from qdrss.feed import NS, FeedRequest, evaluate, freshen, render_rss
+from qdrss.feed import NS, FeedRequest, evaluate, render_rss
 from qdrss.index import build_index
 from qdrss.models import Candidate
 from qdrss.providers import HashEmbeddings, KeywordRanker
@@ -74,9 +74,44 @@ async def test_order_follows_the_published_date_not_the_ingestion_batch(store: S
              for i, (d, m) in enumerate([(300, 1), (5, 9), (900, 3)])]
     await store.insert_missing(items)
     index = await build_index(store, HashEmbeddings())
-    req = FeedRequest("rust", since=None, limit=10, threshold="relevant")
+    req = FeedRequest("rust", since=NOW - timedelta(days=1000), limit=10, threshold="relevant")
     matches = await evaluate(req, index, HashEmbeddings(), KeywordRanker(), **OPTS)
     assert [m.item.id for m in matches] == ["s:e1", "s:e0", "s:e2"]
+
+
+async def test_since_is_the_publication_date_not_the_ingestion_date(store: Store):
+    # A show added today brings years of episodes: ingested now, published long ago. They are not new.
+    from dataclasses import replace
+    items = [replace(make_item(f"p{i}", "rust episode", "rust"), published_at=NOW - timedelta(days=d), ingested_at=NOW - timedelta(minutes=5))
+             for i, d in enumerate([2, 400])]
+    await store.insert_missing(items)
+    index = await build_index(store, HashEmbeddings())
+    req = FeedRequest("rust episode", since=NOW - timedelta(days=30), limit=10, threshold="relevant")
+    matches = await evaluate(req, index, HashEmbeddings(), KeywordRanker(), **OPTS)
+    assert [m.item.id for m in matches] == ["s:p0"]
+
+
+async def test_the_vector_search_boost_lifts_a_recent_item_past_slightly_closer_old_ones():
+    # Unit vectors at chosen cosines to the query: 30 old items at 0.60 down to 0.31, a recent one at 0.55.
+    from dataclasses import replace
+
+    import numpy as np
+
+    from qdrss.index import FRESH_BOOST, Index
+    def at(cos):
+        return np.array([cos, (1 - cos * cos) ** 0.5], dtype=np.float32)
+    old = [replace(make_item(f"o{i}", "t"), published_at=NOW - timedelta(days=700)) for i in range(30)]
+    recent = replace(make_item("r", "t"), published_at=NOW - timedelta(days=2))
+    index = Index([*old, recent], np.stack([at(0.60 - i / 100) for i in range(30)] + [at(0.55)]))
+    query = np.array([1.0, 0.0], dtype=np.float32)
+    plain = [c.item.id for c in await index.search(query, None, None, 3)]
+    boosted = await index.search(query, None, None, 3, fresh=60, now=NOW)
+    assert "s:r" not in plain
+    assert boosted[0].item.id == "s:r"                                      # 0.55 + nearly 0.08 beats 0.60
+    assert abs(boosted[0].score - (0.55 + FRESH_BOOST * 0.5 ** (2 / 60))) < 1e-4
+    far = [replace(make_item(f"f{i}", "t"), published_at=NOW - timedelta(days=700)) for i in range(3)]
+    index = Index([*far, recent], np.stack([at(0.90)] * 3 + [at(0.55)]))
+    assert "s:r" not in [c.item.id for c in await index.search(query, None, None, 3, fresh=60, now=NOW)]  # closeness still counts
 
 
 async def test_no_matches_is_empty_not_error(store: Store):
@@ -166,38 +201,15 @@ async def test_ranker_retries_once():
     assert len(calls) == 2 and matches[0].why == "second try"
 
 
-def _candidates(ages_days):
-    """Candidates closest first, each published that many days before NOW."""
-    return [Candidate(make_item(f"c{i}", "t", ingested=NOW - timedelta(days=a)), "vector", 1.0 - i / 100) for i, a in enumerate(ages_days)]
-
-
-def test_a_freshness_boost_lets_a_recent_item_displace_an_old_one_that_is_only_slightly_closer():
-    cands = _candidates([2000, 2000, 2000, 2000, 3])       # the recent item is last of five
-    kept = [c.item.id for c in freshen(cands, 365, 4, NOW)]
-    assert "s:c4" in kept and len(kept) == 4
-    assert kept == sorted(kept)                              # closest-first order is kept
-
-
-def test_a_freshness_boost_does_not_rescue_a_recent_item_that_is_far_down_the_pool():
-    cands = _candidates([2000] * 60 + [3])
-    kept = [c.item.id for c in freshen(cands, 365, 20, NOW)]
-    assert "s:c60" not in kept                               # closeness still counts: the boost is half the rank range at most
-
-
-def test_with_no_more_candidates_than_kept_nothing_changes():
-    cands = _candidates([10, 3000])
-    assert freshen(cands, 365, 5, NOW) == cands
-
-
-async def test_the_boost_widens_the_pool_and_the_feed_url_carries_it(store: Store):
+async def test_the_boost_goes_to_the_vector_search_and_the_feed_url_carries_it(store: Store):
     asked = []
     class Spy:
-        async def search(self, vector, since, collection, limit, sources=None, collections=None):
-            asked.append(limit)
+        async def search(self, vector, since, collection, limit, sources=None, collections=None, **boost):
+            asked.append(boost)
             return []
     for fresh in (0.0, 180.0):
         await evaluate(FeedRequest("rust", None, 10, "relevant", None, fresh), Spy(), HashEmbeddings(), KeywordRanker(), **OPTS)
-    assert asked == [OPTS["candidate_count"], OPTS["candidate_count"] * 3]  # no max_candidates: one page
+    assert asked == [{}, {"fresh": 180.0, "now": NOW}]
     assert "fresh=180" in ET.fromstring(render_rss(FeedRequest("rust", None, 10, "relevant", None, 180.0), [], "http://x")).find("channel/link").text
 
 

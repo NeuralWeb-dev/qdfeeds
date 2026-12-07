@@ -22,7 +22,8 @@ class Retriever(Protocol):
     async def search(
         self, vector: np.ndarray, since: datetime | None, collection: str | None, limit: int,
         sources: frozenset[str] | None = None, collections: frozenset[str] | None = None,
-    ) -> list[Candidate]: ...
+        *, fresh: float = 0.0, now: datetime | None = None,
+    ) -> list[Candidate]: ...  # fresh: half-life in days of a boost for recent items (index.FRESH_BOOST); 0 = none
 
 NS = "https://qdrss.dev/ns"
 
@@ -82,12 +83,11 @@ async def evaluate_stream(
     since = request.since or now - timedelta(days=window_days)
     vector = await _query_vector(embedder, request.q)
     ceiling = max(max_candidates or candidate_count, candidate_count)
-    # One retrieval for every page: asking again for a wider pool each round costs more each time
-    # (TOP 600 took a minute in Cosmos). A freshness boost orders a pool three times the first page.
-    pool = max(ceiling, candidate_count * FRESH_POOL) if request.fresh else ceiling
-    candidates = one_per_url(await retriever.search(vector, since, request.collection, pool, request.sources, request.collections))
-    if request.fresh:
-        candidates = by_blend(candidates, request.fresh, now)
+    # One retrieval for every page: asking again for a wider pool each round costs more each time.
+    # A freshness boost is applied by the vector search itself, over every eligible item (index.FRESH_BOOST).
+    boost = {"fresh": request.fresh, "now": now} if request.fresh else {}
+    candidates = one_per_url(await retriever.search(vector, since, request.collection, ceiling, request.sources,
+                                                    request.collections, **boost))
     candidates = candidates[:ceiling]
     matches: list[Match] = []
     yielded = False
@@ -148,33 +148,6 @@ def one_per_url(candidates: list[Candidate]) -> list[Candidate]:
         seen.add(url)
         out.append(candidate)
     return out
-
-
-FRESH_POOL = 3          # a freshness boost chooses its candidates from this many times the usual number
-FRESH_WEIGHT = 0.5      # the most recent item gains half the pool's rank range over an old one equally close
-
-
-def by_blend(candidates: list[Candidate], half_life_days: float, now: datetime) -> list[Candidate]:
-    """Candidates by their blend of closeness and recency, best first. Candidates arrive closest first, so closeness is the rank
-    (1 for the closest, 0 for the last): the retrievers score on different scales, and a rank does not depend on the scale. Recency is
-    0.5 ** (age / half-life), 1 for an item published now. A boost only changes the order in which the ranking model sees items; it
-    still judges each one, so a recent item that does not fit the question is not returned."""
-    n = len(candidates)
-
-    def blend(rank_and_candidate):
-        rank, c = rank_and_candidate
-        age_days = max(0.0, (now - published(c.item)).total_seconds() / 86400)
-        return (1 - rank / n) + FRESH_WEIGHT * 0.5 ** (age_days / half_life_days)
-
-    return [c for _, c in sorted(enumerate(candidates), key=blend, reverse=True)]
-
-
-def freshen(candidates: list[Candidate], half_life_days: float, keep: int, now: datetime) -> list[Candidate]:
-    """The `keep` candidates with the best blend of closeness and recency (see by_blend), closest first."""
-    if len(candidates) <= keep:
-        return candidates
-    best = set(map(id, by_blend(candidates, half_life_days, now)[:keep]))
-    return [c for c in candidates if id(c) in best]
 
 
 def published(item) -> datetime:

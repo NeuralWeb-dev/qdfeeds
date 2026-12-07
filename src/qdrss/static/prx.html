@@ -175,7 +175,7 @@ function feedUrl() {
   const p = new URLSearchParams({ q: $('q').value.trim(), collection: 'prx', limit: '10' });
   if ($('model').value) p.set('ranking_model', $('model').value);
   p.set('since', $('since').value || ARCHIVE_SINCE);
-  if ($('fresh').checked) p.set('fresh', '365');
+  if (!$('fresh').checked) p.set('fresh', '0');  // checked: the service sets the boost from the query's pace
   return `${location.origin}/feed.xml?${p}`;
 }
 

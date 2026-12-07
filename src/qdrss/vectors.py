@@ -42,8 +42,9 @@ def _item(row: dict) -> Item:
                    "ingested_at": datetime.fromisoformat(row["ingested_at"])})
 
 
-def request_body(vector, since, collection, limit, sources, collections) -> dict:
+def request_body(vector, since, collection, limit, sources, collections, fresh=0.0, now=None) -> dict:
     return {
+        "fresh": fresh, "now": now.isoformat() if now else None,
         "vector": base64.b64encode(np.asarray(vector, dtype=np.float32).tobytes()).decode(),
         "since": since.isoformat() if since else None, "collection": collection, "limit": limit,
         "sources": sorted(sources) if sources is not None else None,
@@ -63,10 +64,11 @@ class RemoteRetriever:
         self.client = httpx.AsyncClient(timeout=timeout, headers={"authorization": f"Bearer {token}"})
         self.status = {"url": self.url, "last_ok": None, "last_failure": None, "failures": 0}
 
-    async def search(self, vector, since, collection, limit, sources=None, collections=None) -> list[Candidate]:
+    async def search(self, vector, since, collection, limit, sources=None, collections=None, *, fresh=0.0,
+                     now=None) -> list[Candidate]:
         try:
-            response = await self.client.post(f"{self.url}/search",
-                                              json=request_body(vector, since, collection, limit, sources, collections))
+            response = await self.client.post(f"{self.url}/search", json=request_body(
+                vector, since, collection, limit, sources, collections, fresh, now))
             response.raise_for_status()
             rows = response.json()["candidates"]
             self.status["last_ok"] = time.time()
@@ -97,7 +99,10 @@ def create_vector_app(retriever, token: str, status):
         since = datetime.fromisoformat(body["since"]) if body.get("since") else None
         sources = frozenset(body["sources"]) if body.get("sources") is not None else None
         collections = frozenset(body["collections"]) if body.get("collections") is not None else None
-        found = await retriever.search(vector, since, body.get("collection"), int(body["limit"]), sources, collections)
+        boost = {"fresh": float(body.get("fresh") or 0),
+                 "now": datetime.fromisoformat(body["now"]) if body.get("now") else None}
+        found = await retriever.search(vector, since, body.get("collection"), int(body["limit"]), sources, collections,
+                                       **(boost if boost["fresh"] else {}))
         return JSONResponse({"candidates": [{"item": _item_wire(c.item), "score": c.score} for c in found]})
 
     async def health(_: Request) -> JSONResponse:

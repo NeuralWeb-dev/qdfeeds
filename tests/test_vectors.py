@@ -37,6 +37,20 @@ def test_the_service_answers_a_search_with_its_items_and_refuses_without_the_tok
                             frozenset({"nytnews"}))
 
 
+def test_a_freshness_boost_reaches_the_vector_service():
+    boosts = []
+    class Boosted(Memory):
+        async def search(self, vector, since, collection, limit, sources=None, collections=None, **boost):
+            boosts.append(boost)
+            return []
+    client = TestClient(create_vector_app(Boosted(), "secret", lambda: {}))
+    now = datetime(2026, 12, 7, tzinfo=UTC)
+    for fresh in (0.0, 60.0):
+        body = request_body(np.asarray([1.0], dtype=np.float32), None, "ai", 5, None, None, fresh, now)
+        assert client.post("/search", json=body, headers={"authorization": "Bearer secret"}).status_code == 200
+    assert boosts == [{}, {"fresh": 60.0, "now": now}]
+
+
 async def test_the_client_returns_the_services_candidates_and_fails_when_the_service_does():
     app = create_vector_app(Memory(), "secret", dict)
     r = RemoteRetriever("http://vm.test", "secret")
@@ -59,7 +73,7 @@ def test_the_search_page_and_feeds_say_vector_search_is_unavailable(tmp_path, mo
     services.ready_at = datetime(2026, 1, 1, tzinfo=UTC)
 
     class Down:
-        async def search(self, *args):
+        async def search(self, *args, **kwargs):
             raise VectorServiceError("ConnectError: refused")
 
     monkeypatch.setattr(type(services), "retriever", property(lambda self: Down()))
