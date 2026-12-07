@@ -128,13 +128,14 @@ class MemoryRetriever:
             return len(fresh)
 
     async def search(self, vector: np.ndarray, since: datetime | None, collection: str | None, limit: int,
-                     sources: frozenset[str] | None = None, collections: frozenset[str] | None = None) -> list[Candidate]:
+                     sources: frozenset[str] | None = None, collections: frozenset[str] | None = None,
+                     *, fresh: float = 0.0, now: datetime | None = None) -> list[Candidate]:
         if not collection and collections is None and self.indexes and len(self.indexes) == len(self.names):
             collections = frozenset(self.indexes)  # every collection, and every one of them is in memory
         if not collection and collections is not None:
             # A tab over several collections (All: nytnews and nytimes): each from memory if it is loaded, else
             # from Cosmos, merged by score. Scores are comparable: the same embedding model and cosine scale.
-            runs = await asyncio.gather(*(self.search(vector, since, name, limit, sources)
+            runs = await asyncio.gather(*(self.search(vector, since, name, limit, sources, fresh=fresh, now=now)
                                           for name in sorted(collections)))
             return sorted((c for run in runs for c in run), key=lambda c: -c.score)[:limit]
         index = self.indexes.get(collection or "")
@@ -142,7 +143,7 @@ class MemoryRetriever:
             return await self.store.search(vector, since, collection, limit, sources, collections)
         if time.monotonic() - self._checked[collection] > self.catch_up_seconds and not self._busy[collection].locked():
             asyncio.create_task(self._safe_catch_up(collection))
-        return await index.search(vector, since, collection, limit, sources, collections)
+        return await index.search(vector, since, collection, limit, sources, collections, fresh=fresh, now=now)
 
     async def _safe_catch_up(self, name: str) -> None:
         try:

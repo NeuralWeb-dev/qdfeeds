@@ -73,7 +73,7 @@
       <input id="archive" type="checkbox" checked> Include archive
     </label>
     <label class="check" title="Prefer an item's newer matches over slightly closer old ones">
-      <input id="fresh" type="checkbox"> Favor recent
+      <input id="fresh" type="checkbox" checked> Favor recent
     </label>
   </div>
   <div><button type="submit">Create feed</button></div>
@@ -260,7 +260,7 @@ function feedUrl() {
   // Feeds hold what was ingested within the window; archived episodes are stamped
   // with their publication date, so searching them means a far-back since.
   if (document.getElementById('archive').checked) p.set('since', ARCHIVE_SINCE);
-  if (document.getElementById('fresh').checked) p.set('fresh', '365');
+  if (!document.getElementById('fresh').checked) p.set('fresh', '0');  // checked: the service sets the boost from the query's pace
   return `${location.origin}/feed.xml?${p}`;
 }
 
@@ -360,7 +360,7 @@ if (initial.get('q')) {
   document.getElementById('q').value = initial.get('q');
   if (initial.get('limit')) document.getElementById('limit').value = initial.get('limit');
   if (initial.get('archive') === '0') document.getElementById('archive').checked = false;
-  if (initial.get('fresh')) document.getElementById('fresh').checked = true;
+  if (initial.get('fresh') === '0') document.getElementById('fresh').checked = false;
   form.requestSubmit();
 }
 </script>

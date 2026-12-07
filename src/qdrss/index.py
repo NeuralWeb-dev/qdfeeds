@@ -1,12 +1,15 @@
 """In-memory vector index over every stored item, rebuilt on refresh.
 
 The date and collection mask is applied before top-K: a feed's candidates are
-the best *new* items, not the new items among the best overall.
+the best *new* items, not the new items among the best overall. An item's date is
+when it was published (when it was ingested, for an item that gives no date): a
+show added today brings years of episodes, and those are not new.
 """
 
 from __future__ import annotations
 
 import asyncio
+import time
 from datetime import datetime
 
 import numpy as np
@@ -14,6 +17,12 @@ import numpy as np
 from .models import Candidate, Item
 from .providers import Embeddings
 from .store import Store
+
+# A freshness boost adds FRESH_BOOST * 0.5 ** (age / half-life) to an item's cosine similarity: 0.08 for one published now.
+# In units of text-embedding-3-small cosines, where a question's 1st, 40th and 200th closest items scored 0.61, 0.48 and
+# 0.43 (the AI collection, "are scaling laws slowing down?"), so a fitting episode from this week moves up past dozens of
+# older ones a little closer, and one from years ago gains nothing.
+FRESH_BOOST = 0.08
 
 
 class Index:
@@ -38,14 +47,14 @@ class Index:
         # source name -> collection, from the manifest. Items whose source has
         # dropped out of the manifest belong to no collection.
         # An item's own collection wins (archive backfills file items under sources the manifest lacks).
-        self._collection, self._source, self.ingested = _meta if _meta is not None else self._describe(items)
+        self._collection, self._source, self.dated = _meta if _meta is not None else self._describe(items)
 
     def _describe(self, items: list[Item]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         return (
             np.asarray([self._code(item.collection or self._collections.get(item.source, "")) for item in items],
                        dtype=np.int32),
             np.asarray([self._code(item.source) for item in items], dtype=np.int32),
-            np.asarray([item.ingested_at.timestamp() for item in items], dtype=np.float64),
+            np.asarray([(item.published_at or item.ingested_at).timestamp() for item in items], dtype=np.float64),
         )
 
     def _code(self, name: str) -> int:
@@ -72,7 +81,7 @@ class Index:
             buffer[:n] = self.matrix
         buffer[n : n + k] = vectors
         meta = tuple(np.concatenate([old, new]) for old, new in
-                     zip((self._collection, self._source, self.ingested), self._describe(items), strict=True))
+                     zip((self._collection, self._source, self.dated), self._describe(items), strict=True))
         return Index(self.items + items, buffer[: n + k], self._collections, _meta=meta, _buffer=buffer,  # type: ignore[arg-type]
                      _codes=self._codes)
 
@@ -85,7 +94,7 @@ class Index:
     ) -> np.ndarray:
         mask = np.ones(len(self.items), dtype=bool)
         if since is not None:
-            mask &= self.ingested > since.timestamp()
+            mask &= self.dated > since.timestamp()
         if collection:
             mask &= self._collection == self._codes.get(collection, -1)
         if sources is not None:
@@ -94,13 +103,19 @@ class Index:
             mask &= np.isin(self._collection, self._codes_of(collections))
         return mask
 
-    def _top(self, vector: np.ndarray, since, collection, limit, sources, collections) -> list[tuple[int, float]]:
+    def _top(self, vector: np.ndarray, since, collection, limit, sources, collections, fresh: float = 0.0,
+             now: float | None = None) -> list[tuple[int, float]]:
         rows = np.flatnonzero(self.eligible(since, collection, sources, collections))
         if not len(rows):
             return []
         vector = np.asarray(vector, dtype=np.float32)
         # Scoring every row and picking the eligible ones beats copying most of a multi-GB matrix to score a subset.
         scores = (self.matrix @ vector)[rows] if len(rows) * 4 >= len(self.items) else self.matrix[rows] @ vector
+        if fresh:
+            # Over every eligible item, before the top-K: a recent item that is a little less close competes with
+            # the whole archive, not only with the archive's closest few hundred.
+            age_days = np.maximum(0.0, ((time.time() if now is None else now) - self.dated[rows]) / 86400)
+            scores = scores + FRESH_BOOST * np.power(0.5, age_days / fresh)
         if len(scores) > 4 * limit:
             top = np.argpartition(-scores, limit - 1)[:limit]
             order = top[np.argsort(-scores[top], kind="stable")]
@@ -111,9 +126,13 @@ class Index:
     async def search(
         self, vector: np.ndarray, since: datetime | None, collection: str | None, limit: int,
         sources: frozenset[str] | None = None, collections: frozenset[str] | None = None,
+        *, fresh: float = 0.0, now: datetime | None = None,
     ) -> list[Candidate]:
+        """The `limit` closest eligible items, closest first. With `fresh` (a half-life in days), closeness plus a
+        boost for recency (FRESH_BOOST), and each candidate's score is that sum."""
         # numpy releases the GIL, so a large search runs off the event loop and other requests keep moving.
-        work = (lambda: self._top(vector, since, collection, limit, sources, collections))
+        stamp = now.timestamp() if now else None
+        work = (lambda: self._top(vector, since, collection, limit, sources, collections, fresh, stamp))
         top = await asyncio.to_thread(work) if len(self.items) > 50_000 else work()
         return [Candidate(self.items[row], "vector", score) for row, score in top]
 

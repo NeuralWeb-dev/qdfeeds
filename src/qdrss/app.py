@@ -37,7 +37,7 @@ COLLECTION_ALIASES = {"prx": "npr"}
 # runs in its own process, so this bounds how stale the list can be after it.
 FEED_LIST_TTL = 600
 
-from . import nlweb, querylog, stations, usage
+from . import nlweb, querylog, recency, stations, usage
 from .activity import Activity, iso
 from .config import Config, load_config
 from .converse import rewrite, summarize
@@ -399,8 +399,10 @@ def create_app(services: Services) -> Starlette:
         threshold = params.get("threshold", "relevant")
         if threshold not in ("relevant", "strong"):
             return PlainTextResponse("threshold must be relevant or strong", status_code=400)
-        fresh = 0.0
-        if raw := params.get("fresh", "").strip():
+        # The freshness boost: by default ("auto", or no fresh=) its half-life follows the query's pace (recency.py),
+        # so news and fast-moving fields favor recent items and history does not; a number sets it; 0 turns it off.
+        fresh: float | None = None
+        if (raw := params.get("fresh", "").strip()) and raw.lower() != "auto":
             try:
                 fresh = 365.0 if raw.lower() in ("on", "true", "yes") else float(raw)
             except ValueError:
@@ -424,9 +426,6 @@ def create_app(services: Services) -> Starlette:
             return PlainTextResponse("index not built yet", status_code=503)
 
         scope = services.verticals.get(vertical)
-        feed_request = FeedRequest(q, since, limit, threshold, collection, fresh,
-                                   scope.sources if scope else None, scope.collections if scope else None, vertical,
-                                   model)
         base = str(request.base_url).rstrip("/")
         if request.headers.get("x-forwarded-proto") == "https" and base.startswith("http://"):
             base = "https://" + base[len("http://"):]  # Cloud Run ends TLS in front of the app
@@ -438,6 +437,11 @@ def create_app(services: Services) -> Starlette:
             return _feed_response(request, cached[1], cached[2])
         ledger = UsageLedger()
         usage.CURRENT.set(ledger)
+        if fresh is None:
+            fresh = await recency.half_life(q, collection, services.ranker)
+        feed_request = FeedRequest(q, since, limit, threshold, collection, fresh,
+                                   scope.sources if scope else None, scope.collections if scope else None, vertical,
+                                   model)
         try:
             matches = await evaluate(
                 feed_request,
