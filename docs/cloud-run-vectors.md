@@ -39,3 +39,25 @@ revision (or set the two URLs back to `http://10.128.0.2:8090` and `:8091`).
 
 About $0.000136 per second while a 16 GiB instance handles a request; a cold load of nytnews is about $0.005.
 Snapshot storage is already paid. Idle: $0.
+
+## Done (2026-12-20)
+
+Image `us-central1-docker.pkg.dev/neuralweb/services/qdrss:8c34da2` (Cloud Build). Deployed with
+
+    COMMON="--region us-central1 --image $IMG --min-instances 0 --max-instances 1 --cpu-throttling --no-cpu-boost \
+      --network default --subnet default --vpc-egress private-ranges-only --allow-unauthenticated --ingress all --timeout 300"
+    gcloud run deploy qdrss-vectors  $COMMON --cpu 4 --memory 16Gi --concurrency 40 --env-vars-file qv_env.yaml \
+      --command python --args="-c,from qdrss.vectors import main; main()"
+    gcloud run deploy askhub-vectors $COMMON --cpu 1 --memory 4Gi  --concurrency 40 --env-vars-file av_env.yaml \
+      --command python --args=-m,askhub.vector_service
+
+`qv_env.yaml`: the VM's `~/.config/qdrss-vectors.env` with QDRSS_PG_HOST=10.128.0.2, QDRSS_VECTOR_HOST=0.0.0.0,
+QDRSS_VECTOR_PORT=8080, QDRSS_SOURCES=sources.yaml, QDRSS_MEMORY_LAZY=1. `av_env.yaml`: ASKHUB_VECTOR_TOKEN (the same
+token), ASKHUB_VECTOR_SNAPSHOTS=gs://neuralweb-nlweb-recipes,gs://neuralweb-nlweb-reviews, ASKHUB_VECTOR_HOST=0.0.0.0,
+ASKHUB_VECTOR_PORT=8080.
+
+Parity: five qdrss queries (tal, nytnews, npr, cricket, every collection) and one each for Cooking and Wirecutter
+returned the same top 10 ids and scores from the VM and from Cloud Run. Cold first searches took 1.5-54 s
+(nytnews 54 s, every collection 45 s), warm ones 0.0-0.2 s, as on the VM. Web app revision `qdrss-00082-cjs`
+(previous `qdrss-00081-lq7`) answers the All, Cooking and Wirecutter tabs through Cloud Run. The VM units are
+stopped and disabled; the VM went from 21 to 13 GB used.
