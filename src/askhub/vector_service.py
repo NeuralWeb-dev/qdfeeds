@@ -91,6 +91,19 @@ def create_vector_app(catalogs: list[MemoryCatalog], token: str) -> Starlette:
     )
 
 
+def snapshot_directory(location: str, scratch: Path | None = None) -> Path:
+    """A snapshot directory, or gs://bucket (its snapshot/ files) copied to local disk first: on Cloud Run the image holds
+    code only, and each start takes the bucket's current snapshot."""
+    if not location.startswith("gs://"):
+        return Path(location)
+    from .gcs import download_collection
+
+    scratch = scratch or Path(os.getenv("ASKHUB_VECTOR_SCRATCH", "/tmp/askhub-vectors"))
+    target = scratch / location.removeprefix("gs://").strip("/").replace("/", "_")
+    download_collection(location, target / "data", target / "cache", target / "snapshot")
+    return target / "snapshot"
+
+
 def main() -> None:
     import uvicorn
     from dotenv import load_dotenv
@@ -106,7 +119,7 @@ def main() -> None:
     for directory in os.environ["ASKHUB_VECTOR_SNAPSHOTS"].split(","):
         started = time.monotonic()
         catalog = MemoryCatalog.load_snapshot(
-            Path(directory.strip()), None, config.bm25_field_weights, config.vector_field_weights
+            snapshot_directory(directory.strip()), None, config.bm25_field_weights, config.vector_field_weights
         )
         catalog._positions()  # built now, not on the first request
         catalogs.append(catalog)

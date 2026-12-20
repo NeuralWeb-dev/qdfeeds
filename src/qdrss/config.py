@@ -37,6 +37,7 @@ class Config:
     pg_password: str = ""
     vector_url: str = ""  # the VM's vector service (vectors.py); "" searches here
     vector_token: str = ""
+    vector_timeout: float = 10.0  # seconds; a vector service that scales to zero loads a collection on its first search
     askhub_vector_url: str = ""  # the VM's askhub vector service; set, Cooking and Wirecutter run here (hosted.py)
 
     @property
@@ -78,5 +79,6 @@ def load_config() -> Config:
         pg_password=env.get("QDRSS_PG_PASSWORD", ""),
         vector_url=env.get("QDRSS_VECTOR_URL", ""),
         vector_token=env.get("QDRSS_VECTOR_TOKEN", ""),
+        vector_timeout=float(env.get("QDRSS_VECTOR_TIMEOUT", "10")),
         askhub_vector_url=env.get("QDRSS_ASKHUB_VECTOR_URL", ""),
     )

@@ -111,7 +111,7 @@ async def build_catalog(
             raise RuntimeError("ASKHUB_VECTOR_URL is set but ASKHUB_VECTOR_TOKEN is not")
         catalog = await asyncio.to_thread(
             VMCatalog.connect, snapshot, config.vector_url, config.vector_token, kinds,
-            config.bm25_field_weights, config.vector_field_weights,
+            config.bm25_field_weights, config.vector_field_weights, config.vector_timeout,
         )
         logger.info("VM catalog %s: keyword index of %d records of %s", config.vector_url,
                     len(catalog.documents), catalog.sites)

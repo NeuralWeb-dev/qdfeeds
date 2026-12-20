@@ -82,3 +82,15 @@ def test_the_search_page_and_feeds_say_vector_search_is_unavailable(tmp_path, mo
         assert r.status_code == 503 and r.json() == {"error": "vector search unavailable"}
         r = client.get("/feed.xml", params={"q": "rust"})
         assert r.status_code == 503 and b"vector search unavailable" in r.content
+
+
+
+def test_the_vector_timeout_comes_from_the_environment(monkeypatch, tmp_path):
+    from qdrss.config import load_config
+    from qdrss.hosted import settings
+    monkeypatch.setenv("QDRSS_VECTOR_TIMEOUT", "120")
+    assert load_config().vector_timeout == 120.0
+    assert settings("recipes", tmp_path, {"QDRSS_VECTOR_TIMEOUT": "120"})["ASKHUB_VECTOR_TIMEOUT"] == "120"
+    monkeypatch.delenv("QDRSS_VECTOR_TIMEOUT")
+    assert load_config().vector_timeout == 10.0
+    assert RemoteRetriever("http://vm.test", "secret", 120.0).client.timeout.read == 120.0

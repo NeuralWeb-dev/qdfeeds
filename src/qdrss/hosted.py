@@ -69,6 +69,7 @@ def settings(collection: str, data_root: Path, environ: Mapping[str, str]) -> di
         "ASKHUB_SOURCES_MANIFEST": str(MANIFEST),
         "ASKHUB_VECTOR_URL": environ.get("QDRSS_ASKHUB_VECTOR_URL", ""),
         "ASKHUB_VECTOR_TOKEN": environ.get("QDRSS_VECTOR_TOKEN", ""),
+        "ASKHUB_VECTOR_TIMEOUT": environ.get("QDRSS_VECTOR_TIMEOUT", "10"),
         "OPENROUTER_API_KEY": environ.get("OPENROUTER_API_KEY", ""),
         "OPENROUTER_BASE_URL": environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
     }

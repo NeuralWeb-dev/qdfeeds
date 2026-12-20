@@ -160,6 +160,7 @@ class Config:
     # with only the keyword index (gcs_snapshot_prefix keyword/) in the service.
     vector_url: str | None = None
     vector_token: str | None = None
+    vector_timeout: float = 10.0  # seconds; the first request to a vector service that scaled to zero waits for its load
     host: str = "127.0.0.1"
     port: int = 8000
     bm25_rank_count: int = 10
@@ -299,6 +300,7 @@ class Config:
             cosmos_partition=env.get("ASKHUB_COSMOS_PARTITION") or None,
             vector_url=env.get("ASKHUB_VECTOR_URL", "").strip() or None,
             vector_token=env.get("ASKHUB_VECTOR_TOKEN") or None,
+            vector_timeout=float(env.get("ASKHUB_VECTOR_TIMEOUT", "10")),
             snapshot_dir=(
                 Path(value) if (value := env.get("ASKHUB_SNAPSHOT_DIR", "").strip()) else None
             ),
