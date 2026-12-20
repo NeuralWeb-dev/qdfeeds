@@ -135,13 +135,16 @@ def main() -> None:
         from .cosmos import CosmosStore
 
         store = CosmosStore(env["COSMOS_ENDPOINT"], env["COSMOS_KEY"], env.get("COSMOS_DATABASE", "qdrss"))
+    # QDRSS_MEMORY_LAZY=1 (Cloud Run, scaled to zero when idle): serve at once, load each collection on its first search
+    lazy = env.get("QDRSS_MEMORY_LAZY", "").lower() in ("1", "true", "yes")
     memory = MemoryRetriever(store, {s.name: s.collection for s in sources},
                              [c for c in env["QDRSS_MEMORY_COLLECTIONS"].split(",") if c.strip()],
-                             env["QDRSS_MEMORY_SNAPSHOT"])
+                             env["QDRSS_MEMORY_SNAPSHOT"], lazy=lazy)
 
     async def run() -> None:
         await store.setup()
-        await memory.load()
+        if not lazy:
+            await memory.load()
         config = uvicorn.Config(create_vector_app(memory, token, lambda: memory.status),
                                 host=env.get("QDRSS_VECTOR_HOST", "127.0.0.1"),
                                 port=int(env.get("QDRSS_VECTOR_PORT", "8090")), log_level="warning")

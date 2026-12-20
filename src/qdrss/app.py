@@ -126,7 +126,7 @@ class Services:
         if self.shared and config.vector_url:
             from .vectors import RemoteRetriever
 
-            self.remote = RemoteRetriever(config.vector_url, config.vector_token)
+            self.remote = RemoteRetriever(config.vector_url, config.vector_token, config.vector_timeout)
         elif self.shared and config.memory_collections and config.memory_snapshot:
             from .memory import MemoryRetriever
 

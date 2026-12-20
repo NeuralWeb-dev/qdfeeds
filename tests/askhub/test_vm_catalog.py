@@ -78,3 +78,13 @@ async def test_a_failed_or_refusing_vm_is_an_error():
         await remote(recipes, [catalog("wirecutter", 5, 2)]).search_vector(
             np.ones(8, np.float32), None, 3
         )
+
+
+def test_a_vector_snapshot_location_is_a_directory_or_a_bucket_copied_locally(tmp_path, monkeypatch):
+    import askhub.gcs as gcs
+    from askhub.vector_service import snapshot_directory
+    assert snapshot_directory(str(tmp_path)) == tmp_path
+    calls = []
+    monkeypatch.setattr(gcs, "download_collection", lambda url, data, cache, snap: calls.append((url, snap)))
+    got = snapshot_directory("gs://neuralweb-nlweb-recipes", tmp_path)
+    assert calls == [("gs://neuralweb-nlweb-recipes", got)] and got == tmp_path / "neuralweb-nlweb-recipes" / "snapshot"
